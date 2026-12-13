@@ -828,9 +828,8 @@
   // ---------- splash: once per visit, skippable, never in automated browsers
   function initSplash() {
     var sp = $('#splash'); if (!sp) return;
-    var seen = !!navigator.webdriver;
-    try { seen = seen || window.sessionStorage.getItem('mera.splash') === '1'; window.sessionStorage.setItem('mera.splash', '1'); } catch (e) { /* storage blocked: show it */ }
-    if (seen) { sp.remove(); return; }
+    // plays on every load (and refresh); automated browsers skip it so tests start on a ready page
+    if (navigator.webdriver) { sp.remove(); return; }
     $('#splashName').textContent = T('brand'); $('#splashTag').textContent = T('tagline'); $('#splashSkip').textContent = T('skipIntro');
     var done = function () { document.removeEventListener('keydown', onKey, true); if (sp.parentNode) sp.remove(); };
     var skip = function () { sp.classList.add('skip'); setTimeout(done, 220); };
@@ -1260,6 +1259,10 @@
     hydrateIcons();
     applyI18n();
     renderStage();
+    // every fresh load opens on the landing page after the splash; only the ASHA link (#/asha) keeps its deep link
+    if (!/^#\/asha\b/.test(location.hash || '') && location.hash && location.hash !== '#/') {
+      try { history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) { location.hash = '#/'; }
+    }
     setView(viewFromHash(), { noScroll: true, noFocus: true });
     syncInit();
     checkVoice(app.lang);   // no language picker on first visit: she just presses the mic and talks
