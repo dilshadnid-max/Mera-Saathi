@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Mera Sathi · Preview (next)</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="next/next.css">
+</head>
+<body class="nx">
+<header class="nx-top">
+  <a class="nx-brand" href="./" title="Back to the main Mera Sathi app"><img src="logo.svg" alt="" width="32" height="32"><span><b>मेरा साथी</b><small>Mera Sathi</small></span></a>
+  <span class="nx-pill">Preview · not the live app</span>
+</header>
+
+<div class="nx-banner" role="note">
+  <b>Preview build.</b> Everything here is a prototype. Nothing is sent to a doctor, hospital or government system. Health rules are drafts awaiting clinician review. In an emergency call <a href="tel:108">108</a>.
+</div>
+
+<nav class="nx-tabs" aria-label="Preview sections">
+  <a href="#pregnancy" data-tab="pregnancy">My pregnancy</a>
+  <a href="#ask" data-tab="ask">Tell Sathi</a>
+  <a href="#schemes" data-tab="schemes">Schemes</a>
+  <a href="#nearby" data-tab="nearby">Nearby care</a>
+  <a href="#status" data-tab="status">Status</a>
+</nav>
+
+<main id="main" class="nx-main">
+  <!-- ============ PREGNANCY ============ -->
+  <section id="pregnancy" class="nx-view" aria-labelledby="hPreg">
+    <h1 id="hPreg">My pregnancy <small lang="hi">मेरी गर्भावस्था</small></h1>
+    <div id="pregSummary"></div>
+    <details class="nx-card" id="pregFormBox">
+      <summary><b>Set up or change my details</b> · only what you want to share</summary>
+      <form id="pregForm" class="nx-form">
+        <label>Name (optional)<input name="name" autocomplete="off"></label>
+        <label>First day of last period (LMP), if you know it<input type="date" name="lmp"></label>
+        <label>Due date given by your doctor, if you have one (this is used first)<input type="date" name="edd"></label>
+        <label>First pregnancy?
+          <select name="first"><option value="">Prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        <label>Anything your doctor called "high risk"? (optional)<input name="risk" autocomplete="off" placeholder="e.g. high BP, previous C-section"></label>
+        <label>Doctor or health centre (optional)<input name="facility" autocomplete="off"></label>
+        <label class="nx-check"><input type="checkbox" name="consent" required> I agree to save this <b>on this device only</b>. I can delete it any time.</label>
+        <div class="nx-row"><button class="btn primary small" type="submit">Save</button><button class="btn ghost small" type="button" id="pregDelete">Delete my data</button></div>
+        <p class="nx-fine">Why we ask: the week of pregnancy changes which danger signs and check-ups matter. You can skip anything.</p>
+      </form>
+    </details>
+
+    <h2>My timeline</h2>
+    <ol class="nx-timeline" id="timeline"></ol>
+    <form id="apptForm" class="nx-form nx-inline">
+      <label>Add a check-up, test or instruction from your doctor
+        <input name="what" required placeholder="e.g. Ultrasound, iron tablets review"></label>
+      <label>Date<input type="date" name="date" required></label>
+      <button class="btn small" type="submit">Add</button>
+    </form>
+    <p class="nx-fine">Mera Sathi does not decide your check-up schedule. Add what your doctor or ANM told you.</p>
+  </section>
+
+  <!-- ============ ASK / SYMPTOMS ============ -->
+  <section id="ask" class="nx-view" aria-labelledby="hAsk" hidden>
+    <h1 id="hAsk">Tell Sathi how you feel <small lang="hi">बताइए, कैसा लग रहा है?</small></h1>
+    <div class="nx-lang">
+      <span>Reply language:</span>
+      <select id="langSel" aria-label="Reply language">
+        <option value="auto">Auto-detect</option><option value="hi">हिन्दी</option><option value="en">English</option>
+      </select>
+      <span id="langNote" class="nx-fine"></span>
+    </div>
+    <div class="nx-askbox">
+      <button class="orb nx-mic" id="micBtn" type="button" data-state="idle" aria-label="Tap and speak"><span aria-hidden="true">🎙</span></button>
+      <form id="askForm" class="nx-form nx-inline">
+        <label class="nx-grow">Or type<input id="askInput" autocomplete="off" placeholder="Mujhe chakkar aa rahe hain"></label>
+        <button class="btn primary small" type="submit">Send</button>
+      </form>
+      <div class="nx-chips" id="samples"></div>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ SCHEMES ============ -->
+  <section id="schemes" class="nx-view" aria-labelledby="hSch" hidden>
+    <h1 id="hSch">Government help you may get <small lang="hi">सरकारी योजनाएँ</small></h1>
+    <p class="nx-warn"><b>Draft information.</b> Not yet re-verified against official portals. Always confirm on the official link before applying. Nothing here is an approval.</p>
+    <details class="nx-card" id="eligBox" open>
+      <summary><b>Check what may apply to me</b> · a few yes/no questions</summary>
+      <div id="eligQs"></div>
+      <button class="btn primary small" id="eligRun" type="button">Show my result</button>
+    </details>
+    <div id="schemeList"></div>
+  </section>
+
+  <!-- ============ NEARBY ============ -->
+  <section id="nearby" class="nx-view" aria-labelledby="hNear" hidden>
+    <h1 id="hNear">Nearby care <small lang="hi">पास का अस्पताल</small></h1>
+    <div class="nx-sos"><b>Emergency?</b> Do not wait for this app. <a class="btn danger small" href="tel:108">Call 108</a> <a class="btn outline-danger small" href="tel:112">Call 112</a></div>
+    <p>We have <b>not yet connected</b> a verified hospital directory (Health Facility Registry or a maps API), so we do not show a list of hospitals, beds or scheme acceptance. The buttons below open a map search instead. Results come from the map provider and are <b>not verified</b>: call the facility to confirm.</p>
+    <div class="nx-row nx-wrap">
+      <button class="btn primary small" data-map="government hospital maternity">Government maternity hospital</button>
+      <button class="btn small" data-map="primary health centre">Primary health centre</button>
+      <button class="btn small" data-map="hospital emergency">Emergency hospital</button>
+      <button class="btn small" data-map="Ayushman Bharat empanelled hospital">PM-JAY hospitals (map search)</button>
+    </div>
+    <p class="nx-fine">Your location is used only to centre the map search, with your permission, and is not stored.</p>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section id="status" class="nx-view" aria-labelledby="hStat" hidden>
+    <h1 id="hStat">What is real in this preview</h1>
+    <table class="nx-table">
+      <thead><tr><th>Feature</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Existing Mera Sathi app (child diarrhoea, cases, help, 4 languages)</td><td><span class="nx-s ok">Live, unchanged</span></td></tr>
+        <tr><td>Pregnancy week and due date from LMP or doctor's due date</td><td><span class="nx-s ok">Implemented, tested</span></td></tr>
+        <tr><td>Personal timeline (your own entries, this device only)</td><td><span class="nx-s ok">Implemented</span> · no sync, no reminders yet</td></tr>
+        <tr><td>Danger-sign detection (Hindi, Hinglish, English) → 108</td><td><span class="nx-s warn">Implemented, tested · needs clinical validation</span></td></tr>
+        <tr><td>Reply-language detection from speech or text (Hindi / English)</td><td><span class="nx-s warn">Implemented · Gujarati and Kannada detected but replies not yet written</span></td></tr>
+        <tr><td>Government scheme catalogue and eligibility guide</td><td><span class="nx-s warn">Prototype · content needs official re-verification</span></td></tr>
+        <tr><td>Nearby hospitals</td><td><span class="nx-s off">Map search only · needs facility directory API</span></td></tr>
+        <tr><td>Doctor booking, doctor view, consultation notes, family records, PDF reports, insurance, reminders</td><td><span class="nx-s off">Not built · needs backend, accounts, consent and legal review</span></td></tr>
+        <tr><td>International consultations, payments</td><td><span class="nx-s off">Disabled · needs legal and regulatory approval</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<div class="nx-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="engine.js"></script>
+<script src="voice.js"></script>
+<script src="next/safety.js"></script>
+<script src="next/schemes.js"></script>
+<script src="next/next.js"></script>
+</body>
+</html>
