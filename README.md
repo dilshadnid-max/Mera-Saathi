@@ -1,8 +1,10 @@
 # Mera Sathi · मेरा साथी · મારો સાથી
 
-A voice-first guide for mothers when a child has diarrhoea. Hindi, Gujarati and English, spoken in and spoken out, on every screen.
+A voice-first health companion for mothers and families, starting with the moment a child has diarrhoea. Hindi, Gujarati, Kannada and English, spoken in and spoken out, on every screen.
 
-> **Prototype. Not a medical device.** The clinical rules follow Indian health-ministry and WHO guidance but are **pending clinician review** (`rules.json` → `needs_clinician_confirmation`). Hindi and Gujarati wording was drafted by an AI and needs a native speaker's review.
+> **Prototype. Not a medical device.** The clinical rules follow Indian health-ministry and WHO guidance but are **pending clinician review** (`rules.json` → `needs_clinician_confirmation`). Hindi, Gujarati and Kannada wording was drafted by an AI and needs a native speaker's review.
+
+**Design system and roadmap:** [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) (brand, tokens, components, illustration rules) and [`docs/ROADMAP.md`](docs/ROADMAP.md) (audit, phases, decisions pending, missing integrations).
 
 Built for *India Runs on Voice* (Scaler × Wispr Flow), Healthcare track.
 
@@ -18,12 +20,13 @@ Use **Chrome (Android or desktop)** for voice. Safari and Firefox cannot listen 
 
 ## What a mother sees
 
-1. **First visit:** no menu at all. She presses the microphone and speaks. The app **detects her language** (Hindi, Gujarati or English), then the whole app switches to it and replies in it. The top bar shows a small *Auto* tag and a button to **choose a language manually** instead. A manual choice is saved and **drives every screen; nothing she says can override it**.
+0. **Opening:** a short splash (the two hearts of the logo part, sway like Kathputli puppets and meet again; about 3 s, tap to skip, once per visit, still under *reduced motion*). Then **Home**: the big microphone first, a red **108 / 112** strip, and three journeys: *My child's health* (live), *My pregnancy* and *My family* (honestly marked *coming soon*, no fake data), plus *Nearby care* and *Government schemes*.
+1. **First words:** she presses the microphone and speaks. The app **detects her language** (Hindi, Gujarati, Kannada or English), then the whole app switches to it and replies in it. The top bar shows a small *Auto* tag and a button to **choose a language manually** instead. A manual choice is saved and **drives every screen; nothing she says can override it**.
 2. **Talk:** one big microphone. She says what happened, answers a few yes/no questions by voice or big buttons, and gets a clear result: ORS steps, zinc, danger signs, **Call 108**.
 3. **My cases:** every case, most urgent first. Tap one to see it, hear it, mark it seen, check on the child later, or **delete it** (a confirmation names that exact case; it can also be done by voice).
 4. **Help:** ask anything by voice or text ("मेरा माइक काम क्यों नहीं कर रहा?", "મારે નવો કેસ કેવી રીતે બનાવવો?"). Answers are short numbered steps, shown and spoken. **Test my microphone** checks permission, level and voices and names the exact fix.
 
-Help is in the bottom bar on every screen. Voice commands work everywhere ("मेरा नया केस बनाओ", "મારા જૂના કેસ બતાવો", "डैशबोर्ड दिखाओ"). Anything destructive asks first.
+The bottom bar on every screen: **Home · My cases · Speak** (centre: starts listening from anywhere) **· Nearby · Help**. Voice commands work everywhere ("मेरा नया केस बनाओ", "મારા જૂના કેસ બતાવો", "डैशबोर्ड दिखाओ"). Anything destructive asks first.
 
 ## Speech: how Gujarati works, honestly
 
@@ -44,7 +47,7 @@ Open **Help → Test my microphone**. It tells you which of these it is: the pag
 
 ## Keypad phones and keyboards
 
-Every control is a real button, link or field with a strong focus outline, and nothing needs a swipe or a drag. **1 / 2** = Yes / No (and the first answers), **1 / 2 / 3** choose the language, **0** = microphone, **\*** = Help, **#** = repeat, **Esc** closes a dialog, **Tab** stays inside dialogs.
+Every control is a real button, link or field with a strong focus outline, and nothing needs a swipe or a drag. **1 / 2** = Yes / No (and the first answers), **1** = detect automatically and **2–5** = a language in the language picker, **0** = microphone, **\*** = Help, **#** = repeat, **Esc** closes a dialog, **Tab** stays inside dialogs.
 
 **Limit:** a web app cannot run on most basic keypad phones (no JavaScript or speech support). For them the real answer is a **phone-call or missed-call voice line**. That is not built. The app says so in Help and always shows a **Call 108** link.
 
@@ -79,7 +82,7 @@ The real-browser checks cover: a real `getUserMedia` path with a fake microphone
 
 ## Privacy
 
-No recordings, transcripts, names or phone numbers are stored. A case holds only: outcome, reasons, age range, days, language, a few flags. Chrome's recogniser sends audio to Google's service (stated in Help).
+No recordings, transcripts, names or phone numbers are stored. A case holds only: outcome, reasons, age range, days, language, a few flags. **A case stays on the phone until the user deletes it** (there is no automatic expiry), so anyone using a shared phone could see it; access control is a pilot requirement. Chrome's recogniser sends audio to Google's service (stated in Help).
 
 ## Honest limits
 

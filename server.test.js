@@ -71,6 +71,18 @@ async function main() {
   assert.equal(cases.find((c) => c.id === 'abc12345').level, 'red', 'an older version must not overwrite a newer one');
   console.log('  ok  browser-pushed cases are whitelisted, validated and merged newest-wins');
 
+  // Kannada: a pushed Kannada case keeps its language; an unknown language still falls back to Hindi
+  up = await post('/api/cases/upsert', { case: { ...pushed, id: 'kann0001', lang: 'kn' } });
+  assert.equal(up.json.lang, 'kn');
+  up = await post('/api/cases/upsert', { case: { ...pushed, id: 'xxxx0001', lang: 'xx' } });
+  assert.equal(up.json.lang, 'hi');
+  r = await post('/api/session', { lang: 'kn' });
+  assert.equal(r.json.ui.lang, 'kn');
+  r = await post('/api/session/' + r.json.id + '/turn', { text: 'ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ' });
+  assert.equal(r.json.ui.expecting, 'danger_sign');
+  assert.match(r.json.say[0].text, /[ಀ-೿]/);
+  console.log('  ok  Kannada sessions and Kannada cases are accepted');
+
   // deleting exactly one case
   const mk = (id) => ({ ...pushed, id, summary: 'x' });
   await post('/api/cases/upsert', { case: mk('keep0001') }); await post('/api/cases/upsert', { case: mk('gone0002') }); await post('/api/cases/upsert', { case: mk('keep0003') });

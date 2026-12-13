@@ -79,6 +79,39 @@ test('Gujarati end to end, replies come back in Gujarati', () => {
   assert.ok(r.say.some((x) => x.text === textOf('result_yellow', 'gu')));
 });
 
+test('Kannada end to end: detected from the first sentence, every reply in Kannada, reaches a result', () => {
+  const s = newSession('hi');
+  let r = dialog.turn(s, { text: 'ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ, ಸ್ವಲ್ಪ ಜ್ವರ ಇದೆ' });
+  assert.equal(s.lang, 'kn');
+  assert.equal(s.state.days, 2);
+  assert.equal(s.state.fever, true);
+  assert.equal(r.say[0].text, textOf('q_danger_sign', 'kn'));
+  r = dialog.turn(s, { text: 'ಇಲ್ಲ' });
+  assert.equal(r.ui.expecting, 'blood');
+  r = dialog.turn(s, { text: 'ರಕ್ತ ಇಲ್ಲ' });
+  assert.equal(r.ui.expecting, 'vomiting_everything');
+  r = dialog.turn(s, { text: 'ಇಲ್ಲ' });
+  assert.equal(r.ui.expecting, 'age_months');
+  assert.deepEqual(r.ui.buttons.options.slice(0, 2).map((o) => o.label), ['1 ತಿಂಗಳು', '3 ತಿಂಗಳು']);
+  r = dialog.turn(s, { text: 'ಎಂಟು ತಿಂಗಳು' });
+  assert.equal(r.ui.level, 'yellow');
+  assert.equal(r.ui.lang, 'kn');
+  assert.ok(r.say.some((x) => x.text === textOf('result_yellow', 'kn')));
+  assert.deepEqual(r.ui.steps, scripts.ors_steps.kn);
+  assert.ok(said(r, 'zinc_dose_full'));
+  // every spoken line is the approved Kannada wording, in Kannada script
+  for (const x of r.say) assert.ok(/[\u0C80-\u0CFF]/.test(x.text) && !/[\u0900-\u097F\u0A80-\u0AFF]/.test(x.text), x.key + ': ' + x.text);
+  assert.equal(store.listCases().find((c) => c.id === r.ui.caseId).lang, 'kn');
+});
+
+test('Kannada: cannot drink in the first sentence goes straight to red', () => {
+  const s = newSession('hi');
+  const r = dialog.turn(s, { text: 'ಮಗು ನೀರು ಕುಡಿಯುತ್ತಿಲ್ಲ, ಭೇದಿ ಆಗುತ್ತಿದೆ' });
+  assert.equal(s.lang, 'kn');
+  assert.equal(r.ui.level, 'red');
+  assert.ok(r.say.some((x) => x.text === textOf('result_red', 'kn')));
+});
+
 test('Hinglish: "kal se" is read back, "haan" confirms, age + blood taken from the same sentence', () => {
   const s = newSession('en');
   let r = dialog.turn(s, { text: 'mera bachcha 8 mahine ka hai, kal se dast ho rahe hain, khoon nahi hai' });
@@ -210,6 +243,20 @@ test('language chip (setLang) works too', () => {
   assert.equal(r.ui.lang, 'en');
 });
 
+test('saying "ಕನ್ನಡ" switches to Kannada and repeats the question; setLang kn works; read-back is in Kannada', () => {
+  const s = newSession();
+  dialog.turn(s, { text: 'दो दिन से दस्त' });
+  let r = dialog.turn(s, { text: 'ಕನ್ನಡ' });
+  assert.equal(s.lang, 'kn');
+  assert.equal(r.say[0].text, textOf('q_danger_sign', 'kn'));
+  r = dialog.turn(newSession(), { setLang: 'kn' });
+  assert.equal(r.ui.lang, 'kn');
+  assert.ok(dialog.LANGS.includes('kn'));
+  assert.equal(dialog.createSession('kn').lang, 'kn');
+  assert.equal(dialog.formatValue('days', 3, 'kn'), '3 ದಿನ');
+  assert.equal(dialog.formatValue('age_months', 24, 'kn'), '2 ವರ್ಷ');
+});
+
 console.log('4-hour follow-up');
 
 test('better -> closed; worse -> red', () => {
@@ -244,7 +291,8 @@ test('case records hold no transcripts, names or phone numbers', () => {
   assert.ok(!all.includes('9876543210'));
 });
 
-test('every spoken key used by the dialog exists in all three languages', () => {
+test('every spoken key used by the dialog exists in all four languages', () => {
+  assert.deepEqual(dialog.LANGS, ['hi', 'gu', 'en', 'kn']);
   for (const lang of dialog.LANGS) {
     for (const key of Object.keys(scripts)) {
       assert.ok(scripts[key][lang], key + '/' + lang);
@@ -252,4 +300,10 @@ test('every spoken key used by the dialog exists in all three languages', () => 
   }
 });
 
+test('scriptLines returns ORS steps and danger signs as lists in every language', () => {
+  for (const lang of ['hi', 'gu', 'en', 'kn']) {
+    assert.equal(dialog.scriptLines('ors_steps', lang).length, 5, lang);
+    assert.ok(dialog.scriptLines('danger_watch', lang).length >= 1, lang);
+  }
+});
 console.log('\nAll ' + passed + ' dialog tests passed.');

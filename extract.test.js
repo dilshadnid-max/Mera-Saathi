@@ -68,6 +68,37 @@ test('bare number answers', () => {
   assert.ok(extract('ek', { expecting: 'age_months' }).fields.age_months.confidence < 0.7);
 });
 
+test('Kannada: ಎರಡು ದಿನದಿಂದ ... ಜ್ವರ ಇದೆ -> days 2, fever true, language kn', () => {
+  const r = extract('ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ, ಸ್ವಲ್ಪ ಜ್ವರ ಇದೆ');
+  assert.equal(val(r, 'days'), 2);
+  assert.equal(val(r, 'fever'), true);
+  assert.equal(r.lang, 'kn');
+});
+
+test('Kannada ages: "8 ತಿಂಗಳ ಮಗು", "ಒಂದೂವರೆ ವರ್ಷದ", and "ಎರಡು ದಿನದ ಮಗು" is a 2-day-old baby', () => {
+  assert.equal(val(extract('8 ತಿಂಗಳ ಮಗು'), 'age_months'), 8);
+  assert.equal(val(extract('ಒಂದೂವರೆ ವರ್ಷದ ಮಗು', { expecting: 'age_months' }), 'age_months'), 18);
+  const r = extract('ಎರಡು ದಿನದ ಮಗು');
+  assert.ok(val(r, 'age_months') < 2);
+  assert.equal(val(r, 'days'), undefined);
+});
+
+test('Kannada: weeks, Kannada digits, "since yesterday" and bare number answers', () => {
+  assert.equal(val(extract('ಒಂದು ವಾರದಿಂದ ಭೇದಿ'), 'days'), 7);
+  assert.equal(val(extract('೩ ದಿನದಿಂದ ಭೇದಿ'), 'days'), 3);
+  const kal = extract('ನಿನ್ನೆಯಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ');
+  assert.equal(val(kal, 'days'), 1);
+  assert.ok(kal.fields.days.confidence < 0.7, '"since yesterday" must be read back');
+  assert.equal(val(extract('ಮೂರು', { expecting: 'days' }), 'days'), 3);
+  assert.equal(val(extract('ಎಂಟು ತಿಂಗಳು', { expecting: 'age_months' }), 'age_months'), 8);
+});
+
+test('romanised Kannada is detected as Kannada', () => {
+  const r = extract('maguvige eradu dinadinda bhedi aagtide');
+  assert.equal(val(r, 'days'), 2);
+  assert.equal(r.lang, 'kn');
+});
+
 test('nonsense numbers are dropped', () => {
   assert.equal(val(extract('999 din se', {}), 'days'), undefined);
 });
@@ -111,6 +142,38 @@ test('vomits everything vs plain vomiting', () => {
 
 test('no urine volunteered -> no_urine_6h true', () => {
   assert.equal(val(extract('peshab nahi kiya'), 'no_urine_6h'), true);
+  assert.equal(val(extract('ಮೂತ್ರ ಆಗಿಲ್ಲ'), 'no_urine_6h'), true);
+});
+
+test('Kannada negation: a separate ಇಲ್ಲ, and the suffix form (ರಕ್ತವಿಲ್ಲ, ಜ್ವರವಿಲ್ಲ)', () => {
+  assert.equal(val(extract('ರಕ್ತ ಇಲ್ಲ'), 'blood'), false);
+  assert.equal(val(extract('ಮಲದಲ್ಲಿ ರಕ್ತ ಬರುತ್ತಿದೆ'), 'blood'), true);
+  const r = extract('ರಕ್ತವಿಲ್ಲ, ಜ್ವರವಿಲ್ಲ');
+  assert.equal(val(r, 'blood'), false);
+  assert.equal(val(r, 'fever'), false);
+  // "ಜ್ವರ ಇದೆ, ರಕ್ತ ಇಲ್ಲ": the negation does not leak backwards
+  const s = extract('ಜ್ವರ ಇದೆ, ರಕ್ತ ಇಲ್ಲ');
+  assert.equal(val(s, 'fever'), true);
+  assert.equal(val(s, 'blood'), false);
+});
+
+test('Kannada: cannot drink / very sleepy -> danger sign; drinking well or "not tired" never sets it', () => {
+  assert.equal(val(extract('ಮಗು ನೀರು ಕುಡಿಯುತ್ತಿಲ್ಲ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಮಗು ಕುಡಿಯುತ್ತಿಲ್ಲ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಹಾಲು ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಮಗು ತುಂಬಾ ಸುಸ್ತಾಗಿದೆ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಪ್ರಜ್ಞೆ ಇಲ್ಲ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಮಗು ತುಂಬಾ ನಿದ್ದೆ ಮಾಡುತ್ತಿದೆ'), 'danger_sign'), true);
+  assert.equal(val(extract('ಮಗು ಚೆನ್ನಾಗಿ ನಿದ್ದೆ ಮಾಡುತ್ತಿದೆ'), 'danger_sign'), undefined);
+  assert.equal(val(extract('ಮಗು ಚೆನ್ನಾಗಿ ಕುಡಿಯುತ್ತಿದೆ'), 'danger_sign'), undefined);
+  assert.equal(val(extract('ಮಗು ಸುಸ್ತಾಗಿಲ್ಲ'), 'danger_sign'), undefined);
+});
+
+test('Kannada: vomits everything vs plain vomiting, sunken eyes', () => {
+  assert.equal(val(extract('ಏನು ಕುಡಿದರೂ ಎಲ್ಲಾ ವಾಂತಿ ಮಾಡುತ್ತಿದೆ'), 'vomiting_everything'), true);
+  assert.equal(val(extract('ವಾಂತಿ ಆಗುತ್ತಿದೆ'), 'vomiting_everything'), undefined);
+  assert.equal(val(extract('ವಾಂತಿ ಇಲ್ಲ'), 'vomiting_everything'), false);
+  assert.equal(val(extract('ಕಣ್ಣುಗಳು ಗುಳಿಬಿದ್ದಿವೆ'), 'sunken_eyes'), true);
 });
 
 console.log('Yes / no answers');
@@ -123,6 +186,11 @@ test('yes and no in four scripts', () => {
   assert.equal(parseYesNo('haan ji').value, true);
   assert.equal(parseYesNo('nahi').value, false);
   assert.equal(parseYesNo('yes').value, true);
+  assert.equal(parseYesNo('ಹೌದು').value, true);
+  assert.equal(parseYesNo('ಹೂಂ').value, true);
+  assert.equal(parseYesNo('ಇಲ್ಲ').value, false);
+  assert.equal(parseYesNo('ಬೇಡ').value, false);
+  assert.ok(parseYesNo('ಹೌದು ಇಲ್ಲ').confidence < 0.7);
 });
 
 test('"haan nahi" is ambiguous -> low confidence', () => {
@@ -132,6 +200,8 @@ test('"haan nahi" is ambiguous -> low confidence', () => {
 test('answer to the expected boolean question', () => {
   assert.equal(val(extract('nahi', { expecting: 'blood' }), 'blood'), false);
   assert.equal(val(extract('haan', { expecting: 'danger_sign' }), 'danger_sign'), true);
+  assert.equal(val(extract('ಇಲ್ಲ', { expecting: 'blood' }), 'blood'), false);
+  assert.equal(val(extract('ಹೌದು', { expecting: 'danger_sign' }), 'danger_sign'), true);
 });
 
 console.log('Commands and emergencies');
@@ -142,6 +212,13 @@ test('language commands', () => {
   assert.equal(extract('हिंदी').languageCommand, 'hi');
   assert.equal(extract('english please').languageCommand, 'en');
   assert.equal(extract('mera bachcha do din se bimar hai').languageCommand, null);
+  assert.equal(extract('ಕನ್ನಡ').languageCommand, 'kn');
+  assert.equal(extract('kannada').languageCommand, 'kn');
+  assert.equal(extract('कन्नड़').languageCommand, 'kn');
+  assert.equal(extract('કન્નડ').languageCommand, 'kn');
+  assert.equal(extract('ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ').languageCommand, 'kn');
+  assert.equal(extract('ಹಿಂದಿ').languageCommand, 'hi');
+  assert.equal(extract('ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ').languageCommand, null);
 });
 
 test('emergency words', () => {

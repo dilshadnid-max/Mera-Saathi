@@ -30,18 +30,27 @@ function render(key, lang, vars = {}) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : '{' + k + '}'));
 }
 
+/** A script as separate lines (ORS steps, danger signs), for screens that list them. */
+function scriptLines(key, lang, vars = {}) {
+  const entry = SCRIPTS[key];
+  if (!entry) throw new Error('Missing script key: ' + key);
+  const s = entry[lang] !== undefined ? entry[lang] : entry.hi;
+  return [].concat(s).map((x) => x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : '{' + k + '}')));
+}
+
 const UNIT_WORDS = {
-  months: { hi: 'महीने', gu: 'મહિના', en: 'months' },
-  years: { hi: 'साल', gu: 'વર્ષ', en: 'years' },
-  days: { hi: 'दिन', gu: 'દિવસ', en: 'days' },
+  months: { hi: 'महीने', gu: 'મહિના', en: 'months', kn: 'ತಿಂಗಳು' },
+  years: { hi: 'साल', gu: 'વર્ષ', en: 'years', kn: 'ವರ್ಷ' },
+  days: { hi: 'दिन', gu: 'દિવસ', en: 'days', kn: 'ದಿನ' },
 };
 
 function formatValue(field, value, lang) {
+  const unit = (u) => UNIT_WORDS[u][lang] || UNIT_WORDS[u].en; // a language added to scripts.json without unit words still reads sensibly
   if (field === 'age_months') {
-    if (value >= 24 && value % 12 === 0) return value / 12 + ' ' + UNIT_WORDS.years[lang];
-    return value + ' ' + UNIT_WORDS.months[lang];
+    if (value >= 24 && value % 12 === 0) return value / 12 + ' ' + unit('years');
+    return value + ' ' + unit('months');
   }
-  if (field === 'days') return value + ' ' + UNIT_WORDS.days[lang];
+  if (field === 'days') return value + ' ' + unit('days');
   return String(value);
 }
 
@@ -442,4 +451,4 @@ function represent(session) {
   return finish(session, out);
 }
 
-module.exports = { createSession, resumeSession, begin, turn, followup, represent, render, formatValue, LANGS, rules, store };
+module.exports = { createSession, resumeSession, begin, turn, followup, represent, render, scriptLines, formatValue, LANGS, rules, store };

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a6a72">
+<meta name="theme-color" content="#FBF6EC">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Mera Sathi: a voice-first guide for mothers when a child has diarrhoea. Hindi, Gujarati and English.">
+<meta name="description" content="Mera Sathi: a voice-first health companion for mothers and families. Hindi, Gujarati, Kannada and English.">
 <title>Mera Sathi · मेरा साथी</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg" id="favicon">
 <link rel="alternate icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -14,6 +14,14 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<!-- Splash: two hearts meet. Pure CSS, so it ends by itself even if a script fails. Tap or any key skips it. -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-in">
+    <div class="splash-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="28 18 264 164" class="ms-mark" aria-hidden="true" focusable="false"><defs><linearGradient id="msgs" gradientUnits="userSpaceOnUse" x1="50" y1="170" x2="270" y2="30"><stop offset="0" stop-color="#EE6B2D"/><stop offset=".55" stop-color="#CF3A22"/><stop offset="1" stop-color="#A71F1A"/></linearGradient></defs><g class="m-left"><line class="m-string" x1="96" y1="-400" x2="96" y2="36"/><path class="m-path" d="M160 100 L110 50 A35.36 35.36 0 0 0 60 100 A35.36 35.36 0 0 0 110 150 Z" fill="none" stroke="url(#msgs)" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="4"/></g><g class="m-right"><line class="m-string" x1="224" y1="-400" x2="224" y2="36"/><path class="m-path" d="M160 100 L210 50 A35.36 35.36 0 0 1 260 100 A35.36 35.36 0 0 1 210 150 Z" fill="none" stroke="url(#msgs)" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="4"/></g><g class="m-cross"><path d="M139 79 L181 121" stroke="#6E1210" stroke-opacity=".55" stroke-width="30" stroke-linecap="butt"/><path d="M138 122 L182 78" stroke="url(#msgs)" stroke-width="30" stroke-linecap="butt"/></g></svg><span class="splash-glow"></span></div>
+    <div class="splash-word"><b id="splashName">मेरा साथी</b><span id="splashTag">आपकी सेहत की साथी</span></div>
+  </div>
+  <span class="splash-skip" id="splashSkip">छोड़ें · Skip</span>
+</div>
 <a class="skip" href="#main" id="skipLink">Skip to content</a>
 <noscript>
   <div style="padding:24px;font:20px/1.5 system-ui;max-width:560px;margin:0 auto">
@@ -26,7 +34,7 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#/" data-route="talk" id="brand">
+    <a class="brand" href="#/" data-route="home" id="brand">
       <span class="logo" id="logoSlot" aria-hidden="true"></span>
       <span><b id="brandName">मेरा साथी</b><small id="brandSub">Mera Sathi</small></span>
     </a>
@@ -38,6 +46,62 @@
 </header>
 
 <main id="main" tabindex="-1">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="viewHome" hidden>
+    <div class="home-hero">
+      <div class="hero-art" id="homeArt" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="homeHello"></p>
+        <h1 data-i18n="homeTitle"></h1>
+      </div>
+    </div>
+    <div class="voicecard">
+      <button type="button" class="orb orb-home" id="homeOrb" data-state="idle"><span data-icon="mic" data-size="64"></span></button>
+      <div class="orb-label" id="homeOrbLabel"></div>
+      <div class="orb-hint" id="homeOrbHint"></div>
+      <p class="voice-eg" id="homeExample"></p>
+      <button type="button" class="btn ghost small" id="homeType"><span data-icon="keyboard" data-size="22"></span><span data-i18n="typeInstead"></span></button>
+    </div>
+    <div class="sos" id="homeSos">
+      <div class="sos-text"><span data-icon="alert" data-size="26"></span><span data-i18n="sosText"></span></div>
+      <div class="sos-actions">
+        <a class="btn danger" href="tel:108" data-action="call108"><span data-icon="phone" data-size="22"></span><span data-i18n="call108short"></span></a>
+        <a class="btn outline-danger" href="tel:112" data-action="call112"><span data-icon="phone" data-size="22"></span><span data-i18n="call112short"></span></a>
+      </div>
+    </div>
+    <h2 class="section-title" data-i18n="homeJourneys"></h2>
+    <ul class="journeys" id="journeys"></ul>
+    <div class="quick" id="quickLinks"></div>
+    <p class="footnote" data-i18n="footNote"></p>
+  </section>
+
+  <!-- ================= MY CHILD ================= -->
+  <section class="view" id="viewChild" hidden>
+    <a class="backlink" href="#/" data-route="home"><span data-icon="chevronL" data-size="22"></span><span data-i18n="navHome"></span></a>
+    <div class="pagehead"><span class="pagehead-ico" data-icon="child" data-size="36"></span><div><h1 data-i18n="jChild"></h1><p class="sub" data-i18n="childSub"></p></div></div>
+    <button type="button" class="cta-voice" id="childStart"><span class="cta-ico"><span data-icon="mic" data-size="34"></span></span><span class="cta-text"><b data-i18n="childStart"></b><small data-i18n="childStartSub"></small></span><span data-icon="chevronR" data-size="26"></span></button>
+    <div class="tiles" id="childTiles"></div>
+    <div class="note-soon" id="childSoon"></div>
+  </section>
+
+  <!-- ================= NEARBY CARE ================= -->
+  <section class="view" id="viewNearby" hidden>
+    <a class="backlink" href="#/" data-route="home"><span data-icon="chevronL" data-size="22"></span><span data-i18n="navHome"></span></a>
+    <div class="pagehead"><span class="pagehead-ico" data-icon="hospital" data-size="36"></span><div><h1 data-i18n="nearTitle"></h1><p class="sub" data-i18n="nearSub"></p></div></div>
+    <div class="emergency-grid">
+      <a class="ecall red" href="tel:108" data-action="call108"><span data-icon="phone" data-size="30"></span><b>108</b><span data-i18n="call108desc"></span></a>
+      <a class="ecall" href="tel:112" data-action="call112"><span data-icon="phone" data-size="30"></span><b>112</b><span data-i18n="call112desc"></span></a>
+    </div>
+    <button type="button" class="cta-voice secondary" id="nearMap"><span class="cta-ico"><span data-icon="pin" data-size="30"></span></span><span class="cta-text"><b data-i18n="nearMap"></b><small data-i18n="nearMapSub"></small></span><span data-icon="chevronR" data-size="26"></span></button>
+    <div class="note-soon" id="nearSoon"></div>
+  </section>
+
+  <!-- ================= COMING NEXT (pregnancy, family, schemes) ================= -->
+  <section class="view" id="viewSoon" hidden>
+    <a class="backlink" href="#/" data-route="home"><span data-icon="chevronL" data-size="22"></span><span data-i18n="navHome"></span></a>
+    <div id="soonBody"></div>
+  </section>
 
   <!-- ================= TALK ================= -->
   <section class="view" id="viewTalk">
@@ -136,9 +200,11 @@
 
 <nav class="bottom" data-i18n-aria="navLabel" id="bottomNav">
   <div class="bottom-in">
-    <a class="nav" id="navTalk" href="#/" data-route="talk"><span data-icon="mic" data-size="28"></span><span data-i18n="navTalk"></span></a>
-    <a class="nav" id="navCases" href="#/cases" data-route="cases"><span data-icon="list" data-size="28"></span><span data-i18n="navCases"></span><span class="badge" id="casesBadge" hidden>0</span></a>
-    <a class="nav" id="navHelp" href="#/help" data-route="help"><span data-icon="help" data-size="28"></span><span data-i18n="navHelp"></span></a>
+    <a class="nav" id="navHome" href="#/" data-route="home"><span data-icon="home" data-size="26"></span><span data-i18n="navHome"></span></a>
+    <a class="nav" id="navCases" href="#/cases" data-route="cases"><span data-icon="list" data-size="26"></span><span data-i18n="navCases"></span><span class="badge" id="casesBadge" hidden>0</span></a>
+    <a class="nav nav-speak" id="navTalk" href="#/talk" data-speak="1"><span class="speak-dot"><span data-icon="mic" data-size="30"></span></span><span data-i18n="navTalk"></span></a>
+    <a class="nav" id="navNearby" href="#/nearby" data-route="nearby"><span data-icon="hospital" data-size="26"></span><span data-i18n="navNearby"></span></a>
+    <a class="nav" id="navHelp" href="#/help" data-route="help"><span data-icon="help" data-size="26"></span><span data-i18n="navHelp"></span></a>
   </div>
 </nav>
 
@@ -150,6 +216,7 @@
   <button type="button" class="btn primary" onclick="location.reload()">Reload · दोबारा खोलें</button>
 </div>
 
+<script src="art.js"></script>
 <script src="engine.js"></script>
 <script src="voice.js"></script>
 <script src="app.js"></script>

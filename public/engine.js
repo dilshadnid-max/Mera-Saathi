@@ -3,10 +3,10 @@
 'use strict';
 var defs = {
 "./rules.json": function (module, exports, require) {
-module.exports = {"name":"mera-saathi-triage-rules","version":"0.1.0","review_status":"PENDING_CLINICIAN_REVIEW","disclaimer":"Prototype only. Not a medical device. Every clinical threshold below must be confirmed by a doctor or trained health worker before real-world use.","confidence_threshold":0.7,"max_questions_asked":5,"followup_hours":4,"required_fields":["danger_sign","blood","vomiting_everything","age_months","days"],"optional_fields":["fever","no_urine_6h","sunken_eyes"],"question_order":["danger_sign","blood","vomiting_everything","age_months","days"],"field_notes":{"danger_sign":"true if the child cannot drink / refuses to drink, OR is very sleepy, limp or hard to wake","blood":"true if there is blood in the stool","vomiting_everything":"true if the child vomits everything it drinks or eats","age_months":"number; the app converts 'ek saal' to 12","days":"number of days of diarrhoea so far","fever":"optional; captured only if she mentions it","no_urine_6h":"optional; captured only if she mentions it","sunken_eyes":"optional; captured only if she mentions it"},"red":[{"id":"R1_age_under_2_months","when":{"field":"age_months","op":"<","value":2}},{"id":"R2_danger_sign","when":{"field":"danger_sign","op":"==","value":true}},{"id":"R3_blood_in_stool","when":{"field":"blood","op":"==","value":true}},{"id":"R4_vomiting_everything","when":{"field":"vomiting_everything","op":"==","value":true}},{"id":"R5_no_urine_6h","when":{"field":"no_urine_6h","op":"==","value":true}},{"id":"R6_sunken_eyes","when":{"field":"sunken_eyes","op":"==","value":true}},{"id":"R7_diarrhoea_14_days_or_more","when":{"field":"days","op":">=","value":14}}],"yellow":[{"id":"Y1_fever","when":{"field":"fever","op":"==","value":true}},{"id":"Y2_three_or_more_days","when":{"field":"days","op":">=","value":3}}],"zinc":[{"min_months":2,"max_months":6,"mg":10,"tablet":"half","days":14,"script_key":"zinc_dose_half"},{"min_months":6,"max_months":60,"mg":20,"tablet":"one","days":14,"script_key":"zinc_dose_full"}],"ors":{"water_litres_per_packet":1,"steps":["wash_hands","measure_water","add_packet","stir","sip_often"],"volume_per_stool_ml":null,"volume_note":"Deliberately null. Per-stool ORS volumes are not in this prototype until a clinician supplies them. The app says 'small, frequent sips' only."},"emergency_keywords":["madad","emergency","108","help","bachao","मदद","इमरजेंसी","बचाओ","१०८","મદદ","ઇમરજન્સી","બચાવો","૧૦૮"],"sources":[{"used_for":"Zinc dose by age (2-6 months: 10 mg / half tablet; 6 months-5 years: 20 mg / one tablet; 14 days)","title":"Guidance Document on STOP Diarrhoea Campaign 2025, MoHFW / NHM","url":"https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCHA/CH/Schemes/IDCF/IDCF-2025/Guidance_Document_on-STOP_Diarrhoea_Campaign_2025.pdf"},{"used_for":"Zinc half tablet dissolved in breast milk; 14-day regimen; diarrhoea of 14 days or more is referred","title":"Intensified Diarrhoea Control Fortnight Tool Kit, MoHFW / NHM","url":"https://nhm.gov.in/images/pdf/IDCF/Important_Document/IDCF_Tool_Kit.pdf"},{"used_for":"Cross-check of zinc doses (10 mg under 6 months, 20 mg older, 10-14 days)","title":"WHO diarrhoea treatment guidelines","url":"https://cdn.who.int/media/docs/default-source/2021-dha-docs/pnadk428.pdf"}],"needs_clinician_confirmation":["R1: any child under 2 months is sent to a facility. The zinc guidance starts at 2 months; the under-2-month referral itself is my default, not quoted from a source.","R2, R3, R4, R5, R6: these danger signs are standard IMNCI-style referral triggers, but the exact wording and the 6-hour urine window are my defaults.","Y2: 'three or more days' as the yellow threshold is my default.","Y1: whether fever alone should be yellow or should change the advice.","Fever, urine and sunken eyes are optional here to keep to five questions. A clinician should decide whether any must be asked every time.","ORS preparation wording (boiled and cooled water if possible; pause 10 minutes after vomiting, then restart slowly) follows common WHO-style counselling but has not been checked against the Indian guideline text.","Per-stool ORS volumes are intentionally absent (see ors.volume_note).","Red advice 'sip ORS on the way if the child can drink' needs sign-off."]};
+module.exports = {"name":"mera-saathi-triage-rules","version":"0.1.0","review_status":"PENDING_CLINICIAN_REVIEW","disclaimer":"Prototype only. Not a medical device. Every clinical threshold below must be confirmed by a doctor or trained health worker before real-world use.","confidence_threshold":0.7,"max_questions_asked":5,"followup_hours":4,"required_fields":["danger_sign","blood","vomiting_everything","age_months","days"],"optional_fields":["fever","no_urine_6h","sunken_eyes"],"question_order":["danger_sign","blood","vomiting_everything","age_months","days"],"field_notes":{"danger_sign":"true if the child cannot drink / refuses to drink, OR is very sleepy, limp or hard to wake","blood":"true if there is blood in the stool","vomiting_everything":"true if the child vomits everything it drinks or eats","age_months":"number; the app converts 'ek saal' to 12","days":"number of days of diarrhoea so far","fever":"optional; captured only if she mentions it","no_urine_6h":"optional; captured only if she mentions it","sunken_eyes":"optional; captured only if she mentions it"},"red":[{"id":"R1_age_under_2_months","when":{"field":"age_months","op":"<","value":2}},{"id":"R2_danger_sign","when":{"field":"danger_sign","op":"==","value":true}},{"id":"R3_blood_in_stool","when":{"field":"blood","op":"==","value":true}},{"id":"R4_vomiting_everything","when":{"field":"vomiting_everything","op":"==","value":true}},{"id":"R5_no_urine_6h","when":{"field":"no_urine_6h","op":"==","value":true}},{"id":"R6_sunken_eyes","when":{"field":"sunken_eyes","op":"==","value":true}},{"id":"R7_diarrhoea_14_days_or_more","when":{"field":"days","op":">=","value":14}}],"yellow":[{"id":"Y1_fever","when":{"field":"fever","op":"==","value":true}},{"id":"Y2_three_or_more_days","when":{"field":"days","op":">=","value":3}}],"zinc":[{"min_months":2,"max_months":6,"mg":10,"tablet":"half","days":14,"script_key":"zinc_dose_half"},{"min_months":6,"max_months":60,"mg":20,"tablet":"one","days":14,"script_key":"zinc_dose_full"}],"ors":{"water_litres_per_packet":1,"steps":["wash_hands","measure_water","add_packet","stir","sip_often"],"volume_per_stool_ml":null,"volume_note":"Deliberately null. Per-stool ORS volumes are not in this prototype until a clinician supplies them. The app says 'small, frequent sips' only."},"emergency_keywords":["madad","emergency","108","help","bachao","मदद","इमरजेंसी","बचाओ","१०८","મદદ","ઇમરજન્સી","બચાવો","૧૦૮","ಸಹಾಯ","ಕಾಪಾಡಿ","ತುರ್ತು","೧೦೮"],"sources":[{"used_for":"Zinc dose by age (2-6 months: 10 mg / half tablet; 6 months-5 years: 20 mg / one tablet; 14 days)","title":"Guidance Document on STOP Diarrhoea Campaign 2025, MoHFW / NHM","url":"https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCHA/CH/Schemes/IDCF/IDCF-2025/Guidance_Document_on-STOP_Diarrhoea_Campaign_2025.pdf"},{"used_for":"Zinc half tablet dissolved in breast milk; 14-day regimen; diarrhoea of 14 days or more is referred","title":"Intensified Diarrhoea Control Fortnight Tool Kit, MoHFW / NHM","url":"https://nhm.gov.in/images/pdf/IDCF/Important_Document/IDCF_Tool_Kit.pdf"},{"used_for":"Cross-check of zinc doses (10 mg under 6 months, 20 mg older, 10-14 days)","title":"WHO diarrhoea treatment guidelines","url":"https://cdn.who.int/media/docs/default-source/2021-dha-docs/pnadk428.pdf"}],"needs_clinician_confirmation":["R1: any child under 2 months is sent to a facility. The zinc guidance starts at 2 months; the under-2-month referral itself is my default, not quoted from a source.","R2, R3, R4, R5, R6: these danger signs are standard IMNCI-style referral triggers, but the exact wording and the 6-hour urine window are my defaults.","Y2: 'three or more days' as the yellow threshold is my default.","Y1: whether fever alone should be yellow or should change the advice.","Fever, urine and sunken eyes are optional here to keep to five questions. A clinician should decide whether any must be asked every time.","ORS preparation wording (boiled and cooled water if possible; pause 10 minutes after vomiting, then restart slowly) follows common WHO-style counselling but has not been checked against the Indian guideline text.","Per-stool ORS volumes are intentionally absent (see ors.volume_note).","Red advice 'sip ORS on the way if the child can drink' needs sign-off."]};
 },
 "./scripts.json": function (module, exports, require) {
-module.exports = {"version":"0.1.0","review_status":"NEEDS_NATIVE_SPEAKER_AND_CLINICIAN_REVIEW","notes":["Every sentence the app speaks comes from this file. The language model never writes medical wording.","Scripts are in native script so Indic text-to-speech reads them correctly.","Short sentences on purpose: one idea each, easy to follow when a child is crying.","Hindi and Gujarati were drafted by an AI. A native speaker must review tone and everyday wording; a clinician must approve the medical lines."],"languages":{"hi":{"name":"हिन्दी","bcp47":"hi-IN"},"gu":{"name":"ગુજરાતી","bcp47":"gu-IN"},"en":{"name":"English","bcp47":"en-IN"}},"scripts":{"greeting":{"hi":"नमस्ते, मैं आपकी साथी हूँ। बच्चे को क्या हुआ है? बोलकर बताइए।","gu":"નમસ્તે, હું તમારી સાથી છું. બાળકને શું થયું છે? બોલીને જણાવો.","en":"Namaste, I am your Sathi. What has happened to your child? Please tell me by speaking."},"consent":{"hi":"आप जो बताएँगी, वह सिर्फ़ बच्चे की मदद के लिए रखा जाएगा और चौबीस घंटे में मिटा दिया जाएगा।","gu":"તમે જે કહેશો તે ફક્ત બાળકની મદદ માટે રખાશે અને ચોવીસ કલાકમાં ભૂંસી દેવાશે.","en":"What you tell me is kept only to help your child, and is deleted within twenty-four hours."},"disclaimer":{"hi":"मैं डॉक्टर नहीं हूँ। मैं सिर्फ़ सही कदम बताती हूँ।","gu":"હું ડૉક્ટર નથી. હું ફક્ત સાચાં પગલાં જણાવું છું.","en":"I am not a doctor. I only tell you the right next steps."},"confirm_language":{"hi":"आप {lang_name} में बात कर रही हैं, ठीक है?","gu":"તમે {lang_name}માં વાત કરી રહ્યાં છો, બરાબર?","en":"You are speaking {lang_name}, is that right?"},"q_danger_sign":{"hi":"क्या बच्चा पानी या दूध पी नहीं पा रहा, या बहुत सुस्त है, ढीला पड़ गया है?","gu":"શું બાળક પાણી કે દૂધ પી શકતું નથી, અથવા ખૂબ સુસ્ત છે, ઢીલું પડી ગયું છે?","en":"Is the child unable to drink water or milk, or very sleepy and limp?"},"q_blood":{"hi":"क्या पॉटी में खून आ रहा है?","gu":"શું ઝાડામાં લોહી આવે છે?","en":"Is there blood in the stool?"},"q_vomiting_everything":{"hi":"क्या बच्चा जो भी पीता या खाता है, सब उल्टी कर देता है?","gu":"શું બાળક જે પણ પીએ કે ખાય તે બધું ઊલટી કરી દે છે?","en":"Does the child vomit everything it drinks or eats?"},"q_age_months":{"hi":"बच्चा कितने महीने का है?","gu":"બાળક કેટલા મહિનાનું છે?","en":"How many months old is the child?"},"q_days":{"hi":"कितने दिन से दस्त हो रहे हैं?","gu":"કેટલા દિવસથી ઝાડા થાય છે?","en":"For how many days has the child had diarrhoea?"},"ask_age_vague":{"hi":"लगभग कितने महीने का? अंदाज़े से बताइए। साल में बताएँगी तो भी चलेगा।","gu":"લગભગ કેટલા મહિનાનું? અંદાજે કહો. વર્ષમાં કહેશો તો પણ ચાલશે.","en":"About how many months old? A guess is fine. You can say years too."},"readback":{"hi":"मैंने सुना: {value}। सही है?","gu":"મેં સાંભળ્યું: {value}. બરાબર છે?","en":"I heard: {value}. Is that right?"},"noise":{"hi":"थोड़ी शांत जगह आइए और फ़ोन पास रखिए।","gu":"થોડી શાંત જગ્યાએ આવો અને ફોન નજીક રાખો.","en":"Please move somewhere quieter and hold the phone close."},"silence":{"hi":"मैं सुन रही हूँ। बोलिए।","gu":"હું સાંભળી રહી છું. બોલો.","en":"I am listening. Please speak."},"use_buttons":{"hi":"बटन दबाकर बताइए।","gu":"બટન દબાવીને જણાવો.","en":"Please press a button to answer."},"call_asha_offer":{"hi":"क्या मैं आशा दीदी को बुला दूँ?","gu":"શું હું આશા દીદીને બોલાવું?","en":"Shall I call your ASHA didi?"},"handoff_human":{"hi":"मुझे पक्का नहीं पता। कृपया किसी स्वास्थ्य कर्मचारी से बात कीजिए।","gu":"મને ખાતરી નથી. કૃપા કરીને કોઈ આરોગ્ય કાર્યકર સાથે વાત કરો.","en":"I am not sure. Please speak to a health worker."},"emergency_ack":{"hi":"ठीक है, मैं अभी मदद का रास्ता बताती हूँ।","gu":"ઠીક છે, હું હમણાં જ મદદનો રસ્તો જણાવું છું.","en":"Okay, I will tell you how to get help right now."},"result_red":{"hi":"बच्चे को अभी स्वास्थ्य केंद्र ले जाइए। अगर बच्चा पी पा रहा हो, तो रास्ते में ओआरएस के छोटे-छोटे घूँट पिलाते रहिए। आशा दीदी को भी बताइए। आप एक सौ आठ पर भी फ़ोन कर सकती हैं।","gu":"બાળકને હમણાં જ આરોગ્ય કેન્દ્રે લઈ જાઓ. જો બાળક પી શકતું હોય તો રસ્તામાં ઓઆરએસના નાના નાના ઘૂંટડા પાવતા રહો. આશા દીદીને પણ જણાવો. તમે એકસો આઠ પર પણ ફોન કરી શકો છો.","en":"Please take your child to the health centre right now. If the child can drink, keep giving small sips of ORS on the way. Tell your ASHA didi too. You can also call one-zero-eight."},"result_yellow":{"hi":"ध्यान रखना ज़रूरी है। ओआरएस और ज़िंक दीजिए। चार घंटे बाद इस ऐप में बताइए कि बच्चा कैसा है। अगर बच्चा ज़्यादा बीमार लगे, तो तुरंत स्वास्थ्य केंद्र जाइए।","gu":"ધ્યાન રાખવાની જરૂર છે. ઓઆરએસ અને ઝિંક આપો. ચાર કલાક પછી આ એપમાં જણાવો કે બાળક કેવું છે. બાળક વધુ બીમાર લાગે તો તરત આરોગ્ય કેન્દ્રે જાઓ.","en":"This needs close watching. Give ORS and zinc. In four hours, open this app and tell me how the child is. If the child looks sicker, go to the health centre at once."},"result_green":{"hi":"घर पर देखभाल काफ़ी है। ओआरएस और ज़िंक दीजिए, और खाना व माँ का दूध जारी रखिए।","gu":"ઘરે સંભાળ પૂરતી છે. ઓઆરએસ અને ઝિંક આપો, અને ખોરાક તથા માતાનું દૂધ ચાલુ રાખો.","en":"Care at home is enough. Give ORS and zinc, and keep feeding and breastfeeding."},"ors_steps":{"hi":["साबुन से हाथ धोइए।","एक लीटर साफ़ पीने का पानी लीजिए। हो सके तो उबालकर ठंडा किया हुआ।","पूरा ओआरएस पैकेट पानी में डालिए।","चम्मच से अच्छी तरह घोलिए।","बच्चे को छोटे-छोटे घूँट में बार-बार पिलाइए। उल्टी हो जाए तो दस मिनट रुककर फिर धीरे-धीरे शुरू कीजिए।"],"gu":["સાબુથી હાથ ધોઓ.","એક લિટર સ્વચ્છ પીવાનું પાણી લો. શક્ય હોય તો ઉકાળીને ઠંડું કરેલું.","આખું ઓઆરએસ પેકેટ પાણીમાં નાખો.","ચમચીથી સારી રીતે હલાવો.","બાળકને નાના નાના ઘૂંટડે વારંવાર પાવો. ઊલટી થાય તો દસ મિનિટ રોકાઈને ફરી ધીમે ધીમે શરૂ કરો."],"en":["Wash your hands with soap.","Take one litre of clean drinking water, boiled and cooled if possible.","Put the whole ORS packet into the water.","Stir it well with a spoon.","Give the child small sips, again and again. If the child vomits, wait ten minutes and then start again slowly."]},"zinc_intro":{"hi":"ज़िंक की गोली रोज़ एक बार दीजिए, पूरे चौदह दिन, दस्त रुक जाएँ तब भी।","gu":"ઝિંકની ગોળી રોજ એક વાર આપો, પૂરા ચૌદ દિવસ, ઝાડા બંધ થઈ જાય તો પણ.","en":"Give one zinc tablet once a day, for the full fourteen days, even after the diarrhoea stops."},"zinc_dose_half":{"hi":"आपके बच्चे के लिए आधी गोली, यानी दस मिलीग्राम। उसे माँ के दूध या चम्मच में घोलकर दीजिए।","gu":"તમારા બાળક માટે અડધી ગોળી, એટલે દસ મિલિગ્રામ. તેને માતાના દૂધ કે ચમચીમાં ઓગાળીને આપો.","en":"For your child, half a tablet, which is ten milligrams. Dissolve it in breast milk or on a spoon."},"zinc_dose_full":{"hi":"आपके बच्चे के लिए एक पूरी गोली, यानी बीस मिलीग्राम। उसे साफ़ पानी में घोलकर दीजिए।","gu":"તમારા બાળક માટે એક આખી ગોળી, એટલે વીસ મિલિગ્રામ. તેને સ્વચ્છ પાણીમાં ઓગાળીને આપો.","en":"For your child, one whole tablet, which is twenty milligrams. Dissolve it in clean water."},"feeding":{"hi":"बच्चे को खाना और माँ का दूध देते रहिए।","gu":"બાળકને ખોરાક અને માતાનું દૂધ આપતાં રહો.","en":"Keep feeding your child, and keep breastfeeding."},"danger_watch":{"hi":"इनमें से कुछ भी दिखे तो तुरंत स्वास्थ्य केंद्र जाइए: बच्चा पी न पाए, बहुत सुस्त हो जाए, पॉटी में खून आए, बार-बार उल्टी हो, या पेशाब न हो।","gu":"આમાંથી કંઈ દેખાય તો તરત આરોગ્ય કેન્દ્રે જાઓ: બાળક પી ન શકે, ખૂબ સુસ્ત થઈ જાય, ઝાડામાં લોહી આવે, વારંવાર ઊલટી થાય, અથવા પેશાબ ન થાય.","en":"If you see any of these, go to the health centre at once: the child cannot drink, becomes very sleepy, has blood in the stool, keeps vomiting, or passes no urine."},"followup_4h":{"hi":"चार घंटे हो गए। क्या बच्चा पी रहा है और ठीक लग रहा है?","gu":"ચાર કલાક થઈ ગયા. શું બાળક પી રહ્યું છે અને સારું લાગે છે?","en":"Four hours have passed. Is the child drinking and looking better?"},"followup_better":{"hi":"अच्छी बात है। ओआरएस और ज़िंक देते रहिए। कल इस ऐप में फिर बताइए।","gu":"સારી વાત છે. ઓઆરએસ અને ઝિંક આપતાં રહો. કાલે આ એપમાં ફરી જણાવજો.","en":"That is good. Keep giving ORS and zinc. Tell me again tomorrow in this app."},"ask_village":{"hi":"आपके गाँव का नाम क्या है?","gu":"તમારા ગામનું નામ શું છે?","en":"What is the name of your village?"},"village_unknown":{"hi":"गाँव नहीं मिला। कृपया एक सौ आठ पर फ़ोन कीजिए।","gu":"ગામ મળ્યું નહીં. કૃપા કરીને એકસો આઠ પર ફોન કરો.","en":"I could not find your village. Please call one-zero-eight."},"asha_alert_sent":{"hi":"यह केस आशा दीदी के लिए दर्ज हो गया है।","gu":"આ કેસ આશા દીદી માટે નોંધાઈ ગયો છે.","en":"This case has been recorded for your ASHA didi."}}};
+module.exports = {"version":"0.1.0","review_status":"NEEDS_NATIVE_SPEAKER_AND_CLINICIAN_REVIEW","review_status_kn":"AI_DRAFT_UNREVIEWED: needs native Kannada speaker and clinician review","notes":["Every sentence the app speaks comes from this file. The language model never writes medical wording.","Scripts are in native script so Indic text-to-speech reads them correctly.","Short sentences on purpose: one idea each, easy to follow when a child is crying.","Hindi and Gujarati were drafted by an AI. A native speaker must review tone and everyday wording; a clinician must approve the medical lines.","Kannada (kn) was drafted by an AI and has NOT been reviewed. A native Kannada speaker must review tone and everyday wording, and a clinician must approve every Kannada medical line (ORS, zinc dose, danger signs) before use."],"languages":{"hi":{"name":"हिन्दी","bcp47":"hi-IN"},"gu":{"name":"ગુજરાતી","bcp47":"gu-IN"},"en":{"name":"English","bcp47":"en-IN"},"kn":{"name":"ಕನ್ನಡ","bcp47":"kn-IN"}},"scripts":{"greeting":{"hi":"नमस्ते, मैं आपकी साथी हूँ। बच्चे को क्या हुआ है? बोलकर बताइए।","gu":"નમસ્તે, હું તમારી સાથી છું. બાળકને શું થયું છે? બોલીને જણાવો.","en":"Namaste, I am your Sathi. What has happened to your child? Please tell me by speaking.","kn":"ನಮಸ್ಕಾರ, ನಾನು ನಿಮ್ಮ ಜೊತೆಗಾತಿ. ಮಗುವಿಗೆ ಏನಾಗಿದೆ? ಮಾತಾಡಿ ಹೇಳಿ."},"consent":{"hi":"आप जो बताएँगी, वह सिर्फ़ बच्चे की मदद के लिए इस्तेमाल होगा। मैं आपकी आवाज़, नाम या फ़ोन नंबर नहीं रखती, और आप कोई भी केस कभी भी हटा सकती हैं।","gu":"તમે જે કહેશો તે ફક્ત બાળકની મદદ માટે વપરાશે. હું તમારો અવાજ, નામ કે ફોન નંબર રાખતી નથી, અને તમે કોઈ પણ કેસ ગમે ત્યારે ભૂંસી શકો છો.","en":"What you tell me is only used to help your child. I do not keep your voice, name or phone number, and you can delete a case any time.","kn":"ನೀವು ಹೇಳುವುದನ್ನು ಮಗುವಿನ ಸಹಾಯಕ್ಕೆ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ನಾನು ನಿಮ್ಮ ಧ್ವನಿ, ಹೆಸರು ಅಥವಾ ಫೋನ್ ನಂಬರ್ ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ, ಮತ್ತು ನೀವು ಯಾವ ಕೇಸ್ ಅನ್ನು ಬೇಕಾದರೂ ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು."},"disclaimer":{"hi":"मैं डॉक्टर नहीं हूँ। मैं सिर्फ़ सही कदम बताती हूँ।","gu":"હું ડૉક્ટર નથી. હું ફક્ત સાચાં પગલાં જણાવું છું.","en":"I am not a doctor. I only tell you the right next steps.","kn":"ನಾನು ಡಾಕ್ಟರ್ ಅಲ್ಲ. ನಾನು ಸರಿಯಾದ ಮುಂದಿನ ಹೆಜ್ಜೆಗಳನ್ನು ಮಾತ್ರ ಹೇಳುತ್ತೇನೆ."},"confirm_language":{"hi":"आप {lang_name} में बात कर रही हैं, ठीक है?","gu":"તમે {lang_name}માં વાત કરી રહ્યાં છો, બરાબર?","en":"You are speaking {lang_name}, is that right?","kn":"ನೀವು {lang_name} ಭಾಷೆಯಲ್ಲಿ ಮಾತಾಡುತ್ತಿದ್ದೀರಿ, ಸರಿ ತಾನೇ?"},"q_danger_sign":{"hi":"क्या बच्चा पानी या दूध पी नहीं पा रहा, या बहुत सुस्त है, ढीला पड़ गया है?","gu":"શું બાળક પાણી કે દૂધ પી શકતું નથી, અથવા ખૂબ સુસ્ત છે, ઢીલું પડી ગયું છે?","en":"Is the child unable to drink water or milk, or very sleepy and limp?","kn":"ಮಗುವಿಗೆ ನೀರು ಅಥವಾ ಹಾಲು ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲವೇ, ಅಥವಾ ಮಗು ತುಂಬಾ ಸುಸ್ತಾಗಿ, ಮೈ ಸಡಿಲವಾಗಿ ಬಿದ್ದುಕೊಂಡಿದೆಯೇ?"},"q_blood":{"hi":"क्या पॉटी में खून आ रहा है?","gu":"શું ઝાડામાં લોહી આવે છે?","en":"Is there blood in the stool?","kn":"ಮಲದಲ್ಲಿ ರಕ್ತ ಬರುತ್ತಿದೆಯೇ?"},"q_vomiting_everything":{"hi":"क्या बच्चा जो भी पीता या खाता है, सब उल्टी कर देता है?","gu":"શું બાળક જે પણ પીએ કે ખાય તે બધું ઊલટી કરી દે છે?","en":"Does the child vomit everything it drinks or eats?","kn":"ಮಗು ಏನು ಕುಡಿದರೂ, ಏನು ತಿಂದರೂ, ಎಲ್ಲವನ್ನೂ ವಾಂತಿ ಮಾಡುತ್ತಿದೆಯೇ?"},"q_age_months":{"hi":"बच्चा कितने महीने का है?","gu":"બાળક કેટલા મહિનાનું છે?","en":"How many months old is the child?","kn":"ಮಗುವಿಗೆ ಎಷ್ಟು ತಿಂಗಳು?"},"q_days":{"hi":"कितने दिन से दस्त हो रहे हैं?","gu":"કેટલા દિવસથી ઝાડા થાય છે?","en":"For how many days has the child had diarrhoea?","kn":"ಎಷ್ಟು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ?"},"ask_age_vague":{"hi":"लगभग कितने महीने का? अंदाज़े से बताइए। साल में बताएँगी तो भी चलेगा।","gu":"લગભગ કેટલા મહિનાનું? અંદાજે કહો. વર્ષમાં કહેશો તો પણ ચાલશે.","en":"About how many months old? A guess is fine. You can say years too.","kn":"ಸುಮಾರು ಎಷ್ಟು ತಿಂಗಳು? ಅಂದಾಜಾಗಿ ಹೇಳಿ. ವರ್ಷದಲ್ಲಿ ಹೇಳಿದರೂ ಪರವಾಗಿಲ್ಲ."},"readback":{"hi":"मैंने सुना: {value}। सही है?","gu":"મેં સાંભળ્યું: {value}. બરાબર છે?","en":"I heard: {value}. Is that right?","kn":"ನಾನು ಕೇಳಿದ್ದು: {value}. ಸರಿಯೇ?"},"noise":{"hi":"थोड़ी शांत जगह आइए और फ़ोन पास रखिए।","gu":"થોડી શાંત જગ્યાએ આવો અને ફોન નજીક રાખો.","en":"Please move somewhere quieter and hold the phone close.","kn":"ಸ್ವಲ್ಪ ಶಾಂತವಾದ ಜಾಗಕ್ಕೆ ಬನ್ನಿ, ಫೋನ್ ಹತ್ತಿರ ಹಿಡಿಯಿರಿ."},"silence":{"hi":"मैं सुन रही हूँ। बोलिए।","gu":"હું સાંભળી રહી છું. બોલો.","en":"I am listening. Please speak.","kn":"ನಾನು ಕೇಳುತ್ತಿದ್ದೇನೆ. ಮಾತಾಡಿ."},"use_buttons":{"hi":"बटन दबाकर बताइए।","gu":"બટન દબાવીને જણાવો.","en":"Please press a button to answer.","kn":"ಬಟನ್ ಒತ್ತಿ ಉತ್ತರಿಸಿ."},"call_asha_offer":{"hi":"क्या मैं आशा दीदी को बुला दूँ?","gu":"શું હું આશા દીદીને બોલાવું?","en":"Shall I call your ASHA didi?","kn":"ನಾನು ಆಶಾ ಅಕ್ಕನನ್ನು ಕರೆಯಲೇ?"},"handoff_human":{"hi":"मुझे पक्का नहीं पता। कृपया किसी स्वास्थ्य कर्मचारी से बात कीजिए।","gu":"મને ખાતરી નથી. કૃપા કરીને કોઈ આરોગ્ય કાર્યકર સાથે વાત કરો.","en":"I am not sure. Please speak to a health worker.","kn":"ನನಗೆ ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಯಾರಾದರೂ ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತರ ಜೊತೆ ಮಾತಾಡಿ."},"emergency_ack":{"hi":"ठीक है, मैं अभी मदद का रास्ता बताती हूँ।","gu":"ઠીક છે, હું હમણાં જ મદદનો રસ્તો જણાવું છું.","en":"Okay, I will tell you how to get help right now.","kn":"ಸರಿ, ಈಗಲೇ ಸಹಾಯ ಪಡೆಯುವ ದಾರಿ ಹೇಳುತ್ತೇನೆ."},"result_red":{"hi":"बच्चे को अभी स्वास्थ्य केंद्र ले जाइए। अगर बच्चा पी पा रहा हो, तो रास्ते में ओआरएस के छोटे-छोटे घूँट पिलाते रहिए। आशा दीदी को भी बताइए। आप एक सौ आठ पर भी फ़ोन कर सकती हैं।","gu":"બાળકને હમણાં જ આરોગ્ય કેન્દ્રે લઈ જાઓ. જો બાળક પી શકતું હોય તો રસ્તામાં ઓઆરએસના નાના નાના ઘૂંટડા પાવતા રહો. આશા દીદીને પણ જણાવો. તમે એકસો આઠ પર પણ ફોન કરી શકો છો.","en":"Please take your child to the health centre right now. If the child can drink, keep giving small sips of ORS on the way. Tell your ASHA didi too. You can also call one-zero-eight.","kn":"ಮಗುವನ್ನು ಈಗಲೇ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಕರೆದುಕೊಂಡು ಹೋಗಿ. ಮಗು ಕುಡಿಯಬಲ್ಲದಾದರೆ, ದಾರಿಯಲ್ಲಿ ಒಆರ್‌ಎಸ್ ಅನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಗುಟುಕು ಕುಡಿಸುತ್ತಾ ಇರಿ. ಆಶಾ ಅಕ್ಕನಿಗೂ ತಿಳಿಸಿ. ನೀವು ನೂರ ಎಂಟಕ್ಕೂ ಫೋನ್ ಮಾಡಬಹುದು."},"result_yellow":{"hi":"ध्यान रखना ज़रूरी है। ओआरएस और ज़िंक दीजिए। चार घंटे बाद इस ऐप में बताइए कि बच्चा कैसा है। अगर बच्चा ज़्यादा बीमार लगे, तो तुरंत स्वास्थ्य केंद्र जाइए।","gu":"ધ્યાન રાખવાની જરૂર છે. ઓઆરએસ અને ઝિંક આપો. ચાર કલાક પછી આ એપમાં જણાવો કે બાળક કેવું છે. બાળક વધુ બીમાર લાગે તો તરત આરોગ્ય કેન્દ્રે જાઓ.","en":"This needs close watching. Give ORS and zinc. In four hours, open this app and tell me how the child is. If the child looks sicker, go to the health centre at once.","kn":"ಗಮನವಿಡುವುದು ಮುಖ್ಯ. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡಿ. ನಾಲ್ಕು ಗಂಟೆ ನಂತರ ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಗು ಹೇಗಿದೆ ಎಂದು ಹೇಳಿ. ಮಗುವಿನ ಹುಷಾರು ಇನ್ನೂ ಕೆಟ್ಟಂತೆ ಕಂಡರೆ, ತಕ್ಷಣ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ."},"result_green":{"hi":"घर पर देखभाल काफ़ी है। ओआरएस और ज़िंक दीजिए, और खाना व माँ का दूध जारी रखिए।","gu":"ઘરે સંભાળ પૂરતી છે. ઓઆરએસ અને ઝિંક આપો, અને ખોરાક તથા માતાનું દૂધ ચાલુ રાખો.","en":"Care at home is enough. Give ORS and zinc, and keep feeding and breastfeeding.","kn":"ಮನೆಯಲ್ಲೇ ಆರೈಕೆ ಸಾಕು. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡಿ, ಮತ್ತು ಊಟ ಹಾಗೂ ಎದೆಹಾಲು ಕೊಡುತ್ತಲೇ ಇರಿ."},"ors_steps":{"hi":["साबुन से हाथ धोइए।","एक लीटर साफ़ पीने का पानी लीजिए। हो सके तो उबालकर ठंडा किया हुआ।","पूरा ओआरएस पैकेट पानी में डालिए।","चम्मच से अच्छी तरह घोलिए।","बच्चे को छोटे-छोटे घूँट में बार-बार पिलाइए। उल्टी हो जाए तो दस मिनट रुककर फिर धीरे-धीरे शुरू कीजिए।"],"gu":["સાબુથી હાથ ધોઓ.","એક લિટર સ્વચ્છ પીવાનું પાણી લો. શક્ય હોય તો ઉકાળીને ઠંડું કરેલું.","આખું ઓઆરએસ પેકેટ પાણીમાં નાખો.","ચમચીથી સારી રીતે હલાવો.","બાળકને નાના નાના ઘૂંટડે વારંવાર પાવો. ઊલટી થાય તો દસ મિનિટ રોકાઈને ફરી ધીમે ધીમે શરૂ કરો."],"en":["Wash your hands with soap.","Take one litre of clean drinking water, boiled and cooled if possible.","Put the whole ORS packet into the water.","Stir it well with a spoon.","Give the child small sips, again and again. If the child vomits, wait ten minutes and then start again slowly."],"kn":["ಸೋಪಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ.","ಒಂದು ಲೀಟರ್ ಸ್ವಚ್ಛವಾದ ಕುಡಿಯುವ ನೀರು ತೆಗೆದುಕೊಳ್ಳಿ. ಆಗುವುದಾದರೆ ಕುದಿಸಿ ಆರಿಸಿದ ನೀರು.","ಇಡೀ ಒಆರ್‌ಎಸ್ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ನೀರಿಗೆ ಹಾಕಿ.","ಚಮಚದಿಂದ ಚೆನ್ನಾಗಿ ಕಲಕಿ.","ಮಗುವಿಗೆ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಗುಟುಕು, ಮತ್ತೆ ಮತ್ತೆ ಕುಡಿಸಿ. ವಾಂತಿ ಆದರೆ ಹತ್ತು ನಿಮಿಷ ಕಾದು, ಮತ್ತೆ ನಿಧಾನವಾಗಿ ಶುರು ಮಾಡಿ."]},"zinc_intro":{"hi":"ज़िंक की गोली रोज़ एक बार दीजिए, पूरे चौदह दिन, दस्त रुक जाएँ तब भी।","gu":"ઝિંકની ગોળી રોજ એક વાર આપો, પૂરા ચૌદ દિવસ, ઝાડા બંધ થઈ જાય તો પણ.","en":"Give one zinc tablet once a day, for the full fourteen days, even after the diarrhoea stops.","kn":"ಜಿಂಕ್ ಮಾತ್ರೆಯನ್ನು ದಿನಕ್ಕೆ ಒಂದು ಸಲ ಕೊಡಿ, ಪೂರ್ತಿ ಹದಿನಾಲ್ಕು ದಿನ, ಭೇದಿ ನಿಂತರೂ ಸಹ."},"zinc_dose_half":{"hi":"आपके बच्चे के लिए आधी गोली, यानी दस मिलीग्राम। उसे माँ के दूध या चम्मच में घोलकर दीजिए।","gu":"તમારા બાળક માટે અડધી ગોળી, એટલે દસ મિલિગ્રામ. તેને માતાના દૂધ કે ચમચીમાં ઓગાળીને આપો.","en":"For your child, half a tablet, which is ten milligrams. Dissolve it in breast milk or on a spoon.","kn":"ನಿಮ್ಮ ಮಗುವಿಗೆ ಅರ್ಧ ಮಾತ್ರೆ, ಅಂದರೆ ಹತ್ತು ಮಿಲಿಗ್ರಾಂ. ಅದನ್ನು ಎದೆಹಾಲಿನಲ್ಲಿ ಅಥವಾ ಚಮಚದಲ್ಲಿ ಕರಗಿಸಿ ಕೊಡಿ."},"zinc_dose_full":{"hi":"आपके बच्चे के लिए एक पूरी गोली, यानी बीस मिलीग्राम। उसे साफ़ पानी में घोलकर दीजिए।","gu":"તમારા બાળક માટે એક આખી ગોળી, એટલે વીસ મિલિગ્રામ. તેને સ્વચ્છ પાણીમાં ઓગાળીને આપો.","en":"For your child, one whole tablet, which is twenty milligrams. Dissolve it in clean water.","kn":"ನಿಮ್ಮ ಮಗುವಿಗೆ ಒಂದು ಪೂರ್ತಿ ಮಾತ್ರೆ, ಅಂದರೆ ಇಪ್ಪತ್ತು ಮಿಲಿಗ್ರಾಂ. ಅದನ್ನು ಸ್ವಚ್ಛವಾದ ನೀರಿನಲ್ಲಿ ಕರಗಿಸಿ ಕೊಡಿ."},"feeding":{"hi":"बच्चे को खाना और माँ का दूध देते रहिए।","gu":"બાળકને ખોરાક અને માતાનું દૂધ આપતાં રહો.","en":"Keep feeding your child, and keep breastfeeding.","kn":"ಮಗುವಿಗೆ ಊಟ ಮತ್ತು ಎದೆಹಾಲು ಕೊಡುತ್ತಲೇ ಇರಿ."},"danger_watch":{"hi":"इनमें से कुछ भी दिखे तो तुरंत स्वास्थ्य केंद्र जाइए: बच्चा पी न पाए, बहुत सुस्त हो जाए, पॉटी में खून आए, बार-बार उल्टी हो, या पेशाब न हो।","gu":"આમાંથી કંઈ દેખાય તો તરત આરોગ્ય કેન્દ્રે જાઓ: બાળક પી ન શકે, ખૂબ સુસ્ત થઈ જાય, ઝાડામાં લોહી આવે, વારંવાર ઊલટી થાય, અથવા પેશાબ ન થાય.","en":"If you see any of these, go to the health centre at once: the child cannot drink, becomes very sleepy, has blood in the stool, keeps vomiting, or passes no urine.","kn":"ಇವುಗಳಲ್ಲಿ ಯಾವುದೇ ಕಂಡರೂ ತಕ್ಷಣ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ: ಮಗು ಕುಡಿಯಲು ಆಗದಿದ್ದರೆ, ತುಂಬಾ ಸುಸ್ತಾದರೆ, ಮಲದಲ್ಲಿ ರಕ್ತ ಬಂದರೆ, ಮತ್ತೆ ಮತ್ತೆ ವಾಂತಿ ಆದರೆ, ಅಥವಾ ಮೂತ್ರ ಆಗದಿದ್ದರೆ."},"followup_4h":{"hi":"चार घंटे हो गए। क्या बच्चा पी रहा है और ठीक लग रहा है?","gu":"ચાર કલાક થઈ ગયા. શું બાળક પી રહ્યું છે અને સારું લાગે છે?","en":"Four hours have passed. Is the child drinking and looking better?","kn":"ನಾಲ್ಕು ಗಂಟೆ ಆಯಿತು. ಮಗು ಕುಡಿಯುತ್ತಿದೆಯೇ, ಹುಷಾರಾಗಿ ಕಾಣುತ್ತಿದೆಯೇ?"},"followup_better":{"hi":"अच्छी बात है। ओआरएस और ज़िंक देते रहिए। कल इस ऐप में फिर बताइए।","gu":"સારી વાત છે. ઓઆરએસ અને ઝિંક આપતાં રહો. કાલે આ એપમાં ફરી જણાવજો.","en":"That is good. Keep giving ORS and zinc. Tell me again tomorrow in this app.","kn":"ಒಳ್ಳೆಯದು. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡುತ್ತಲೇ ಇರಿ. ನಾಳೆ ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮತ್ತೆ ಹೇಳಿ."},"ask_village":{"hi":"आपके गाँव का नाम क्या है?","gu":"તમારા ગામનું નામ શું છે?","en":"What is the name of your village?","kn":"ನಿಮ್ಮ ಊರಿನ ಹೆಸರೇನು?"},"village_unknown":{"hi":"गाँव नहीं मिला। कृपया एक सौ आठ पर फ़ोन कीजिए।","gu":"ગામ મળ્યું નહીં. કૃપા કરીને એકસો આઠ પર ફોન કરો.","en":"I could not find your village. Please call one-zero-eight.","kn":"ಊರು ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನೂರ ಎಂಟಕ್ಕೆ ಫೋನ್ ಮಾಡಿ."},"asha_alert_sent":{"hi":"यह केस आशा दीदी के लिए दर्ज हो गया है।","gu":"આ કેસ આશા દીદી માટે નોંધાઈ ગયો છે.","en":"This case has been recorded for your ASHA didi.","kn":"ಈ ಕೇಸ್ ಆಶಾ ಅಕ್ಕನಿಗಾಗಿ ದಾಖಲಾಗಿದೆ."}}};
 },
 "./cases": function (module, exports, require) {
 'use strict';
@@ -214,7 +214,7 @@ module.exports = {
 /**
  * Keyless extractor: speech transcript -> structured fields.
  *
- * Works in Hindi, Gujarati, English and romanised Hinglish/Gujlish with no API key.
+ * Works in Hindi, Gujarati, Kannada, English and romanised Hinglish/Gujlish/Kannada with no API key.
  * It is deliberately simple and deterministic. An LLM adapter can replace it later,
  * but the prototype never depends on one.
  *
@@ -227,11 +227,12 @@ const { isEmergency } = require('./triage');
 
 function normalise(text) {
   let t = String(text || '').toLowerCase().normalize('NFD');
-  t = t.replace(/[\u093C\u0ABC]/g, ''); // nukta (ज़ -> ज)
+  t = t.replace(/[\u093C\u0ABC\u0CBC]/g, ''); // nukta (ज़ -> ज; also Gujarati and Kannada)
   t = t.normalize('NFC');
   t = t.replace(/\u0901/g, '\u0902').replace(/\u0A81/g, '\u0A82'); // chandrabindu -> anusvara
   t = t.replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966)); // Devanagari digits
   t = t.replace(/[\u0AE6-\u0AEF]/g, (d) => String(d.charCodeAt(0) - 0x0AE6)); // Gujarati digits
+  t = t.replace(/[\u0CE6-\u0CEF]/g, (d) => String(d.charCodeAt(0) - 0x0CE6)); // Kannada digits
   return t;
 }
 
@@ -260,71 +261,117 @@ const NUMBER_WORDS = {
   'એક': 1, 'બે': 2, 'ત્રણ': 3, 'ચાર': 4, 'પાંચ': 5, 'છ': 6, 'સાત': 7, 'આઠ': 8, 'નવ': 9, 'દસ': 10,
   'અગિયાર': 11, 'બાર': 12, 'તેર': 13, 'ચૌદ': 14, 'પંદર': 15, 'સોળ': 16, 'સત્તર': 17, 'અઢાર': 18,
   'ઓગણીસ': 19, 'વીસ': 20, 'ચોવીસ': 24, 'છત્રીસ': 36, 'દોઢ': 1.5, 'અઢી': 2.5,
+  // Kannada (with common spoken short forms: ಎರಡ್, ಮೂರ್, ನಾಕು)
+  'ಒಂದು': 1, 'ಒಂದ್': 1, 'ಎರಡು': 2, 'ಎರಡ್': 2, 'ಮೂರು': 3, 'ಮೂರ್': 3, 'ನಾಲ್ಕು': 4, 'ನಾಲ್ಕ್': 4, 'ನಾಕು': 4,
+  'ಐದು': 5, 'ಐದ್': 5, 'ಆರು': 6, 'ಏಳು': 7, 'ಎಂಟು': 8, 'ಒಂಬತ್ತು': 9, 'ಒಂಭತ್ತು': 9, 'ಹತ್ತು': 10,
+  'ಹನ್ನೊಂದು': 11, 'ಹನ್ನೆರಡು': 12, 'ಹದಿಮೂರು': 13, 'ಹದಿನಾಲ್ಕು': 14, 'ಹದಿನೈದು': 15, 'ಹದಿನಾರು': 16,
+  'ಹದಿನೇಳು': 17, 'ಹದಿನೆಂಟು': 18, 'ಹತ್ತೊಂಬತ್ತು': 19, 'ಇಪ್ಪತ್ತು': 20, 'ಇಪ್ಪತ್ನಾಲ್ಕು': 24, 'ಮೂವತ್ತಾರು': 36,
+  'ಒಂದೂವರೆ': 1.5, 'ಎರಡೂವರೆ': 2.5,
+  // Kannada, romanised
+  ondu: 1, eradu: 2, mooru: 3, muru: 3, naalku: 4, nalku: 4, aidu: 5, aaru: 6, elu: 7, entu: 8,
+  ombattu: 9, hattu: 10, hanneradu: 12, hadinalku: 14, ippattu: 20, onduvare: 1.5, eraduvare: 2.5,
 };
 
 const UNITS = {
   day: {
-    exact: ['din', 'dino', 'dinon', 'divas', 'diwas', 'day', 'days'],
-    stems: ['दिन', 'દિવસ'],
+    exact: ['din', 'dino', 'dinon', 'divas', 'diwas', 'day', 'days', 'dina', 'dinadinda', 'dinagalinda', 'dinagalu', 'dinada'],
+    stems: ['दिन', 'દિવસ', 'ದಿನ'],
   },
   week: {
-    exact: ['hafta', 'hafte', 'hafton', 'haftey', 'week', 'weeks', 'athvadiya', 'athwadiya'],
-    stems: ['हफ्त', 'सप्ताह', 'અઠવાડિ'],
+    exact: ['hafta', 'hafte', 'hafton', 'haftey', 'week', 'weeks', 'athvadiya', 'athwadiya', 'vaara', 'vaaradinda', 'vaaragalinda'],
+    stems: ['हफ्त', 'सप्ताह', 'અઠવાડિ', 'ವಾರ'],
   },
   month: {
-    exact: ['mahina', 'mahine', 'mahinon', 'mahino', 'mahinaa', 'month', 'months', 'maas', 'mas'],
-    stems: ['महीन', 'महिन', 'મહિન', 'મહીન', 'मास', 'માસ'],
+    exact: ['mahina', 'mahine', 'mahinon', 'mahino', 'mahinaa', 'month', 'months', 'maas', 'mas', 'tingalu', 'tingala', 'thingalu', 'thingala', 'tingalinda'],
+    stems: ['महीन', 'महिन', 'મહિન', 'મહીન', 'मास', 'માસ', 'ತಿಂಗಳ'],
   },
   year: {
-    exact: ['saal', 'saalon', 'sal', 'salon', 'year', 'years', 'yr', 'yrs', 'baras', 'varsh', 'varas'],
-    stems: ['साल', 'वर्ष', 'बरस', 'વર્ષ', 'વરસ'],
+    exact: ['saal', 'saalon', 'sal', 'salon', 'year', 'years', 'yr', 'yrs', 'baras', 'varsh', 'varas', 'varsha', 'varshada'],
+    stems: ['साल', 'वर्ष', 'बरस', 'વર્ષ', 'વરસ', 'ವರ್ಷ', 'ವರುಷ'],
   },
 };
 
 const AGE_MARKERS = new Set(['ka', 'ki', 'ke', 'का', 'की', 'के', 'નું', 'ની', 'નો', 'old']);
+// Kannada marks "old" on the unit itself (genitive): "ಎರಡು ದಿನದ ಮಗು" = a 2-day-old baby, while
+// "ಎರಡು ದಿನದಿಂದ" = for 2 days. Only these exact genitive forms mean age.
+const KN_AGE_UNIT_FORMS = new Set(['ದಿನದ', 'ವಾರದ', 'dinada']);
 
 const KW = {
-  blood: ['khoon', 'khun', 'blood', 'lohi', 'खून', 'रक्त', 'લોહી'],
-  fever: ['bukhar', 'bukhaar', 'tav', 'taav', 'fever', 'temperature', 'बुखार', 'તાવ'],
-  vomit: ['ulti', 'ultee', 'vomit', 'vomiting', 'vomited', 'उल्टी', 'उलटी', 'ઊલટી', 'ઉલટી'],
-  everything: ['sab', 'sabkuch', 'sara', 'har', 'everything', 'all', 'badhu', 'badhun', 'सब', 'सारा', 'हर', 'બધું', 'બધુ', 'દરેક'],
+  blood: ['khoon', 'khun', 'blood', 'lohi', 'खून', 'रक्त', 'લોહી', 'ರಕ್ತ', 'rakta', 'raktha'],
+  fever: ['bukhar', 'bukhaar', 'tav', 'taav', 'fever', 'temperature', 'बुखार', 'તાવ', 'ಜ್ವರ', 'jvara', 'jwara'],
+  vomit: ['ulti', 'ultee', 'vomit', 'vomiting', 'vomited', 'उल्टी', 'उलटी', 'ઊલટી', 'ઉલટી', 'ವಾಂತಿ', 'vanti', 'vaanti', 'vanthi', 'vaanthi'],
+  everything: [
+    'sab', 'sabkuch', 'sara', 'har', 'everything', 'all', 'badhu', 'badhun', 'सब', 'सारा', 'हर', 'બધું', 'બધુ', 'દરેક',
+    'ಎಲ್ಲ', 'ಏನೇ', 'ಏನು', 'ella', 'ellaa', 'ellavu', 'ellavannu',
+  ],
   sleepy: [
     'sust', 'susti', 'behosh', 'dheela', 'dhila', 'sleepy', 'limp', 'lethargic', 'unconscious',
     'सुस्त', 'सुस्ती', 'बेहोश', 'ढीला', 'ढीली', 'સુસ્ત', 'બેભાન', 'ઢીલ',
+    // Kannada: tired/weak, dull, limp/drooping, fainted. Plain "sleep" (ನಿದ್ದೆ) is handled separately below.
+    'ಸುಸ್ತ', 'ಸುಸ್ತು', 'ಮಂಕು', 'ಮಂಕಾಗ', 'ನಿತ್ರಾಣ', 'ಜೋತು', 'ಜೋಲು', 'ಸಡಿಲ', 'ಮೂರ್ಛೆ', 'ಮೂರ್ಚೆ', 'ಎಬ್ಬಿಸ',
+    'sustu', 'susthu', 'manku', 'nitrana',
   ],
   drinkWord: [
     'paani', 'pani', 'doodh', 'dudh', 'water', 'milk', 'kuch', 'anything',
     'पानी', 'दूध', 'कुछ', 'પાણી', 'દૂધ', 'કંઈ', 'કાંઈ',
+    'ನೀರು', 'ನೀರನ್ನ', 'ಹಾಲು', 'ಹಾಲನ್ನ', 'ಎದೆಹಾಲ', 'ಏನೂ', 'ಏನನ್ನೂ', 'neeru', 'niru', 'haalu', 'halu', 'enoo',
   ],
   drinkVerb: [
     'pi', 'pee', 'peeta', 'pita', 'peena', 'drink', 'drinking', 'drank', 'le', 'leta', 'lena',
     'पी', 'पीता', 'पीती', 'पीते', 'पीना', 'पिता', 'ले', 'लेता', 'लेती', 'પી', 'પીતું', 'પીવું', 'લે', 'લેતું',
+    'ಕುಡಿ', 'ಕುಡೀ', 'kudi', 'kudee',
   ],
-  urine: ['peshab', 'pesab', 'urine', 'पेशाब', 'પેશાબ'],
-  eyes: ['dhans', 'dhansi', 'sunken', 'धंस', 'धस', 'ઊંડી'],
+  urine: ['peshab', 'pesab', 'urine', 'पेशाब', 'પેશાબ', 'ಮೂತ್ರ', 'ಉಚ್ಚೆ', 'mootra', 'muthra', 'mutra', 'uchche'],
+  eyes: ['dhans', 'dhansi', 'sunken', 'धंस', 'धस', 'ઊંડી', 'ಗುಳಿ', 'guli'],
+  // Kannada words whose NEGATION is the danger sign: "ಪ್ರಜ್ಞೆ ಇಲ್ಲ" (not conscious), "ಎಚ್ಚರ ಇಲ್ಲ" (not awake).
+  awake: ['ಪ್ರಜ್ಞೆ', 'ಎಚ್ಚರ', 'prajne', 'prajnye', 'echchara', 'echara'],
+  // Kannada "sleep": only a danger sign when it is "too much" sleep, never "sleeping well".
+  sleep: ['ನಿದ್ದೆ', 'ನಿದ್ರೆ', 'nidde', 'nidre'],
+  tooMuch: ['ತುಂಬಾ', 'ತುಂಬ', 'ಜಾಸ್ತಿ', 'ಅತಿಯಾಗಿ', 'ಯಾವಾಗಲೂ', 'ಬರೀ', 'thumba', 'tumba', 'jaasti', 'jasti'],
 };
 
 // Negation after a keyword ("khoon nahi aa raha") and before it ("no blood", "bina khoon").
 const NEG_AFTER = new Set([
   'nahi', 'nahin', 'nhi', 'nai', 'na', 'not', 'no', 'never',
   'नहीं', 'नही', 'नहि', 'ना', 'નથી', 'નહિ', 'નહીં', 'નહી', 'ના', 'nathi',
+  'ಇಲ್ಲ', 'ಇಲ್ಲಾ', 'ಇಲ್ಲದೆ', 'ಅಲ್ಲ', 'illa', 'illaa', 'illade', 'alla',
 ]);
 const NEG_BEFORE = new Set(['no', 'not', 'without', 'bina', 'बिना', 'વગર', 'વિના']);
+
+// Kannada usually negates with a SUFFIX on the verb or noun: ಕುಡಿಯುತ್ತಿಲ್ಲ (is not drinking), ಆಗಿಲ್ಲ (has not
+// happened), ಜ್ವರವಿಲ್ಲ (no fever), ಕುಡಿಯಲ್ಲ, ರಕ್ತವಿಲ್ಲದೆ. Only Kannada-script tokens can match, so Hindi,
+// Gujarati and English behave exactly as before. "ಎಲ್ಲ/ಎಲ್ಲಾ" (all) ends in ಲ್ಲ too but is not matched.
+const KN_NEG_SUFFIX = /(\u0CBF\u0CB2\u0CCD\u0CB2|\u0C87\u0CB2\u0CCD\u0CB2|\u0C85\u0CB2\u0CCD\u0CB2|\u0CAF\u0CB2\u0CCD\u0CB2)(\u0CBE|\u0CA6\u0CC6)?$/; // (ಿಲ್ಲ|ಇಲ್ಲ|ಅಲ್ಲ|ಯಲ್ಲ)(ಾ|ದೆ)?
+const KN_NEG_SUFFIX_ROMAN = /^[a-z]{3,}(illa|illade)$/; // kudiyuttilla, aagilla, jvaravilla
+function knNegSuffix(tok) {
+  return KN_NEG_SUFFIX.test(tok) || KN_NEG_SUFFIX_ROMAN.test(tok);
+}
+/** true if this token is a negation word, or (Kannada) carries a negative suffix. */
+function isNeg(tok) {
+  return NEG_AFTER.has(tok) || (tok !== undefined && knNegSuffix(tok));
+}
 
 const YES = new Set([
   'haan', 'han', 'ha', 'haa', 'haanji', 'hanji', 'ji', 'jee', 'yes', 'yeah', 'yep', 'sahi', 'theek',
   'हां', 'हा', 'हांजी', 'जी', 'सही', 'ठीक', 'હા', 'હાજી', 'જી', 'બરાબર', 'સાચું',
+  'ಹೌದು', 'ಹೌದೌದು', 'ಹೂಂ', 'ಹೂ', 'ಹುಂ', 'ಹಾಂ', 'ಹಾ', 'ಸರಿ', 'ಆಯ್ತು', 'ಆಯಿತು', 'houdu', 'haudu', 'howdu', 'sari',
 ]);
 const NO = new Set([
   'nahi', 'nahin', 'nhi', 'na', 'no', 'nope', 'naa', 'nathi', 'nai',
   'नहीं', 'नही', 'नहि', 'ना', 'ના', 'નથી', 'નહિ', 'નહીં', 'નહી',
+  'ಇಲ್ಲ', 'ಇಲ್ಲಾ', 'ಬೇಡ', 'ಅಲ್ಲ', 'illa', 'illaa', 'beda', 'alla',
 ]);
 
 const LANGUAGE_WORDS = {
   gu: ['gujarati', 'gujrati', 'ગુજરાતી', 'गुजराती'],
   hi: ['hindi', 'हिंदी', 'हिन्दी', 'હિન્દી', 'હિંદી'],
   en: ['english', 'angrezi', 'अंग्रेजी', 'अंग्रेज़ी', 'अंग्रेडी', 'અંગ્રેજી', 'ઇંગ્લિશ', 'इंग्लिश'],
+  kn: ['kannada', 'kannad', 'ಕನ್ನಡ', 'ಕನ್ನಡದಲ್ಲಿ', 'ಕನ್ನಡದಲ್ಲೇ', 'ಕನ್ನಡಕ್ಕೆ', 'कन्नड', 'કન્નડ'],
 };
+// Other languages named in Kannada script (exact tokens only: "ಹಿಂದಿನ" means "previous", not Hindi).
+LANGUAGE_WORDS.hi.push('ಹಿಂದಿ', 'ಹಿಂದಿಯಲ್ಲಿ', 'ಹಿಂದಿಗೆ');
+LANGUAGE_WORDS.gu.push('ಗುಜರಾತಿ', 'ಗುಜರಾತಿಯಲ್ಲಿ', 'ಗುಜರಾತಿಗೆ');
+LANGUAGE_WORDS.en.push('ಇಂಗ್ಲಿಷ್', 'ಇಂಗ್ಲೀಷ್', 'ಇಂಗ್ಲಿಷಿನಲ್ಲಿ');
 
 const BOOLEAN_FIELDS = new Set(['danger_sign', 'blood', 'vomiting_everything', 'better']);
 const NUMERIC_FIELDS = new Set(['days', 'age_months']);
@@ -376,7 +423,7 @@ function keywordPositions(tokens) {
 function negatedAfter(tokens, i, kwPos) {
   for (let j = i + 1; j <= Math.min(tokens.length - 1, i + 3); j++) {
     if (kwPos.has(j)) break;
-    if (NEG_AFTER.has(tokens[j])) return true;
+    if (isNeg(tokens[j])) return true;
   }
   return false;
 }
@@ -392,21 +439,28 @@ const MARK = {
   gu: new Set(['chhe', 'nathi', 'thay', 'thayu', 'divas', 'divasthi', 'balak', 'shu', 'ketla', 'mahino', 'tamne', 'amne', 'mane']),
   hi: new Set(['hai', 'hain', 'nahi', 'nahin', 'din', 'se', 'raha', 'rahi', 'rahe', 'bachcha', 'bacha', 'baccha', 'bachchi', 'ko', 'ka', 'ki', 'ke', 'mera', 'meri', 'kar', 'hoon', 'dast', 'bukhar', 'khoon', 'ulti', 'haan', 'ji', 'kal', 'aaj', 'mahine', 'saal']),
   en: new Set(['the', 'is', 'are', 'has', 'have', 'since', 'days', 'day', 'child', 'baby', 'fever', 'blood', 'my', 'he', 'she', 'and', 'not', 'yes', 'vomiting', 'diarrhoea', 'diarrhea', 'loose', 'motions', 'months', 'month', 'year', 'old', 'from']),
+  // romanised Kannada: words that do not occur in the other three sets
+  kn: new Set(['ide', 'illa', 'dina', 'dinadinda', 'dinagalinda', 'magu', 'maguvige', 'maguvina', 'jvara', 'jwara', 'bedhi', 'bhedi', 'bedi', 'vanti', 'vaanti', 'rakta', 'raktha', 'houdu', 'haudu', 'neeru', 'haalu', 'tingalu', 'tingala', 'varsha', 'kudiyuttilla', 'aagide', 'aagtide', 'agtide', 'swalpa', 'tumba', 'thumba', 'nanna', 'nange', 'nanage', 'yenu', 'hege', 'yaake', 'beda', 'aagilla', 'mooru', 'eradu', 'ondu']),
 };
 
 function detectLang(raw, tokens) {
   let dev = 0;
   let guj = 0;
+  let kan = 0;
   let lat = 0;
   for (const ch of String(raw || '')) {
     const c = ch.codePointAt(0);
     if (c >= 0x0900 && c <= 0x097f) dev++;
     else if (c >= 0x0a80 && c <= 0x0aff) guj++;
+    else if (c >= 0x0c80 && c <= 0x0cff) kan++;
     else if (/[a-z]/i.test(ch)) lat++;
   }
-  if (dev + guj > 0 && dev + guj >= lat) return dev >= guj ? 'hi' : 'gu';
+  if (dev + guj + kan > 0 && dev + guj + kan >= lat) {
+    if (kan > dev && kan > guj) return 'kn';
+    return dev >= guj ? 'hi' : 'gu';
+  }
   if (lat === 0) return null;
-  const score = { gu: 0, hi: 0, en: 0 };
+  const score = { gu: 0, hi: 0, en: 0, kn: 0 };
   for (const t of tokens) for (const l of Object.keys(score)) if (MARK[l].has(t)) score[l] += 1;
   const best = Object.entries(score).sort((a, b) => b[1] - a[1]);
   if (best[0][1] > 0 && best[0][1] > best[1][1]) return best[0][0];
@@ -434,8 +488,9 @@ function extractQuantities(tokens, expecting, set) {
     if (!unit) continue;
     const marker = tokens[i + 2];
 
+    const ageForm = AGE_MARKERS.has(marker) || KN_AGE_UNIT_FORMS.has(tokens[i + 1]);
     if (unit === 'day') {
-      if (expecting === 'age_months' || (AGE_MARKERS.has(marker) && expecting !== 'days')) {
+      if (expecting === 'age_months' || (ageForm && expecting !== 'days')) {
         set('age_months', round1(n / 30), 0.8);
         gotAge = true;
       } else {
@@ -443,7 +498,7 @@ function extractQuantities(tokens, expecting, set) {
         gotDays = true;
       }
     } else if (unit === 'week') {
-      if (expecting === 'age_months') {
+      if (expecting === 'age_months' || (KN_AGE_UNIT_FORMS.has(tokens[i + 1]) && expecting !== 'days')) {
         set('age_months', round1((n * 7) / 30), 0.8);
         gotAge = true;
       } else {
@@ -466,7 +521,8 @@ function extractQuantities(tokens, expecting, set) {
 
   // "kal se" / "aaj se" (since yesterday / today) -> about 1 day, low confidence so it is read back
   if (!gotDays && (expecting === 'days' || expecting === 'free')) {
-    const kal = tokens.some((t) => ['kal', 'कल', 'કાલ', 'કાલથી', 'aaj', 'आज', 'આજ', 'આજથી', 'yesterday', 'today'].includes(t));
+    const kal = tokens.some((t) => ['kal', 'कल', 'કાલ', 'કાલથી', 'aaj', 'आज', 'આજ', 'આજથી', 'yesterday', 'today',
+      'ನಿನ್ನೆ', 'ನಿನ್ನೆಯಿಂದ', 'ಇವತ್ತು', 'ಇವತ್ತಿನಿಂದ', 'ಇಂದು', 'ಇಂದಿನಿಂದ', 'ninne', 'ninneyinda', 'ivattu', 'ivathu', 'ivattininda'].includes(t));
     if (kal) set('days', 1, 0.6);
   }
 
@@ -485,29 +541,41 @@ function extractFlags(tokens, set) {
   const kwPos = keywordPositions(tokens);
 
   tokens.forEach((tok, i) => {
+    // Kannada can negate the keyword itself: "ಜ್ವರವಿಲ್ಲ" (no fever), "ರಕ್ತವಿಲ್ಲ" (no blood). Never true for hi/gu/en.
+    const selfNeg = knNegSuffix(tok);
     if (matchesKw(tok, KW.blood)) {
-      const neg = negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
+      const neg = selfNeg || negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
       set('blood', !neg, neg ? 0.85 : 0.9);
     }
     if (matchesKw(tok, KW.fever)) {
-      const neg = negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
+      const neg = selfNeg || negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
       set('fever', !neg, neg ? 0.85 : 0.9);
     }
     if (matchesKw(tok, KW.vomit)) {
       const near = tokens.slice(Math.max(0, i - 3), i + 4);
       const every = near.some((t) => matchesKw(t, KW.everything));
-      const neg = negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
+      const neg = selfNeg || negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
       if (neg) set('vomiting_everything', false, 0.8);
       else if (every) set('vomiting_everything', true, 0.8);
     }
     if (matchesKw(tok, KW.sleepy)) {
-      const neg = negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
+      const neg = selfNeg || negatedAfter(tokens, i, kwPos) || negatedBefore(tokens, i);
       if (!neg) set('danger_sign', true, 0.85); // never inferred false from a partial negation
     }
-    if (matchesKw(tok, KW.urine) && negatedAfter(tokens, i, kwPos)) set('no_urine_6h', true, 0.7);
+    if (matchesKw(tok, KW.urine) && (selfNeg || negatedAfter(tokens, i, kwPos))) set('no_urine_6h', true, 0.7);
     if (matchesKw(tok, KW.eyes)) {
-      const neg = negatedAfter(tokens, i, kwPos);
+      const neg = selfNeg || negatedAfter(tokens, i, kwPos);
       if (!neg) set('sunken_eyes', true, 0.7);
+    }
+    // Kannada: "ಪ್ರಜ್ಞೆ ಇಲ್ಲ" / "ಎಚ್ಚರ ಇಲ್ಲ" (not conscious / not awake) is the danger sign, i.e. the NEGATED word
+    if (matchesKw(tok, KW.awake) && (selfNeg || isNeg(tokens[i + 1]) || isNeg(tokens[i + 2]))) set('danger_sign', true, 0.85);
+    // Kannada: "ತುಂಬಾ ನಿದ್ದೆ" (sleeping too much) is a danger sign; plain "ನಿದ್ದೆ" (sleeping) is not
+    if (matchesKw(tok, KW.sleep) && i > 0 && matchesKw(tokens[i - 1], KW.tooMuch)) set('danger_sign', true, 0.85);
+    // Kannada: the drinking verb itself negated: "ಮಗು ಕುಡಿಯುತ್ತಿಲ್ಲ", "ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲ", "ಕುಡಿಯಲು ಆಗದೆ"
+    if (/^(ಕುಡಿ|ಕುಡೀ|kudi|kudee)/.test(tok)) {
+      const next = tokens[i + 1] || '';
+      const cannot = /^(ಆಗ|ಆಗೋ|aag|ag)/.test(next) && (isNeg(next) || /^(ಆಗದ|ಆಗೋದಿಲ್ಲ|ಆಗುವುದಿಲ್ಲ)/.test(next));
+      if (selfNeg || /ಯದೆ$/.test(tok) || cannot) set('danger_sign', true, 0.85);
     }
   });
 
@@ -515,7 +583,7 @@ function extractFlags(tokens, set) {
   tokens.forEach((tok, i) => {
     if (!matchesKw(tok, KW.drinkWord)) return;
     const window = tokens.slice(i + 1, i + 5);
-    const hasNeg = window.some((t) => NEG_AFTER.has(t));
+    const hasNeg = window.some((t) => isNeg(t));
     const around = tokens.slice(Math.max(0, i - 1), i + 5);
     const hasVerb = around.some((t) => matchesKw(t, KW.drinkVerb));
     if (hasNeg && hasVerb) set('danger_sign', true, 0.85);
@@ -582,7 +650,7 @@ function extract(text, opts = {}) {
   return result;
 }
 
-module.exports = { extract, parseYesNo, normalise, tokenise, detectLang, BOOLEAN_FIELDS, NUMERIC_FIELDS };
+module.exports = { extract, parseYesNo, normalise, tokenise, detectLang, isNeg, knNegSuffix, BOOLEAN_FIELDS, NUMERIC_FIELDS };
 
 },
 "./store": function (module, exports, require) {
@@ -756,18 +824,27 @@ function render(key, lang, vars = {}) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : '{' + k + '}'));
 }
 
+/** A script as separate lines (ORS steps, danger signs), for screens that list them. */
+function scriptLines(key, lang, vars = {}) {
+  const entry = SCRIPTS[key];
+  if (!entry) throw new Error('Missing script key: ' + key);
+  const s = entry[lang] !== undefined ? entry[lang] : entry.hi;
+  return [].concat(s).map((x) => x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : '{' + k + '}')));
+}
+
 const UNIT_WORDS = {
-  months: { hi: 'महीने', gu: 'મહિના', en: 'months' },
-  years: { hi: 'साल', gu: 'વર્ષ', en: 'years' },
-  days: { hi: 'दिन', gu: 'દિવસ', en: 'days' },
+  months: { hi: 'महीने', gu: 'મહિના', en: 'months', kn: 'ತಿಂಗಳು' },
+  years: { hi: 'साल', gu: 'વર્ષ', en: 'years', kn: 'ವರ್ಷ' },
+  days: { hi: 'दिन', gu: 'દિવસ', en: 'days', kn: 'ದಿನ' },
 };
 
 function formatValue(field, value, lang) {
+  const unit = (u) => UNIT_WORDS[u][lang] || UNIT_WORDS[u].en; // a language added to scripts.json without unit words still reads sensibly
   if (field === 'age_months') {
-    if (value >= 24 && value % 12 === 0) return value / 12 + ' ' + UNIT_WORDS.years[lang];
-    return value + ' ' + UNIT_WORDS.months[lang];
+    if (value >= 24 && value % 12 === 0) return value / 12 + ' ' + unit('years');
+    return value + ' ' + unit('months');
   }
-  if (field === 'days') return value + ' ' + UNIT_WORDS.days[lang];
+  if (field === 'days') return value + ' ' + unit('days');
   return String(value);
 }
 
@@ -1168,386 +1245,463 @@ function represent(session) {
   return finish(session, out);
 }
 
-module.exports = { createSession, resumeSession, begin, turn, followup, represent, render, formatValue, LANGS, rules, store };
+module.exports = { createSession, resumeSession, begin, turn, followup, represent, render, scriptLines, formatValue, LANGS, rules, store };
 
 },
 "./strings": function (module, exports, require) {
 'use strict';
 /**
- * ALL user-facing text for the app, in one place. Each entry is [hindi, gujarati, english].
+ * ALL user-facing text for the app, in one place. Each entry is [hindi, gujarati, english, kannada].
+ * Kannada was added LAST (index 3) on purpose: indexes 0-2 never move, because the built-in Gujarati
+ * voice pack is keyed on them.
  *
  * Why one file: the old page kept some text in the page, some in a dictionary, and some hard-coded in
  * English (dashboard, help). One global language setting now drives everything through t(key, lang).
- * tests assert that every key exists in all three languages, and that Hindi/Gujarati strings do not
- * leak English words (apart from a short allow-list such as ORS, Chrome, 108).
+ * tests assert that every key exists in all four languages, that each is in its own script, and that
+ * Hindi/Gujarati/Kannada strings do not leak English words (apart from a short allow-list such as ORS, Chrome, 108).
  *
  * Medical wording the child's treatment depends on lives in scripts.json (clinician-reviewed), not here.
- * Hindi and Gujarati were drafted by an AI: a native speaker should review tone and everyday wording.
+ * Hindi, Gujarati and Kannada were drafted by an AI: a native speaker should review tone and everyday wording.
  */
 
-const LANG_LIST = ['hi', 'gu', 'en'];
-const IDX = { hi: 0, gu: 1, en: 2 };
-const LANG_NAMES = { hi: 'हिन्दी', gu: 'ગુજરાતી', en: 'English' };   // each language in its OWN script (picker, top bar)
+const LANG_LIST = ['hi', 'gu', 'en', 'kn'];
+const IDX = { hi: 0, gu: 1, en: 2, kn: 3 };
+const LANG_NAMES = { hi: 'हिन्दी', gu: 'ગુજરાતી', en: 'English', kn: 'ಕನ್ನಡ' };   // each language in its OWN script (picker, top bar)
 // A language named in the language of the screen it appears on ("Gujarati" on an English screen, "गुजराती" on a Hindi one).
 const LANG_LABELS = {
-  hi: { hi: 'हिन्दी', gu: 'गुजराती', en: 'अंग्रेज़ी' },
-  gu: { hi: 'હિન્દી', gu: 'ગુજરાતી', en: 'અંગ્રેજી' },
-  en: { hi: 'Hindi', gu: 'Gujarati', en: 'English' },
+  hi: { hi: 'हिन्दी', gu: 'गुजराती', en: 'अंग्रेज़ी', kn: 'कन्नड़' },
+  gu: { hi: 'હિન્દી', gu: 'ગુજરાતી', en: 'અંગ્રેજી', kn: 'કન્નડ' },
+  en: { hi: 'Hindi', gu: 'Gujarati', en: 'English', kn: 'Kannada' },
+  kn: { hi: 'ಹಿಂದಿ', gu: 'ಗುಜರಾತಿ', en: 'ಇಂಗ್ಲಿಷ್', kn: 'ಕನ್ನಡ' },
 };
 function langLabel(lang, uiLang) { return (LANG_LABELS[uiLang] || LANG_LABELS.en)[lang] || lang; }
 
 const S = {
   // ---------- brand, navigation, language ----------
-  brand: ['मेरा साथी', 'મારો સાથી', 'Mera Sathi'],
-  brandSub: ['Mera Sathi', 'Mera Sathi', 'Your companion'],
-  navTalk: ['बात करें', 'વાત કરો', 'Talk'],
-  navCases: ['मेरे केस', 'મારા કેસ', 'My cases'],
-  navHelp: ['मदद', 'મદદ', 'Help'],
-  langTitle: ['अपनी भाषा चुनिए', 'તમારી ભાષા પસંદ કરો', 'Choose your language'],
-  langHint: ['अपनी भाषा का बड़ा बटन दबाइए', 'તમારી ભાષાનું મોટું બટન દબાવો', 'Tap the big button for your language'],
-  langAria: ['भाषा', 'ભાષા', 'Language'],
-  langAuto: ['अपने आप पहचानें', 'આપોઆપ ઓળખો', 'Detect automatically'],
-  langAutoShort: ['अपने आप', 'આપોઆપ', 'Auto'],
-  langAutoHint: ['बस बोलिए, मैं आपकी भाषा पहचान लूँगी', 'બસ બોલો, હું તમારી ભાષા ઓળખી લઈશ', 'Just speak and I will find your language'],
-  listeningIn: ['{lang} में सुन रही हूँ…', '{lang}માં સાંભળી રહી છું…', 'Listening in {lang}…'],
-  retryPrompt: ['दोबारा बोलिए।', 'ફરી બોલો.', 'Please say it again.'],
-  soundOnLabel: ['आवाज़ चालू है', 'અવાજ ચાલુ છે', 'Sound is on'],
-  soundOffLabel: ['आवाज़ बंद है', 'અવાજ બંધ છે', 'Sound is off'],
-  navLabel: ['मुख्य मेनू', 'મુખ્ય મેનૂ', 'Main menu'],
-  caseRecorded: ['यह केस दर्ज हो गया है।', 'આ કેસ નોંધાઈ ગયો છે.', 'This case has been recorded.'],
-  skip: ['सीधे मुख्य भाग पर जाएँ', 'સીધા મુખ્ય ભાગ પર જાઓ', 'Skip to content'],
-  noscript: ['यह ऐप चलाने के लिए JavaScript चाहिए। बच्चे की हालत खराब हो तो अभी 108 पर फ़ोन कीजिए।', 'આ એપ ચલાવવા JavaScript જોઈએ. બાળકની હાલત ખરાબ હોય તો હમણાં 108 પર ફોન કરો.', 'This app needs JavaScript. If the child is very unwell, call 108 now.'],
-  footNote: ['मैं डॉक्टर नहीं हूँ। मैं स्वास्थ्य मंत्रालय के नियमों के आधार पर सही कदम बताती हूँ। यह अभी परीक्षण वाला ऐप है।', 'હું ડૉક્ટર નથી. હું આરોગ્ય મંત્રાલયના નિયમોના આધારે સાચાં પગલાં જણાવું છું. આ હજી પરીક્ષણવાળી એપ છે.', 'I am not a doctor. I follow health-ministry rules to suggest the right next steps. This is still a test version.'],
-  loading: ['थोड़ा रुकिए…', 'થોડું રાહ જુઓ…', 'One moment…'],
-  toWord: ['से', 'થી', 'to'],
+  brand: ['मेरा साथी', 'મારો સાથી', 'Mera Sathi', 'ನನ್ನ ಜೊತೆಗಾತಿ'],
+  brandSub: ['Mera Sathi', 'Mera Sathi', 'Your companion', 'Mera Sathi'],
+  navTalk: ['बात करें', 'વાત કરો', 'Talk', 'ಮಾತಾಡಿ'],
+  navCases: ['मेरे केस', 'મારા કેસ', 'My cases', 'ನನ್ನ ಕೇಸ್‌ಗಳು'],
+  navHelp: ['मदद', 'મદદ', 'Help', 'ಸಹಾಯ'],
+  langTitle: ['अपनी भाषा चुनिए', 'તમારી ભાષા પસંદ કરો', 'Choose your language', 'ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ'],
+  langHint: ['अपनी भाषा का बड़ा बटन दबाइए', 'તમારી ભાષાનું મોટું બટન દબાવો', 'Tap the big button for your language', 'ನಿಮ್ಮ ಭಾಷೆಯ ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ'],
+  langAria: ['भाषा', 'ભાષા', 'Language', 'ಭಾಷೆ'],
+  langAuto: ['अपने आप पहचानें', 'આપોઆપ ઓળખો', 'Detect automatically', 'ತಾನಾಗಿಯೇ ಗುರುತಿಸಲಿ'],
+  langAutoShort: ['अपने आप', 'આપોઆપ', 'Auto', 'ತಾನಾಗಿ'],
+  langAutoHint: ['बस बोलिए, मैं आपकी भाषा पहचान लूँगी', 'બસ બોલો, હું તમારી ભાષા ઓળખી લઈશ', 'Just speak and I will find your language', 'ಸುಮ್ಮನೆ ಮಾತಾಡಿ, ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ನಾನು ಗುರುತಿಸುತ್ತೇನೆ'],
+  listeningIn: ['{lang} में सुन रही हूँ…', '{lang}માં સાંભળી રહી છું…', 'Listening in {lang}…', '{lang} ಭಾಷೆಯಲ್ಲಿ ಕೇಳುತ್ತಿದ್ದೇನೆ…'],
+  retryPrompt: ['दोबारा बोलिए।', 'ફરી બોલો.', 'Please say it again.', 'ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.'],
+  soundOnLabel: ['आवाज़ चालू है', 'અવાજ ચાલુ છે', 'Sound is on', 'ಧ್ವನಿ ಆನ್ ಆಗಿದೆ'],
+  soundOffLabel: ['आवाज़ बंद है', 'અવાજ બંધ છે', 'Sound is off', 'ಧ್ವನಿ ಆಫ್ ಆಗಿದೆ'],
+  navLabel: ['मुख्य मेनू', 'મુખ્ય મેનૂ', 'Main menu', 'ಮುಖ್ಯ ಮೆನು'],
+  caseRecorded: ['यह केस दर्ज हो गया है।', 'આ કેસ નોંધાઈ ગયો છે.', 'This case has been recorded.', 'ಈ ಕೇಸ್ ದಾಖಲಾಗಿದೆ.'],
+  skip: ['सीधे मुख्य भाग पर जाएँ', 'સીધા મુખ્ય ભાગ પર જાઓ', 'Skip to content', 'ನೇರವಾಗಿ ಮುಖ್ಯ ಭಾಗಕ್ಕೆ ಹೋಗಿ'],
+  noscript: ['यह ऐप चलाने के लिए JavaScript चाहिए। बच्चे की हालत खराब हो तो अभी 108 पर फ़ोन कीजिए।', 'આ એપ ચલાવવા JavaScript જોઈએ. બાળકની હાલત ખરાબ હોય તો હમણાં 108 પર ફોન કરો.', 'This app needs JavaScript. If the child is very unwell, call 108 now.', 'ಈ ಆ್ಯಪ್ ನಡೆಯಲು JavaScript ಬೇಕು. ಮಗುವಿನ ಸ್ಥಿತಿ ತುಂಬಾ ಕೆಟ್ಟಿದ್ದರೆ ಈಗಲೇ 108ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.'],
+  footNote: ['मैं डॉक्टर नहीं हूँ। मैं स्वास्थ्य मंत्रालय के नियमों के आधार पर सही कदम बताती हूँ। यह अभी परीक्षण वाला ऐप है।', 'હું ડૉક્ટર નથી. હું આરોગ્ય મંત્રાલયના નિયમોના આધારે સાચાં પગલાં જણાવું છું. આ હજી પરીક્ષણવાળી એપ છે.', 'I am not a doctor. I follow health-ministry rules to suggest the right next steps. This is still a test version.', 'ನಾನು ಡಾಕ್ಟರ್ ಅಲ್ಲ. ಆರೋಗ್ಯ ಸಚಿವಾಲಯದ ನಿಯಮಗಳಂತೆ ಮುಂದೆ ಏನು ಮಾಡಬೇಕು ಎಂದು ಹೇಳುತ್ತೇನೆ. ಇದು ಇನ್ನೂ ಪರೀಕ್ಷೆಯ ಆ್ಯಪ್.'],
+  loading: ['थोड़ा रुकिए…', 'થોડું રાહ જુઓ…', 'One moment…', 'ಸ್ವಲ್ಪ ಇರಿ…'],
+  toWord: ['से', 'થી', 'to', 'ರಿಂದ'],
 
   // ---------- talk: welcome ----------
-  heroTitle: ['बच्चे को दस्त हैं? बस बोलकर बताइए।', 'બાળકને ઝાડા છે? બસ બોલીને જણાવો.', 'Child has loose motions? Just tell me.'],
-  heroSub: ['हिन्दी, ગુજરાતી या English में बोलिए। मैं कुछ सवाल पूछूँगी और बताऊँगी कि अभी क्या करना है।', 'હિન્દી, ગુજરાતી કે English માં બોલો. હું થોડા સવાલ પૂછીશ અને જણાવીશ કે હમણાં શું કરવું.', 'Speak in Hindi, Gujarati or English. I will ask a few questions and tell you what to do.'],
-  how1: ['बताइए क्या हुआ', 'જણાવો શું થયું', 'Tell me what happened'],
-  how2: ['कुछ सवालों के जवाब दीजिए', 'થોડા સવાલોના જવાબ આપો', 'Answer a few questions'],
-  how3: ['साफ़ कदम पाइए', 'સ્પષ્ટ પગલાં મેળવો', 'Get clear steps'],
-  tapMode: ['बटन दबाकर जवाब दीजिए', 'બટન દબાવીને જવાબ આપો', 'Answer with taps instead'],
-  typeInstead: ['लिखकर बताएँ', 'લખીને જણાવો', 'Type instead'],
-  typePlaceholder: ['यहाँ लिखिए…', 'અહીં લખો…', 'Type here…'],
-  send: ['भेजें', 'મોકલો', 'Send'],
-  exTitle: ['माइक नहीं है? उदाहरण आज़माइए', 'માઇક નથી? ઉદાહરણ અજમાવો', 'No microphone? Try an example'],
-  exText: ['ये बिना माइक के भी वही काम करते हैं जो बोलने पर होता है।', 'આ માઇક વગર પણ એ જ કામ કરે છે જે બોલવાથી થાય છે.', 'These work exactly like speaking, without a microphone.'],
-  ex1: ['हिन्दी उदाहरण', 'હિન્દી ઉદાહરણ', 'Hindi example'],
-  ex2: ['गुजराती उदाहरण (शोर में)', 'ગુજરાતી ઉદાહરણ (અવાજમાં)', 'Gujarati example (noisy)'],
-  ex3: ['मिली-जुली भाषा', 'મિશ્ર ભાષા', 'Mixed language'],
-  ex4: ['खतरे का उदाहरण', 'જોખમનું ઉદાહરણ', 'Danger example'],
-  ex5: ['मदद माँगने का उदाहरण', 'મદદ માંગવાનું ઉદાહરણ', 'Asking for help example'],
+  heroTitle: ['बच्चे को दस्त हैं? बस बोलकर बताइए।', 'બાળકને ઝાડા છે? બસ બોલીને જણાવો.', 'Child has loose motions? Just tell me.', 'ಮಗುವಿಗೆ ಭೇದಿ ಆಗುತ್ತಿದೆಯೇ? ಸುಮ್ಮನೆ ಮಾತಾಡಿ ಹೇಳಿ.'],
+  heroSub: ['हिन्दी, ગુજરાતી, ಕನ್ನಡ या English में बोलिए। मैं कुछ सवाल पूछूँगी और बताऊँगी कि अभी क्या करना है।', 'હિન્દી, ગુજરાતી, ಕನ್ನಡ કે English માં બોલો. હું થોડા સવાલ પૂછીશ અને જણાવીશ કે હમણાં શું કરવું.', 'Speak in Hindi, Gujarati, Kannada or English. I will ask a few questions and tell you what to do.', 'ಕನ್ನಡ, ಹಿಂದಿ, ಗುಜರಾತಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತಾಡಿ. ನಾನು ಕೆಲವು ಪ್ರಶ್ನೆ ಕೇಳಿ, ಈಗ ಏನು ಮಾಡಬೇಕು ಎಂದು ಹೇಳುತ್ತೇನೆ.'],
+  how1: ['बताइए क्या हुआ', 'જણાવો શું થયું', 'Tell me what happened', 'ಏನಾಯಿತು ಹೇಳಿ'],
+  how2: ['कुछ सवालों के जवाब दीजिए', 'થોડા સવાલોના જવાબ આપો', 'Answer a few questions', 'ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ'],
+  how3: ['साफ़ कदम पाइए', 'સ્પષ્ટ પગલાં મેળવો', 'Get clear steps', 'ಏನು ಮಾಡಬೇಕು ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಯಿರಿ'],
+  tapMode: ['बटन दबाकर जवाब दीजिए', 'બટન દબાવીને જવાબ આપો', 'Answer with taps instead', 'ಬಟನ್ ಒತ್ತಿ ಉತ್ತರಿಸಿ'],
+  typeInstead: ['लिखकर बताएँ', 'લખીને જણાવો', 'Type instead', 'ಬರೆದು ಹೇಳಿ'],
+  typePlaceholder: ['यहाँ लिखिए…', 'અહીં લખો…', 'Type here…', 'ಇಲ್ಲಿ ಬರೆಯಿರಿ…'],
+  send: ['भेजें', 'મોકલો', 'Send', 'ಕಳುಹಿಸಿ'],
+  exTitle: ['माइक नहीं है? उदाहरण आज़माइए', 'માઇક નથી? ઉદાહરણ અજમાવો', 'No microphone? Try an example', 'ಮೈಕ್ ಇಲ್ಲವೇ? ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ'],
+  exText: ['ये बिना माइक के भी वही काम करते हैं जो बोलने पर होता है।', 'આ માઇક વગર પણ એ જ કામ કરે છે જે બોલવાથી થાય છે.', 'These work exactly like speaking, without a microphone.', 'ಮೈಕ್ ಇಲ್ಲದೆಯೂ ಇವು ಮಾತಾಡಿದಂತೆಯೇ ಕೆಲಸ ಮಾಡುತ್ತವೆ.'],
+  ex1: ['हिन्दी उदाहरण', 'હિન્દી ઉદાહરણ', 'Hindi example', 'ಹಿಂದಿ ಉದಾಹರಣೆ'],
+  ex2: ['गुजराती उदाहरण (शोर में)', 'ગુજરાતી ઉદાહરણ (અવાજમાં)', 'Gujarati example (noisy)', 'ಗುಜರಾತಿ ಉದಾಹರಣೆ (ಗದ್ದಲದಲ್ಲಿ)'],
+  ex3: ['मिली-जुली भाषा', 'મિશ્ર ભાષા', 'Mixed language', 'ಮಿಶ್ರ ಭಾಷೆ'],
+  ex4: ['खतरे का उदाहरण', 'જોખમનું ઉદાહરણ', 'Danger example', 'ಅಪಾಯದ ಉದಾಹರಣೆ'],
+  ex5: ['मदद माँगने का उदाहरण', 'મદદ માંગવાનું ઉદાહરણ', 'Asking for help example', 'ಸಹಾಯ ಕೇಳುವ ಉದಾಹರಣೆ'],
 
   // ---------- talk: microphone states ----------
-  sIdle: ['बोलने के लिए दबाइए', 'બોલવા માટે દબાવો', 'Tap and speak'],
-  sStarting: ['माइक चालू हो रहा है…', 'માઇક ચાલુ થઈ રહ્યું છે…', 'Starting microphone…'],
-  sListening: ['सुन रही हूँ… बोलिए', 'સાંભળી રહી છું… બોલો', 'Listening… speak now'],
-  sProcessing: ['समझ रही हूँ…', 'સમજી રહી છું…', 'Understanding…'],
-  sSpeaking: ['बता रही हूँ…', 'જણાવી રહી છું…', 'Speaking…'],
-  sPaused: ['रुका हुआ है', 'અટકાવેલું છે', 'Paused'],
-  sError: ['सुन नहीं पाई', 'સાંભળી શકી નહીં', "Couldn't hear you"],
-  hListening: ['रोकने के लिए दबाइए', 'અટકાવવા માટે દબાવો', 'Tap to pause'],
-  hSpeaking: ['अभी जवाब देने के लिए दबाइए', 'હમણાં જવાબ આપવા દબાવો', 'Tap to answer now'],
-  hPaused: ['दोबारा बोलने के लिए दबाइए', 'ફરી બોલવા માટે દબાવો', 'Tap to speak again'],
-  hError: ['दोबारा बोलने के लिए दबाइए', 'ફરી બોલવા માટે દબાવો', 'Tap to try again'],
-  progressFree: ['बताइए क्या हुआ', 'જણાવો શું થયું', 'Tell me what happened'],
-  progress: ['सवाल {n} / {total}', 'સવાલ {n} / {total}', 'Question {n} of {total}'],
-  followupLabel: ['4 घंटे बाद की जाँच', '4 કલાક પછીની તપાસ', '4-hour check-in'],
-  sayLabel: ['मेरा साथी', 'મારો સાથી', 'Mera Sathi'],
-  repeat: ['दोहराइए', 'ફરી બોલો', 'Repeat'],
-  restart: ['फिर से शुरू करें', 'ફરી શરૂ કરો', 'Start over'],
-  yes: ['हाँ', 'હા', 'Yes'],
-  no: ['नहीं', 'ના', 'No'],
-  understood: ['मैंने समझा', 'મેં સમજ્યું', 'What I understood'],
-  youSaid: ['आपने कहा:', 'તમે કહ્યું:', 'You said:'],
-  tapped: ['आपने दबाया:', 'તમે દબાવ્યું:', 'You tapped:'],
-  kpHint: ['बटन वाले फ़ोन पर: 1 = हाँ, 2 = नहीं, 0 = माइक, * = मदद', 'બટનવાળા ફોન પર: 1 = હા, 2 = ના, 0 = માઇક, * = મદદ', 'Keypad phone: 1 = Yes, 2 = No, 0 = Mic, * = Help'],
+  sIdle: ['बोलने के लिए दबाइए', 'બોલવા માટે દબાવો', 'Tap and speak', 'ಮಾತಾಡಲು ಒತ್ತಿ'],
+  sStarting: ['माइक चालू हो रहा है…', 'માઇક ચાલુ થઈ રહ્યું છે…', 'Starting microphone…', 'ಮೈಕ್ ಆನ್ ಆಗುತ್ತಿದೆ…'],
+  sListening: ['सुन रही हूँ… बोलिए', 'સાંભળી રહી છું… બોલો', 'Listening… speak now', 'ಕೇಳುತ್ತಿದ್ದೇನೆ… ಮಾತಾಡಿ'],
+  sProcessing: ['समझ रही हूँ…', 'સમજી રહી છું…', 'Understanding…', 'ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ…'],
+  sSpeaking: ['बता रही हूँ…', 'જણાવી રહી છું…', 'Speaking…', 'ಹೇಳುತ್ತಿದ್ದೇನೆ…'],
+  sPaused: ['रुका हुआ है', 'અટકાવેલું છે', 'Paused', 'ನಿಲ್ಲಿಸಲಾಗಿದೆ'],
+  sError: ['सुन नहीं पाई', 'સાંભળી શકી નહીં', "Couldn't hear you", 'ಕೇಳಿಸಲಿಲ್ಲ'],
+  hListening: ['रोकने के लिए दबाइए', 'અટકાવવા માટે દબાવો', 'Tap to pause', 'ನಿಲ್ಲಿಸಲು ಒತ್ತಿ'],
+  hSpeaking: ['अभी जवाब देने के लिए दबाइए', 'હમણાં જવાબ આપવા દબાવો', 'Tap to answer now', 'ಈಗಲೇ ಉತ್ತರಿಸಲು ಒತ್ತಿ'],
+  hPaused: ['दोबारा बोलने के लिए दबाइए', 'ફરી બોલવા માટે દબાવો', 'Tap to speak again', 'ಮತ್ತೆ ಮಾತಾಡಲು ಒತ್ತಿ'],
+  hError: ['दोबारा बोलने के लिए दबाइए', 'ફરી બોલવા માટે દબાવો', 'Tap to try again', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಒತ್ತಿ'],
+  progressFree: ['बताइए क्या हुआ', 'જણાવો શું થયું', 'Tell me what happened', 'ಏನಾಯಿತು ಹೇಳಿ'],
+  progress: ['सवाल {n} / {total}', 'સવાલ {n} / {total}', 'Question {n} of {total}', 'ಪ್ರಶ್ನೆ {n} / {total}'],
+  followupLabel: ['4 घंटे बाद की जाँच', '4 કલાક પછીની તપાસ', '4-hour check-in', '4 ಗಂಟೆ ನಂತರದ ತಪಾಸಣೆ'],
+  sayLabel: ['मेरा साथी', 'મારો સાથી', 'Mera Sathi', 'ನನ್ನ ಜೊತೆಗಾತಿ'],
+  repeat: ['दोहराइए', 'ફરી બોલો', 'Repeat', 'ಮತ್ತೆ ಹೇಳಿ'],
+  restart: ['फिर से शुरू करें', 'ફરી શરૂ કરો', 'Start over', 'ಮತ್ತೆ ಶುರು ಮಾಡಿ'],
+  yes: ['हाँ', 'હા', 'Yes', 'ಹೌದು'],
+  no: ['नहीं', 'ના', 'No', 'ಇಲ್ಲ'],
+  understood: ['मैंने समझा', 'મેં સમજ્યું', 'What I understood', 'ನನಗೆ ಅರ್ಥವಾದದ್ದು'],
+  youSaid: ['आपने कहा:', 'તમે કહ્યું:', 'You said:', 'ನೀವು ಹೇಳಿದ್ದು:'],
+  tapped: ['आपने दबाया:', 'તમે દબાવ્યું:', 'You tapped:', 'ನೀವು ಒತ್ತಿದ್ದು:'],
+  kpHint: ['बटन वाले फ़ोन पर: 1 = हाँ, 2 = नहीं, 0 = माइक, * = मदद', 'બટનવાળા ફોન પર: 1 = હા, 2 = ના, 0 = માઇક, * = મદદ', 'Keypad phone: 1 = Yes, 2 = No, 0 = Mic, * = Help', 'ಬಟನ್ ಫೋನ್‌ನಲ್ಲಿ: 1 = ಹೌದು, 2 = ಇಲ್ಲ, 0 = ಮೈಕ್, * = ಸಹಾಯ'],
 
   // ---------- talk: result ----------
-  orsTitle: ['ओआरएस घोल कैसे बनाएँ', 'ઓઆરએસ દ્રાવણ કેવી રીતે બનાવવું', 'How to make ORS'],
-  zincTitle: ['ज़िंक', 'ઝિંક', 'Zinc'],
-  feedTitle: ['खाना जारी रखें', 'ખોરાક ચાલુ રાખો', 'Keep feeding'],
-  watchTitle: ['ये दिखे तो तुरंत जाइए', 'આ દેખાય તો તરત જાઓ', 'Go at once if you see'],
-  call108: ['108 पर फ़ोन करें', '108 પર ફોન કરો', 'Call 108'],
-  facility: ['पास का स्वास्थ्य केंद्र', 'નજીકનું આરોગ્ય કેન્દ્ર', 'Nearest health centre'],
-  followupBtn: ['4 घंटे बाद की जाँच (डेमो)', '4 કલાક પછીની તપાસ (ડેમો)', 'Check in after 4 hours (demo)'],
-  newCase: ['नया केस शुरू करें', 'નવો કેસ શરૂ કરો', 'Start a new case'],
-  viewCases: ['मेरे केस में देखें', 'મારા કેસમાં જુઓ', 'See it in My cases'],
-  callAsha: ['आशा दीदी को बुलाएँ', 'આશા દીદીને બોલાવો', 'Call my ASHA didi'],
-  readAloud: ['सुनिए', 'સાંભળો', 'Read aloud'],
-  stopReading: ['पढ़ना रोकें', 'વાંચવાનું બંધ કરો', 'Stop reading'],
-  mapFail: ['नक्शा नहीं खुल सका। "पास का स्वास्थ्य केंद्र" खोजकर देखिए।', 'નકશો ખુલી શક્યો નહીં. "નજીકનું આરોગ્ય કેન્દ્ર" શોધી જુઓ.', 'Could not open the map. Search for "health centre near me".'],
-  noFollowup: ['4 घंटे बाद की जाँच केवल घर पर देखभाल वाले केस में होती है।', '4 કલાક પછીની તપાસ ફક્ત ઘરે સંભાળવાળા કેસમાં થાય છે.', 'The 4-hour check is only for care-at-home cases.'],
+  orsTitle: ['ओआरएस घोल कैसे बनाएँ', 'ઓઆરએસ દ્રાવણ કેવી રીતે બનાવવું', 'How to make ORS', 'ಒಆರ್‌ಎಸ್ ಹೇಗೆ ತಯಾರಿಸುವುದು'],
+  zincTitle: ['ज़िंक', 'ઝિંક', 'Zinc', 'ಜಿಂಕ್'],
+  feedTitle: ['खाना जारी रखें', 'ખોરાક ચાલુ રાખો', 'Keep feeding', 'ಊಟ ಕೊಡುತ್ತಲೇ ಇರಿ'],
+  watchTitle: ['ये दिखे तो तुरंत जाइए', 'આ દેખાય તો તરત જાઓ', 'Go at once if you see', 'ಇವು ಕಂಡರೆ ತಕ್ಷಣ ಹೋಗಿ'],
+  call108: ['108 पर फ़ोन करें', '108 પર ફોન કરો', 'Call 108', '108ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ'],
+  facility: ['पास का स्वास्थ्य केंद्र', 'નજીકનું આરોગ્ય કેન્દ્ર', 'Nearest health centre', 'ಹತ್ತಿರದ ಆರೋಗ್ಯ ಕೇಂದ್ರ'],
+  followupBtn: ['4 घंटे बाद की जाँच (डेमो)', '4 કલાક પછીની તપાસ (ડેમો)', 'Check in after 4 hours (demo)', '4 ಗಂಟೆ ನಂತರದ ತಪಾಸಣೆ (ಡೆಮೊ)'],
+  newCase: ['नया केस शुरू करें', 'નવો કેસ શરૂ કરો', 'Start a new case', 'ಹೊಸ ಕೇಸ್ ಶುರು ಮಾಡಿ'],
+  viewCases: ['मेरे केस में देखें', 'મારા કેસમાં જુઓ', 'See it in My cases', 'ನನ್ನ ಕೇಸ್‌ಗಳಲ್ಲಿ ನೋಡಿ'],
+  callAsha: ['आशा दीदी को बुलाएँ', 'આશા દીદીને બોલાવો', 'Call my ASHA didi', 'ಆಶಾ ಅಕ್ಕನನ್ನು ಕರೆಯಿರಿ'],
+  readAloud: ['सुनिए', 'સાંભળો', 'Read aloud', 'ಕೇಳಿ'],
+  stopReading: ['पढ़ना रोकें', 'વાંચવાનું બંધ કરો', 'Stop reading', 'ಓದುವುದು ನಿಲ್ಲಿಸಿ'],
+  mapFail: ['नक्शा नहीं खुल सका। "पास का स्वास्थ्य केंद्र" खोजकर देखिए।', 'નકશો ખુલી શક્યો નહીં. "નજીકનું આરોગ્ય કેન્દ્ર" શોધી જુઓ.', 'Could not open the map. Search for "health centre near me".', 'ನಕ್ಷೆ ತೆರೆಯಲಿಲ್ಲ. "ಹತ್ತಿರದ ಆರೋಗ್ಯ ಕೇಂದ್ರ" ಎಂದು ಹುಡುಕಿ ನೋಡಿ.'],
+  noFollowup: ['4 घंटे बाद की जाँच केवल घर पर देखभाल वाले केस में होती है।', '4 કલાક પછીની તપાસ ફક્ત ઘરે સંભાળવાળા કેસમાં થાય છે.', 'The 4-hour check is only for care-at-home cases.', '4 ಗಂಟೆ ನಂತರದ ತಪಾಸಣೆ ಮನೆಯಲ್ಲೇ ಆರೈಕೆ ಮಾಡುವ ಕೇಸ್‌ಗಳಿಗೆ ಮಾತ್ರ.'],
 
   // ---------- facts shown as "what I understood" ----------
-  factFever: ['बुखार', 'તાવ', 'Fever'],
-  factBloodYes: ['पॉटी में खून', 'ઝાડામાં લોહી', 'Blood in stool'],
-  factBloodNo: ['खून नहीं', 'લોહી નથી', 'No blood'],
-  factVomYes: ['सब उल्टी हो जाती है', 'બધું ઊલટી થઈ જાય છે', 'Vomits everything'],
-  factVomNo: ['सब उल्टी नहीं', 'બધું ઊલટી નથી', 'Not vomiting everything'],
-  factDangerNo: ['पी रहा है, जागा हुआ है', 'પી રહ્યું છે, જાગે છે', 'Drinking and awake'],
-  factDangerYes: ['पी नहीं पा रहा / सुस्त', 'પી શકતું નથી / સુસ્ત', 'Cannot drink / very sleepy'],
+  factFever: ['बुखार', 'તાવ', 'Fever', 'ಜ್ವರ'],
+  factBloodYes: ['पॉटी में खून', 'ઝાડામાં લોહી', 'Blood in stool', 'ಮಲದಲ್ಲಿ ರಕ್ತ'],
+  factBloodNo: ['खून नहीं', 'લોહી નથી', 'No blood', 'ರಕ್ತ ಇಲ್ಲ'],
+  factVomYes: ['सब उल्टी हो जाती है', 'બધું ઊલટી થઈ જાય છે', 'Vomits everything', 'ಎಲ್ಲವನ್ನೂ ವಾಂತಿ ಮಾಡುತ್ತದೆ'],
+  factVomNo: ['सब उल्टी नहीं', 'બધું ઊલટી નથી', 'Not vomiting everything', 'ಎಲ್ಲವನ್ನೂ ವಾಂತಿ ಮಾಡುವುದಿಲ್ಲ'],
+  factDangerNo: ['पी रहा है, जागा हुआ है', 'પી રહ્યું છે, જાગે છે', 'Drinking and awake', 'ಕುಡಿಯುತ್ತಿದೆ, ಎಚ್ಚರವಾಗಿದೆ'],
+  factDangerYes: ['पी नहीं पा रहा / सुस्त', 'પી શકતું નથી / સુસ્ત', 'Cannot drink / very sleepy', 'ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲ / ತುಂಬಾ ಸುಸ್ತು'],
 
   // ---------- microphone and speech problems (shown next to the mic, never elsewhere) ----------
-  errNoSR: ['इस ब्राउज़र में बोलकर जवाब देना नहीं चलता। Chrome में खोलिए। तब तक बड़े बटन दबाइए या लिखकर बताइए।', 'આ બ્રાઉઝરમાં બોલીને જવાબ આપવાનું ચાલતું નથી. Chrome માં ખોલો. ત્યાં સુધી મોટા બટન દબાવો અથવા લખીને જણાવો.', 'Voice input does not work in this browser. Open it in Chrome. Until then, use the big buttons or type.'],
-  errSafari: ['Safari में माइक अक्सर नहीं चलता। Chrome में खोलिए। अगर Safari ही चाहिए, तो Mac की सेटिंग्स में "डिक्टेशन" चालू कीजिए।', 'Safari માં માઇક ઘણીવાર ચાલતું નથી. Chrome માં ખોલો. Safari જ વાપરવું હોય તો Mac ની સેટિંગ્સમાં "ડિક્ટેશન" ચાલુ કરો.', 'The microphone often does not work in Safari. Open this in Chrome. To keep Safari, turn on Dictation in Mac settings.'],
-  errFrame: ['यह पेज किसी दूसरे पेज के अंदर खुला है, इसलिए माइक बंद है। इसे Chrome में पूरे पेज पर खोलिए।', 'આ પેજ બીજા પેજની અંદર ખુલ્યું છે, તેથી માઇક બંધ છે. તેને Chrome માં આખા પેજ પર ખોલો.', 'This page is open inside another page, so the microphone is blocked. Open it in Chrome as a full page.'],
-  errInsecure: ['माइक सिर्फ़ सुरक्षित पेज (https या localhost) पर चलता है। ऐप को सही पते से खोलिए।', 'માઇક ફક્ત સુરક્ષિત પેજ (https અથવા localhost) પર ચાલે છે. એપને સાચા સરનામેથી ખોલો.', 'The microphone only works on a secure page (https or localhost). Open the app from the right address.'],
-  errDenied: ['माइक की अनुमति बंद है। एड्रेस बार में माइक या ताले का निशान दबाइए, "अनुमति दें" चुनिए, फिर दोबारा दबाइए।', 'માઇકની પરવાનગી બંધ છે. એડ્રેસ બારમાં માઇક અથવા તાળાનું નિશાન દબાવો, "પરવાનગી આપો" પસંદ કરો, પછી ફરી દબાવો.', 'Microphone access is blocked. Click the microphone or lock icon in the address bar, choose Allow, then tap again.'],
-  errDeniedMac: ['माइक बंद है। दो जगह जाँचिए: (1) Chrome में एड्रेस बार का माइक निशान, "अनुमति दें"। (2) Mac की सेटिंग्स → प्राइवेसी और सिक्योरिटी → माइक्रोफ़ोन → Chrome चालू कीजिए। फिर Chrome बंद करके दोबारा खोलिए।', 'માઇક બંધ છે. બે જગ્યાએ તપાસો: (1) Chrome માં એડ્રેસ બારનું માઇક નિશાન, "પરવાનગી આપો". (2) Mac ની સેટિંગ્સ → પ્રાઇવસી અને સિક્યોરિટી → માઇક્રોફોન → Chrome ચાલુ કરો. પછી Chrome બંધ કરીને ફરી ખોલો.', 'The microphone is blocked. Check two places: (1) the microphone icon in Chrome\'s address bar, choose Allow. (2) Mac Settings → Privacy & Security → Microphone → turn on Chrome. Then quit and reopen Chrome.'],
-  errNetwork: ['आवाज़ पहचानने की सेवा से जुड़ नहीं पाए। इंटरनेट जाँचिए, फिर दोबारा कोशिश कीजिए।', 'અવાજ ઓળખવાની સેવા સાથે જોડાઈ શકાયું નથી. ઇન્ટરનેટ તપાસો, પછી ફરી પ્રયાસ કરો.', 'Could not reach the speech service. Check your internet and try again.'],
-  errNoMic: ['माइक नहीं मिला। देखिए कि माइक लगा है और किसी और ऐप में इस्तेमाल नहीं हो रहा।', 'માઇક મળ્યું નથી. માઇક જોડાયેલું છે અને બીજી એપમાં વપરાતું નથી તે જુઓ.', 'No microphone found. Check it is connected and not used by another app.'],
-  errMicStart: ['माइक चालू नहीं हो पाया। दोबारा कोशिश कीजिए, या बटन दबाकर या लिखकर जवाब दीजिए।', 'માઇક ચાલુ થઈ શક્યું નથી. ફરી પ્રયાસ કરો, અથવા બટન દબાવીને કે લખીને જવાબ આપો.', 'The microphone did not start. Try again, or answer with the buttons or by typing.'],
-  errLang: ['यह ब्राउज़र इस भाषा में सुन नहीं सकता। बटन दबाइए या लिखकर बताइए।', 'આ બ્રાઉઝર આ ભાષામાં સાંભળી શકતું નથી. બટન દબાવો અથવા લખીને જણાવો.', 'This browser cannot listen in this language. Use the buttons or type.'],
-  errEngine: ['कुछ गड़बड़ हो गई। नया केस शुरू कीजिए।', 'કંઈક ખોટું થયું. નવો કેસ શરૂ કરો.', 'Something went wrong. Please start a new case.'],
-  errNoSpeech: ['कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलिए।', 'કંઈ સંભળાયું નહીં. માઇક દબાવીને ફરી બોલો.', 'I heard nothing. Tap the mic and speak again.'],
-  voiceMissing: ['इस फ़ोन में {lang} आवाज़ नहीं मिली। सब कुछ स्क्रीन पर दिख रहा है।', 'આ ફોનમાં {lang} અવાજ મળ્યો નથી. બધું સ્ક્રીન પર દેખાય છે.', 'No {lang} voice on this device. Everything is shown on screen.'],
-  voicePackUsed: ['इस फ़ोन में {lang} आवाज़ नहीं है, इसलिए हमारी अपनी आवाज़ चल रही है।', 'આ ફોનમાં {lang} અવાજ નથી, તેથી અમારો પોતાનો અવાજ વાપર્યો છે.', 'This device has no {lang} voice, so the built-in voice is being used.'],
-  soundOffMsg: ['आवाज़ बंद है। चालू करने के लिए ऊपर स्पीकर का निशान दबाइए।', 'અવાજ બંધ છે. ચાલુ કરવા માટે ઉપર સ્પીકરનું નિશાન દબાવો.', 'Sound is off. Tap the speaker icon at the top to turn it on.'],
-  soundOnMsg: ['आवाज़ चालू हो गई।', 'અવાજ ચાલુ થઈ ગયો.', 'Sound is on.'],
-  soundOffDone: ['आवाज़ बंद। सब कुछ स्क्रीन पर रहेगा।', 'અવાજ બંધ. બધું સ્ક્રીન પર રહેશે.', 'Sound off. Everything stays on screen.'],
-  noSynth: ['यह ब्राउज़र बोल नहीं सकता। सब कुछ स्क्रीन पर दिख रहा है।', 'આ બ્રાઉઝર બોલી શકતું નથી. બધું સ્ક્રીન પર દેખાય છે.', 'This browser cannot speak. Everything is shown on screen.'],
-  retry: ['दोबारा कोशिश करें', 'ફરી પ્રયાસ કરો', 'Try again'],
-  micHelp: ['माइक की मदद', 'માઇક મદદ', 'Microphone help'],
+  errNoSR: ['इस ब्राउज़र में बोलकर जवाब देना नहीं चलता। Chrome में खोलिए। तब तक बड़े बटन दबाइए या लिखकर बताइए।', 'આ બ્રાઉઝરમાં બોલીને જવાબ આપવાનું ચાલતું નથી. Chrome માં ખોલો. ત્યાં સુધી મોટા બટન દબાવો અથવા લખીને જણાવો.', 'Voice input does not work in this browser. Open it in Chrome. Until then, use the big buttons or type.', 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತಾಡಿ ಉತ್ತರಿಸಲು ಆಗುವುದಿಲ್ಲ. Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ. ಅಲ್ಲಿಯವರೆಗೆ ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಬರೆದು ಹೇಳಿ.'],
+  errSafari: ['Safari में माइक अक्सर नहीं चलता। Chrome में खोलिए। अगर Safari ही चाहिए, तो Mac की सेटिंग्स में "डिक्टेशन" चालू कीजिए।', 'Safari માં માઇક ઘણીવાર ચાલતું નથી. Chrome માં ખોલો. Safari જ વાપરવું હોય તો Mac ની સેટિંગ્સમાં "ડિક્ટેશન" ચાલુ કરો.', 'The microphone often does not work in Safari. Open this in Chrome. To keep Safari, turn on Dictation in Mac settings.', 'Safari ನಲ್ಲಿ ಮೈಕ್ ಹೆಚ್ಚಾಗಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ. Safari ಯೇ ಬೇಕಿದ್ದರೆ, Mac ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ "ಡಿಕ್ಟೇಶನ್" ಆನ್ ಮಾಡಿ.'],
+  errFrame: ['यह पेज किसी दूसरे पेज के अंदर खुला है, इसलिए माइक बंद है। इसे Chrome में पूरे पेज पर खोलिए।', 'આ પેજ બીજા પેજની અંદર ખુલ્યું છે, તેથી માઇક બંધ છે. તેને Chrome માં આખા પેજ પર ખોલો.', 'This page is open inside another page, so the microphone is blocked. Open it in Chrome as a full page.', 'ಈ ಪುಟ ಬೇರೆ ಪುಟದ ಒಳಗೆ ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ ಮೈಕ್ ಬಂದ್ ಆಗಿದೆ. ಇದನ್ನು Chrome ನಲ್ಲಿ ಪೂರ್ತಿ ಪುಟವಾಗಿ ತೆರೆಯಿರಿ.'],
+  errInsecure: ['माइक सिर्फ़ सुरक्षित पेज (https या localhost) पर चलता है। ऐप को सही पते से खोलिए।', 'માઇક ફક્ત સુરક્ષિત પેજ (https અથવા localhost) પર ચાલે છે. એપને સાચા સરનામેથી ખોલો.', 'The microphone only works on a secure page (https or localhost). Open the app from the right address.', 'ಮೈಕ್ ಸುರಕ್ಷಿತ ಪುಟದಲ್ಲಿ (https ಅಥವಾ localhost) ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಆ್ಯಪ್ ಅನ್ನು ಸರಿಯಾದ ವಿಳಾಸದಿಂದ ತೆರೆಯಿರಿ.'],
+  errDenied: ['माइक की अनुमति बंद है। एड्रेस बार में माइक या ताले का निशान दबाइए, "अनुमति दें" चुनिए, फिर दोबारा दबाइए।', 'માઇકની પરવાનગી બંધ છે. એડ્રેસ બારમાં માઇક અથવા તાળાનું નિશાન દબાવો, "પરવાનગી આપો" પસંદ કરો, પછી ફરી દબાવો.', 'Microphone access is blocked. Click the microphone or lock icon in the address bar, choose Allow, then tap again.', 'ಮೈಕ್ ಅನುಮತಿ ಬಂದ್ ಆಗಿದೆ. ಅಡ್ರೆಸ್ ಬಾರ್‌ನಲ್ಲಿ ಮೈಕ್ ಅಥವಾ ಬೀಗದ ಗುರುತು ಒತ್ತಿ, "ಅನುಮತಿಸಿ" ಆರಿಸಿ, ನಂತರ ಮತ್ತೆ ಒತ್ತಿ.'],
+  errDeniedMac: ['माइक बंद है। दो जगह जाँचिए: (1) Chrome में एड्रेस बार का माइक निशान, "अनुमति दें"। (2) Mac की सेटिंग्स → प्राइवेसी और सिक्योरिटी → माइक्रोफ़ोन → Chrome चालू कीजिए। फिर Chrome बंद करके दोबारा खोलिए।', 'માઇક બંધ છે. બે જગ્યાએ તપાસો: (1) Chrome માં એડ્રેસ બારનું માઇક નિશાન, "પરવાનગી આપો". (2) Mac ની સેટિંગ્સ → પ્રાઇવસી અને સિક્યોરિટી → માઇક્રોફોન → Chrome ચાલુ કરો. પછી Chrome બંધ કરીને ફરી ખોલો.', 'The microphone is blocked. Check two places: (1) the microphone icon in Chrome\'s address bar, choose Allow. (2) Mac Settings → Privacy & Security → Microphone → turn on Chrome. Then quit and reopen Chrome.', 'ಮೈಕ್ ಬಂದ್ ಆಗಿದೆ. ಎರಡು ಕಡೆ ನೋಡಿ: (1) Chrome ಅಡ್ರೆಸ್ ಬಾರ್‌ನ ಮೈಕ್ ಗುರುತು, "ಅನುಮತಿಸಿ". (2) Mac ಸೆಟ್ಟಿಂಗ್ಸ್ → ಪ್ರೈವಸಿ ಮತ್ತು ಸೆಕ್ಯೂರಿಟಿ → ಮೈಕ್ರೋಫೋನ್ → Chrome ಆನ್ ಮಾಡಿ. ನಂತರ Chrome ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.'],
+  errNetwork: ['आवाज़ पहचानने की सेवा से जुड़ नहीं पाए। इंटरनेट जाँचिए, फिर दोबारा कोशिश कीजिए।', 'અવાજ ઓળખવાની સેવા સાથે જોડાઈ શકાયું નથી. ઇન્ટરનેટ તપાસો, પછી ફરી પ્રયાસ કરો.', 'Could not reach the speech service. Check your internet and try again.', 'ಧ್ವನಿ ಗುರುತಿಸುವ ಸೇವೆಗೆ ಸಂಪರ್ಕ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'],
+  errNoMic: ['माइक नहीं मिला। देखिए कि माइक लगा है और किसी और ऐप में इस्तेमाल नहीं हो रहा।', 'માઇક મળ્યું નથી. માઇક જોડાયેલું છે અને બીજી એપમાં વપરાતું નથી તે જુઓ.', 'No microphone found. Check it is connected and not used by another app.', 'ಮೈಕ್ ಸಿಗಲಿಲ್ಲ. ಮೈಕ್ ಜೋಡಿಸಿದೆಯೇ, ಬೇರೆ ಆ್ಯಪ್ ಅದನ್ನು ಬಳಸುತ್ತಿಲ್ಲವೇ ಎಂದು ನೋಡಿ.'],
+  errMicStart: ['माइक चालू नहीं हो पाया। दोबारा कोशिश कीजिए, या बटन दबाकर या लिखकर जवाब दीजिए।', 'માઇક ચાલુ થઈ શક્યું નથી. ફરી પ્રયાસ કરો, અથવા બટન દબાવીને કે લખીને જવાબ આપો.', 'The microphone did not start. Try again, or answer with the buttons or by typing.', 'ಮೈಕ್ ಆನ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಬಟನ್ ಒತ್ತಿ ಇಲ್ಲವೇ ಬರೆದು ಉತ್ತರಿಸಿ.'],
+  errLang: ['यह ब्राउज़र इस भाषा में सुन नहीं सकता। बटन दबाइए या लिखकर बताइए।', 'આ બ્રાઉઝર આ ભાષામાં સાંભળી શકતું નથી. બટન દબાવો અથવા લખીને જણાવો.', 'This browser cannot listen in this language. Use the buttons or type.', 'ಈ ಬ್ರೌಸರ್ ಈ ಭಾಷೆಯಲ್ಲಿ ಕೇಳಿಸಿಕೊಳ್ಳಲಾರದು. ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಬರೆದು ಹೇಳಿ.'],
+  errEngine: ['कुछ गड़बड़ हो गई। नया केस शुरू कीजिए।', 'કંઈક ખોટું થયું. નવો કેસ શરૂ કરો.', 'Something went wrong. Please start a new case.', 'ಏನೋ ತಪ್ಪಾಯಿತು. ಹೊಸ ಕೇಸ್ ಶುರು ಮಾಡಿ.'],
+  errNoSpeech: ['कुछ सुनाई नहीं दिया। माइक दबाकर फिर बोलिए।', 'કંઈ સંભળાયું નહીં. માઇક દબાવીને ફરી બોલો.', 'I heard nothing. Tap the mic and speak again.', 'ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಮತ್ತೆ ಮಾತಾಡಿ.'],
+  voiceMissing: ['इस फ़ोन में {lang} आवाज़ नहीं मिली। सब कुछ स्क्रीन पर दिख रहा है।', 'આ ફોનમાં {lang} અવાજ મળ્યો નથી. બધું સ્ક્રીન પર દેખાય છે.', 'No {lang} voice on this device. Everything is shown on screen.', 'ಈ ಫೋನ್‌ನಲ್ಲಿ {lang} ಧ್ವನಿ ಇಲ್ಲ. ಎಲ್ಲವೂ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಕಾಣುತ್ತಿದೆ.'],
+  voicePackUsed: ['इस फ़ोन में {lang} आवाज़ नहीं है, इसलिए हमारी अपनी आवाज़ चल रही है।', 'આ ફોનમાં {lang} અવાજ નથી, તેથી અમારો પોતાનો અવાજ વાપર્યો છે.', 'This device has no {lang} voice, so the built-in voice is being used.', 'ಈ ಫೋನ್‌ನಲ್ಲಿ {lang} ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ನಮ್ಮದೇ ಧ್ವನಿ ಬಳಸಲಾಗುತ್ತಿದೆ.'],
+  soundOffMsg: ['आवाज़ बंद है। चालू करने के लिए ऊपर स्पीकर का निशान दबाइए।', 'અવાજ બંધ છે. ચાલુ કરવા માટે ઉપર સ્પીકરનું નિશાન દબાવો.', 'Sound is off. Tap the speaker icon at the top to turn it on.', 'ಧ್ವನಿ ಆಫ್ ಆಗಿದೆ. ಆನ್ ಮಾಡಲು ಮೇಲಿರುವ ಸ್ಪೀಕರ್ ಗುರುತು ಒತ್ತಿ.'],
+  soundOnMsg: ['आवाज़ चालू हो गई।', 'અવાજ ચાલુ થઈ ગયો.', 'Sound is on.', 'ಧ್ವನಿ ಆನ್ ಆಯಿತು.'],
+  soundOffDone: ['आवाज़ बंद। सब कुछ स्क्रीन पर रहेगा।', 'અવાજ બંધ. બધું સ્ક્રીન પર રહેશે.', 'Sound off. Everything stays on screen.', 'ಧ್ವನಿ ಆಫ್. ಎಲ್ಲವೂ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಇರುತ್ತದೆ.'],
+  noSynth: ['यह ब्राउज़र बोल नहीं सकता। सब कुछ स्क्रीन पर दिख रहा है।', 'આ બ્રાઉઝર બોલી શકતું નથી. બધું સ્ક્રીન પર દેખાય છે.', 'This browser cannot speak. Everything is shown on screen.', 'ಈ ಬ್ರೌಸರ್ ಮಾತಾಡಲಾರದು. ಎಲ್ಲವೂ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಕಾಣುತ್ತಿದೆ.'],
+  retry: ['दोबारा कोशिश करें', 'ફરી પ્રયાસ કરો', 'Try again', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ'],
+  micHelp: ['माइक की मदद', 'માઇક મદદ', 'Microphone help', 'ಮೈಕ್ ಸಹಾಯ'],
 
   // ---------- my cases ----------
-  casesTitle: ['मेरे केस', 'મારા કેસ', 'My cases'],
-  casesSub: ['यहाँ सब केस दिखते हैं। जरूरी केस सबसे ऊपर।', 'અહીં બધા કેસ દેખાય છે. જરૂરી કેસ સૌથી ઉપર.', 'All cases are here. Urgent ones come first.'],
-  filterAll: ['सभी', 'બધા', 'All'],
-  filterUrgent: ['जरूरी', 'જરૂરી', 'Urgent'],
-  emptyTitle: ['अभी कोई केस नहीं', 'હજી કોઈ કેસ નથી', 'No cases yet'],
-  emptyText: ['जब आप बच्चे के बारे में बताएँगी, उसका केस यहाँ दिखेगा।', 'જ્યારે તમે બાળક વિશે જણાવશો, તેનો કેસ અહીં દેખાશે.', 'When you tell me about a child, the case will appear here.'],
-  emptyFilter: ['इस सूची में कोई केस नहीं।', 'આ યાદીમાં કોઈ કેસ નથી.', 'No cases in this list.'],
-  startConv: ['नया केस शुरू करें', 'નવો કેસ શરૂ કરો', 'Start a new case'],
-  lvlRed: ['अभी जाना जरूरी', 'હમણાં જવું જરૂરી', 'Needs a visit now'],
-  lvlYellow: ['ध्यान रखें', 'ધ્યાન રાખો', 'Watch closely'],
-  lvlGreen: ['घर पर देखभाल', 'ઘરે સંભાળ', 'Care at home'],
-  lvlUnclear: ['किसी से बात करें', 'કોઈની સાથે વાત કરો', 'Needs a person'],
-  age_under2: ['2 महीने से छोटा', '2 મહિનાથી નાનું', 'Under 2 months'],
-  age_2_6: ['2-6 महीने', '2-6 મહિના', '2-6 months'],
-  age_6_12: ['6-12 महीने', '6-12 મહિના', '6-12 months'],
-  age_1_2y: ['1-2 साल', '1-2 વર્ષ', '1-2 years'],
-  age_2_5y: ['2-5 साल', '2-5 વર્ષ', '2-5 years'],
-  age_over5: ['5 साल से बड़ा', '5 વર્ષથી મોટું', 'Over 5 years'],
-  age_unknown: ['उम्र नहीं बताई', 'ઉંમર જણાવી નથી', 'Age not given'],
-  daysN: ['{n} दिन', '{n} દિવસ', '{n} days'],
-  day1: ['1 दिन', '1 દિવસ', '1 day'],
-  r_R1_age_under_2_months: ['2 महीने से छोटा बच्चा', '2 મહિનાથી નાનું બાળક', 'Baby under 2 months'],
-  r_R2_danger_sign: ['पी नहीं पा रहा / बहुत सुस्त', 'પી શકતું નથી / ખૂબ સુસ્ત', 'Cannot drink / very sleepy'],
-  r_R3_blood_in_stool: ['पॉटी में खून', 'ઝાડામાં લોહી', 'Blood in stool'],
-  r_R4_vomiting_everything: ['सब उल्टी हो जाती है', 'બધું ઊલટી થઈ જાય છે', 'Vomits everything'],
-  r_R5_no_urine_6h: ['6 घंटे से पेशाब नहीं', '6 કલાકથી પેશાબ નથી', 'No urine for 6 hours'],
-  r_R6_sunken_eyes: ['आँखें धँसी हुई', 'આંખો ઊંડી ઊતરી ગઈ', 'Sunken eyes'],
-  r_R7_diarrhoea_14_days_or_more: ['14 दिन या ज़्यादा से दस्त', '14 દિવસ કે વધુથી ઝાડા', 'Diarrhoea for 14 days or more'],
-  r_Y1_fever: ['बुखार', 'તાવ', 'Fever'],
-  r_Y2_three_or_more_days: ['3 दिन या ज़्यादा', '3 દિવસ કે વધુ', '3 days or more'],
-  r_EMERGENCY_KEYWORD: ['मदद माँगी गई', 'મદદ માંગવામાં આવી', 'Help was asked for'],
-  r_FOLLOWUP_WORSE: ['4 घंटे बाद हालत बिगड़ी', '4 કલાક પછી હાલત બગડી', 'Worse after 4 hours'],
-  r_UNCLEAR_NEEDS_HUMAN: ['समझ नहीं आया, किसी से बात करें', 'સમજાયું નહીં, કોઈની સાથે વાત કરો', 'Could not understand, needs a person'],
-  r_OUT_OF_SCOPE_AGE: ['5 साल से बड़ा बच्चा', '5 વર્ષથી મોટું બાળક', 'Child over 5 years'],
-  tNow: ['अभी', 'હમણાં', 'just now'],
-  tMin: ['{n} मिनट पहले', '{n} મિનિટ પહેલાં', '{n} min ago'],
-  tHour: ['{n} घंटे पहले', '{n} કલાક પહેલાં', '{n} h ago'],
-  tDay: ['{n} दिन पहले', '{n} દિવસ પહેલાં', '{n} d ago'],
-  fuBetter: ['4 घंटे बाद: ठीक है', '4 કલાક પછી: સારું છે', 'After 4 hours: better'],
-  fuWorse: ['4 घंटे बाद: बिगड़ा', '4 કલાક પછી: બગડ્યું', 'After 4 hours: worse'],
-  seen: ['देख लिया', 'જોઈ લીધું', 'Seen'],
-  markSeen: ['देख लिया, निशान लगाइए', 'જોઈ લીધું, નિશાન કરો', 'Mark as seen'],
-  caseDetail: ['केस की जानकारी', 'કેસની માહિતી', 'Case details'],
-  dAge: ['उम्र', 'ઉંમર', 'Age'],
-  dDays: ['कितने दिन से', 'કેટલા દિવસથી', 'For how long'],
-  dLang: ['भाषा', 'ભાષા', 'Language'],
-  dTime: ['कब', 'ક્યારે', 'When'],
-  dWhy: ['कारण', 'કારણ', 'Reasons'],
-  dCheck: ['4 घंटे बाद की जाँच', '4 કલાક પછીની તપાસ', '4-hour check'],
-  dNone: ['अभी नहीं हुई', 'હજી થઈ નથી', 'Not done yet'],
-  dNumber: ['केस नंबर', 'કેસ નંબર', 'Case number'],
-  checkChild: ['बच्चे की जाँच करें', 'બાળકની તપાસ કરો', 'Check on the child'],
-  close: ['बंद करें', 'બંધ કરો', 'Close'],
-  cancel: ['रद्द करें', 'રદ કરો', 'Cancel'],
-  listen: ['सुनिए', 'સાંભળો', 'Listen'],
-  askVoice: ['बोलकर पूछें', 'બોલીને પૂછો', 'Ask by voice'],
-  spCases0: ['अभी कोई केस नहीं है।', 'હજી કોઈ કેસ નથી.', 'You have no cases yet.'],
-  spCasesN: ['आपके पास {n} केस हैं।', 'તમારી પાસે {n} કેસ છે.', 'You have {n} cases.'],
-  spUrgent: ['इनमें {n} जरूरी हैं।', 'તેમાંથી {n} જરૂરી છે.', '{n} of them are urgent.'],
-  spNoUrgent: ['कोई जरूरी केस नहीं है।', 'કોઈ જરૂરી કેસ નથી.', 'None of them is urgent.'],
+  casesTitle: ['मेरे केस', 'મારા કેસ', 'My cases', 'ನನ್ನ ಕೇಸ್‌ಗಳು'],
+  casesSub: ['यहाँ सब केस दिखते हैं। जरूरी केस सबसे ऊपर।', 'અહીં બધા કેસ દેખાય છે. જરૂરી કેસ સૌથી ઉપર.', 'All cases are here. Urgent ones come first.', 'ಎಲ್ಲಾ ಕೇಸ್‌ಗಳು ಇಲ್ಲಿವೆ. ತುರ್ತು ಕೇಸ್‌ಗಳು ಮೊದಲು.'],
+  filterAll: ['सभी', 'બધા', 'All', 'ಎಲ್ಲಾ'],
+  filterUrgent: ['जरूरी', 'જરૂરી', 'Urgent', 'ತುರ್ತು'],
+  emptyTitle: ['अभी कोई केस नहीं', 'હજી કોઈ કેસ નથી', 'No cases yet', 'ಇನ್ನೂ ಯಾವ ಕೇಸ್ ಇಲ್ಲ'],
+  emptyText: ['जब आप बच्चे के बारे में बताएँगी, उसका केस यहाँ दिखेगा।', 'જ્યારે તમે બાળક વિશે જણાવશો, તેનો કેસ અહીં દેખાશે.', 'When you tell me about a child, the case will appear here.', 'ನೀವು ಮಗುವಿನ ಬಗ್ಗೆ ಹೇಳಿದಾಗ, ಅದರ ಕೇಸ್ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.'],
+  emptyFilter: ['इस सूची में कोई केस नहीं।', 'આ યાદીમાં કોઈ કેસ નથી.', 'No cases in this list.', 'ಈ ಪಟ್ಟಿಯಲ್ಲಿ ಯಾವ ಕೇಸ್ ಇಲ್ಲ.'],
+  startConv: ['नया केस शुरू करें', 'નવો કેસ શરૂ કરો', 'Start a new case', 'ಹೊಸ ಕೇಸ್ ಶುರು ಮಾಡಿ'],
+  lvlRed: ['अभी जाना जरूरी', 'હમણાં જવું જરૂરી', 'Needs a visit now', 'ಈಗಲೇ ಹೋಗಬೇಕು'],
+  lvlYellow: ['ध्यान रखें', 'ધ્યાન રાખો', 'Watch closely', 'ಗಮನವಿಡಿ'],
+  lvlGreen: ['घर पर देखभाल', 'ઘરે સંભાળ', 'Care at home', 'ಮನೆಯಲ್ಲೇ ಆರೈಕೆ'],
+  lvlUnclear: ['किसी से बात करें', 'કોઈની સાથે વાત કરો', 'Needs a person', 'ಯಾರ ಜೊತೆಗಾದರೂ ಮಾತಾಡಿ'],
+  age_under2: ['2 महीने से छोटा', '2 મહિનાથી નાનું', 'Under 2 months', '2 ತಿಂಗಳಿಗಿಂತ ಚಿಕ್ಕದು'],
+  age_2_6: ['2-6 महीने', '2-6 મહિના', '2-6 months', '2-6 ತಿಂಗಳು'],
+  age_6_12: ['6-12 महीने', '6-12 મહિના', '6-12 months', '6-12 ತಿಂಗಳು'],
+  age_1_2y: ['1-2 साल', '1-2 વર્ષ', '1-2 years', '1-2 ವರ್ಷ'],
+  age_2_5y: ['2-5 साल', '2-5 વર્ષ', '2-5 years', '2-5 ವರ್ಷ'],
+  age_over5: ['5 साल से बड़ा', '5 વર્ષથી મોટું', 'Over 5 years', '5 ವರ್ಷಕ್ಕಿಂತ ದೊಡ್ಡದು'],
+  age_unknown: ['उम्र नहीं बताई', 'ઉંમર જણાવી નથી', 'Age not given', 'ವಯಸ್ಸು ಹೇಳಿಲ್ಲ'],
+  daysN: ['{n} दिन', '{n} દિવસ', '{n} days', '{n} ದಿನ'],
+  day1: ['1 दिन', '1 દિવસ', '1 day', '1 ದಿನ'],
+  r_R1_age_under_2_months: ['2 महीने से छोटा बच्चा', '2 મહિનાથી નાનું બાળક', 'Baby under 2 months', '2 ತಿಂಗಳಿಗಿಂತ ಚಿಕ್ಕ ಮಗು'],
+  r_R2_danger_sign: ['पी नहीं पा रहा / बहुत सुस्त', 'પી શકતું નથી / ખૂબ સુસ્ત', 'Cannot drink / very sleepy', 'ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲ / ತುಂಬಾ ಸುಸ್ತು'],
+  r_R3_blood_in_stool: ['पॉटी में खून', 'ઝાડામાં લોહી', 'Blood in stool', 'ಮಲದಲ್ಲಿ ರಕ್ತ'],
+  r_R4_vomiting_everything: ['सब उल्टी हो जाती है', 'બધું ઊલટી થઈ જાય છે', 'Vomits everything', 'ಎಲ್ಲವನ್ನೂ ವಾಂತಿ ಮಾಡುತ್ತದೆ'],
+  r_R5_no_urine_6h: ['6 घंटे से पेशाब नहीं', '6 કલાકથી પેશાબ નથી', 'No urine for 6 hours', '6 ಗಂಟೆಯಿಂದ ಮೂತ್ರ ಆಗಿಲ್ಲ'],
+  r_R6_sunken_eyes: ['आँखें धँसी हुई', 'આંખો ઊંડી ઊતરી ગઈ', 'Sunken eyes', 'ಕಣ್ಣುಗಳು ಗುಳಿಬಿದ್ದಿವೆ'],
+  r_R7_diarrhoea_14_days_or_more: ['14 दिन या ज़्यादा से दस्त', '14 દિવસ કે વધુથી ઝાડા', 'Diarrhoea for 14 days or more', '14 ದಿನ ಅಥವಾ ಹೆಚ್ಚು ದಿನದಿಂದ ಭೇದಿ'],
+  r_Y1_fever: ['बुखार', 'તાવ', 'Fever', 'ಜ್ವರ'],
+  r_Y2_three_or_more_days: ['3 दिन या ज़्यादा', '3 દિવસ કે વધુ', '3 days or more', '3 ದಿನ ಅಥವಾ ಹೆಚ್ಚು'],
+  r_EMERGENCY_KEYWORD: ['मदद माँगी गई', 'મદદ માંગવામાં આવી', 'Help was asked for', 'ಸಹಾಯ ಕೇಳಲಾಗಿದೆ'],
+  r_FOLLOWUP_WORSE: ['4 घंटे बाद हालत बिगड़ी', '4 કલાક પછી હાલત બગડી', 'Worse after 4 hours', '4 ಗಂಟೆ ನಂತರ ಸ್ಥಿತಿ ಇನ್ನೂ ಕೆಟ್ಟಿದೆ'],
+  r_UNCLEAR_NEEDS_HUMAN: ['समझ नहीं आया, किसी से बात करें', 'સમજાયું નહીં, કોઈની સાથે વાત કરો', 'Could not understand, needs a person', 'ಅರ್ಥವಾಗಲಿಲ್ಲ, ಯಾರ ಜೊತೆಗಾದರೂ ಮಾತಾಡಿ'],
+  r_OUT_OF_SCOPE_AGE: ['5 साल से बड़ा बच्चा', '5 વર્ષથી મોટું બાળક', 'Child over 5 years', '5 ವರ್ಷಕ್ಕಿಂತ ದೊಡ್ಡ ಮಗು'],
+  tNow: ['अभी', 'હમણાં', 'just now', 'ಈಗ ತಾನೇ'],
+  tMin: ['{n} मिनट पहले', '{n} મિનિટ પહેલાં', '{n} min ago', '{n} ನಿಮಿಷದ ಹಿಂದೆ'],
+  tHour: ['{n} घंटे पहले', '{n} કલાક પહેલાં', '{n} h ago', '{n} ಗಂಟೆಯ ಹಿಂದೆ'],
+  tDay: ['{n} दिन पहले', '{n} દિવસ પહેલાં', '{n} d ago', '{n} ದಿನದ ಹಿಂದೆ'],
+  fuBetter: ['4 घंटे बाद: ठीक है', '4 કલાક પછી: સારું છે', 'After 4 hours: better', '4 ಗಂಟೆ ನಂತರ: ಹುಷಾರಾಗಿದೆ'],
+  fuWorse: ['4 घंटे बाद: बिगड़ा', '4 કલાક પછી: બગડ્યું', 'After 4 hours: worse', '4 ಗಂಟೆ ನಂತರ: ಇನ್ನೂ ಕೆಟ್ಟಿದೆ'],
+  seen: ['देख लिया', 'જોઈ લીધું', 'Seen', 'ನೋಡಿಯಾಯಿತು'],
+  markSeen: ['देख लिया, निशान लगाइए', 'જોઈ લીધું, નિશાન કરો', 'Mark as seen', 'ನೋಡಿದೆ ಎಂದು ಗುರುತು ಮಾಡಿ'],
+  caseDetail: ['केस की जानकारी', 'કેસની માહિતી', 'Case details', 'ಕೇಸ್ ವಿವರ'],
+  dAge: ['उम्र', 'ઉંમર', 'Age', 'ವಯಸ್ಸು'],
+  dDays: ['कितने दिन से', 'કેટલા દિવસથી', 'For how long', 'ಎಷ್ಟು ದಿನದಿಂದ'],
+  dLang: ['भाषा', 'ભાષા', 'Language', 'ಭಾಷೆ'],
+  dTime: ['कब', 'ક્યારે', 'When', 'ಯಾವಾಗ'],
+  dWhy: ['कारण', 'કારણ', 'Reasons', 'ಕಾರಣ'],
+  dCheck: ['4 घंटे बाद की जाँच', '4 કલાક પછીની તપાસ', '4-hour check', '4 ಗಂಟೆ ನಂತರದ ತಪಾಸಣೆ'],
+  dNone: ['अभी नहीं हुई', 'હજી થઈ નથી', 'Not done yet', 'ಇನ್ನೂ ಆಗಿಲ್ಲ'],
+  dNumber: ['केस नंबर', 'કેસ નંબર', 'Case number', 'ಕೇಸ್ ನಂಬರ್'],
+  checkChild: ['बच्चे की जाँच करें', 'બાળકની તપાસ કરો', 'Check on the child', 'ಮಗು ಹೇಗಿದೆ ನೋಡಿ'],
+  close: ['बंद करें', 'બંધ કરો', 'Close', 'ಮುಚ್ಚಿ'],
+  cancel: ['रद्द करें', 'રદ કરો', 'Cancel', 'ರದ್ದು ಮಾಡಿ'],
+  listen: ['सुनिए', 'સાંભળો', 'Listen', 'ಕೇಳಿ'],
+  askVoice: ['बोलकर पूछें', 'બોલીને પૂછો', 'Ask by voice', 'ಮಾತಾಡಿ ಕೇಳಿ'],
+  spCases0: ['अभी कोई केस नहीं है।', 'હજી કોઈ કેસ નથી.', 'You have no cases yet.', 'ಇನ್ನೂ ಯಾವ ಕೇಸ್ ಇಲ್ಲ.'],
+  spCasesN: ['आपके पास {n} केस हैं।', 'તમારી પાસે {n} કેસ છે.', 'You have {n} cases.', 'ನಿಮ್ಮ ಬಳಿ {n} ಕೇಸ್‌ಗಳಿವೆ.'],
+  spUrgent: ['इनमें {n} जरूरी हैं।', 'તેમાંથી {n} જરૂરી છે.', '{n} of them are urgent.', 'ಅವುಗಳಲ್ಲಿ {n} ತುರ್ತು.'],
+  spNoUrgent: ['कोई जरूरी केस नहीं है।', 'કોઈ જરૂરી કેસ નથી.', 'None of them is urgent.', 'ಯಾವುದೂ ತುರ್ತು ಕೇಸ್ ಇಲ್ಲ.'],
 
   // ---------- deleting one case ----------
-  deleteCase: ['केस हटाइए', 'કેસ કાઢી નાખો', 'Delete case'],
-  delTitle: ['यह केस हटाएँ?', 'આ કેસ કાઢી નાખીએ?', 'Delete this case?'],
-  delBody: ['यह केस हटेगा:', 'આ કેસ નીકળશે:', 'This case will be deleted:'],
-  delWarn: ['हटाने के बाद यह वापस नहीं आएगा। बाकी सभी केस वैसे ही रहेंगे।', 'કાઢ્યા પછી તે પાછો આવશે નહીં. બાકીના બધા કેસ એમ જ રહેશે.', 'It cannot be brought back. All your other cases stay as they are.'],
-  delYes: ['हाँ, हटाइए', 'હા, કાઢી નાખો', 'Yes, delete it'],
-  delNo: ['नहीं, रहने दें', 'ના, રહેવા દો', 'No, keep it'],
-  delSpoken: ['क्या आप यह केस हटाना चाहती हैं? हाँ या नहीं बोलिए।', 'શું તમે આ કેસ કાઢી નાખવા માંગો છો? હા કે ના બોલો.', 'Do you want to delete this case? Say yes or no.'],
-  delDone: ['केस हटा दिया गया।', 'કેસ કાઢી નાખ્યો.', 'Case deleted.'],
-  delKept: ['ठीक है, केस रखा है।', 'ઠીક છે, કેસ રાખ્યો છે.', 'OK, the case is kept.'],
-  delSyncLater: ['केस हटा दिया। साझा सूची से इंटरनेट आने पर हट जाएगा।', 'કેસ કાઢી નાખ્યો. વહેંચાયેલી યાદીમાંથી ઇન્ટરનેટ આવે ત્યારે નીકળી જશે.', 'Case deleted. It will leave the shared list when you are back online.'],
-  delGone: ['यह केस पहले ही हट चुका है।', 'આ કેસ પહેલેથી જ નીકળી ગયો છે.', 'This case was already deleted.'],
-  delFailed: ['केस हटा नहीं पाए। दोबारा कोशिश कीजिए।', 'કેસ કાઢી શકાયો નહીં. ફરી પ્રયાસ કરો.', 'Could not delete the case. Please try again.'],
-  seenDone: ['निशान लगा दिया।', 'નિશાન કરી દીધું.', 'Marked as seen.'],
+  deleteCase: ['केस हटाइए', 'કેસ કાઢી નાખો', 'Delete case', 'ಕೇಸ್ ಅಳಿಸಿ'],
+  delTitle: ['यह केस हटाएँ?', 'આ કેસ કાઢી નાખીએ?', 'Delete this case?', 'ಈ ಕೇಸ್ ಅಳಿಸಬೇಕೇ?'],
+  delBody: ['यह केस हटेगा:', 'આ કેસ નીકળશે:', 'This case will be deleted:', 'ಈ ಕೇಸ್ ಅಳಿಸಲಾಗುತ್ತದೆ:'],
+  delWarn: ['हटाने के बाद यह वापस नहीं आएगा। बाकी सभी केस वैसे ही रहेंगे।', 'કાઢ્યા પછી તે પાછો આવશે નહીં. બાકીના બધા કેસ એમ જ રહેશે.', 'It cannot be brought back. All your other cases stay as they are.', 'ಅಳಿಸಿದ ಮೇಲೆ ಇದು ಮತ್ತೆ ಬರುವುದಿಲ್ಲ. ಉಳಿದ ಎಲ್ಲಾ ಕೇಸ್‌ಗಳು ಹಾಗೇ ಇರುತ್ತವೆ.'],
+  delYes: ['हाँ, हटाइए', 'હા, કાઢી નાખો', 'Yes, delete it', 'ಹೌದು, ಅಳಿಸಿ'],
+  delNo: ['नहीं, रहने दें', 'ના, રહેવા દો', 'No, keep it', 'ಬೇಡ, ಇರಲಿ'],
+  delSpoken: ['क्या आप यह केस हटाना चाहती हैं? हाँ या नहीं बोलिए।', 'શું તમે આ કેસ કાઢી નાખવા માંગો છો? હા કે ના બોલો.', 'Do you want to delete this case? Say yes or no.', 'ನೀವು ಈ ಕೇಸ್ ಅಳಿಸಬೇಕೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ.'],
+  delDone: ['केस हटा दिया गया।', 'કેસ કાઢી નાખ્યો.', 'Case deleted.', 'ಕೇಸ್ ಅಳಿಸಲಾಯಿತು.'],
+  delKept: ['ठीक है, केस रखा है।', 'ઠીક છે, કેસ રાખ્યો છે.', 'OK, the case is kept.', 'ಸರಿ, ಕೇಸ್ ಹಾಗೇ ಇದೆ.'],
+  delSyncLater: ['केस हटा दिया। साझा सूची से इंटरनेट आने पर हट जाएगा।', 'કેસ કાઢી નાખ્યો. વહેંચાયેલી યાદીમાંથી ઇન્ટરનેટ આવે ત્યારે નીકળી જશે.', 'Case deleted. It will leave the shared list when you are back online.', 'ಕೇಸ್ ಅಳಿಸಲಾಯಿತು. ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಹಂಚಿದ ಪಟ್ಟಿಯಿಂದಲೂ ಹೋಗುತ್ತದೆ.'],
+  delGone: ['यह केस पहले ही हट चुका है।', 'આ કેસ પહેલેથી જ નીકળી ગયો છે.', 'This case was already deleted.', 'ಈ ಕೇಸ್ ಈಗಾಗಲೇ ಅಳಿಸಲಾಗಿದೆ.'],
+  delFailed: ['केस हटा नहीं पाए। दोबारा कोशिश कीजिए।', 'કેસ કાઢી શકાયો નહીં. ફરી પ્રયાસ કરો.', 'Could not delete the case. Please try again.', 'ಕೇಸ್ ಅಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'],
+  seenDone: ['निशान लगा दिया।', 'નિશાન કરી દીધું.', 'Marked as seen.', 'ಗುರುತು ಮಾಡಲಾಯಿತು.'],
 
   // ---------- help ----------
-  helpTitle: ['मदद', 'મદદ', 'Help'],
-  helpSub: ['कुछ भी पूछिए, बोलकर या लिखकर।', 'કંઈ પણ પૂછો, બોલીને અથવા લખીને.', 'Ask anything, by voice or by typing.'],
-  helpAsk: ['बोलकर पूछें', 'બોલીને પૂછો', 'Ask by voice'],
-  helpPlaceholder: ['यहाँ लिखकर पूछिए…', 'અહીં લખીને પૂછો…', 'Type your question…'],
-  helpCommon: ['आम सवाल', 'સામાન્ય સવાલો', 'Common questions'],
-  helpHeard: ['आपने पूछा:', 'તમે પૂછ્યું:', 'You asked:'],
-  helpNoMatch: ['मैं समझ नहीं पाई। नीचे से कोई सवाल चुनिए, या दूसरे शब्दों में पूछिए।', 'હું સમજી શકી નહીં. નીચેથી કોઈ સવાલ પસંદ કરો, અથવા બીજા શબ્દોમાં પૂછો.', 'I did not understand. Pick a question below, or ask in other words.'],
-  helpMicTest: ['माइक की जाँच करें', 'માઇકની તપાસ કરો', 'Test my microphone'],
-  helpAbout: ['निजता और जानकारी', 'ગોપનીયતા અને માહિતી', 'Privacy and about'],
-  helpTesting: ['जाँच के लिए (डेमो)', 'ચકાસણી માટે (ડેમો)', 'For testing (demo)'],
-  privacyText: ['यह ऐप आपकी आवाज़ की रिकॉर्डिंग, नाम या फ़ोन नंबर नहीं रखता। केस में सिर्फ़ यह रहता है: कितने दिन, उम्र का दायरा, भाषा और कारण। ध्यान दें: Chrome आपकी आवाज़ पहचानने के लिए Google की सेवा इस्तेमाल करता है।', 'આ એપ તમારા અવાજનું રેકોર્ડિંગ, નામ કે ફોન નંબર રાખતી નથી. કેસમાં ફક્ત આ રહે છે: કેટલા દિવસ, ઉંમરનો દાયરો, ભાષા અને કારણ. ધ્યાન રાખો: Chrome તમારો અવાજ ઓળખવા માટે Google ની સેવા વાપરે છે.', 'This app does not keep voice recordings, names or phone numbers. A case holds only: how many days, an age range, the language and the reasons. Note: Chrome uses a Google service to recognise your voice.'],
-  testingText: ['ये सिर्फ़ जाँच के लिए हैं। असली इस्तेमाल में इनकी ज़रूरत नहीं।', 'આ ફક્ત ચકાસણી માટે છે. અસલી ઉપયોગમાં તેની જરૂર નથી.', 'These are only for testing. You do not need them in real use.'],
-  addSample: ['एक नमूना केस जोड़ें', 'એક નમૂનાનો કેસ ઉમેરો', 'Add a sample case'],
-  sampleAdded: ['नमूना केस जुड़ गया।', 'નમૂનાનો કેસ ઉમેરાયો.', 'Sample case added.'],
-  clearAll: ['सभी केस हटाएँ', 'બધા કેસ કાઢી નાખો', 'Delete all cases'],
-  clearSure: ['पक्का? फिर से दबाइए', 'ખાતરી? ફરી દબાવો', 'Sure? Tap again'],
-  cleared: ['सभी केस हटा दिए।', 'બધા કેસ કાઢી નાખ્યા.', 'All cases deleted.'],
+  helpTitle: ['मदद', 'મદદ', 'Help', 'ಸಹಾಯ'],
+  helpSub: ['कुछ भी पूछिए, बोलकर या लिखकर।', 'કંઈ પણ પૂછો, બોલીને અથવા લખીને.', 'Ask anything, by voice or by typing.', 'ಏನು ಬೇಕಾದರೂ ಕೇಳಿ, ಮಾತಾಡಿ ಅಥವಾ ಬರೆದು.'],
+  helpAsk: ['बोलकर पूछें', 'બોલીને પૂછો', 'Ask by voice', 'ಮಾತಾಡಿ ಕೇಳಿ'],
+  helpPlaceholder: ['यहाँ लिखकर पूछिए…', 'અહીં લખીને પૂછો…', 'Type your question…', 'ಇಲ್ಲಿ ಬರೆದು ಕೇಳಿ…'],
+  helpCommon: ['आम सवाल', 'સામાન્ય સવાલો', 'Common questions', 'ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು'],
+  helpHeard: ['आपने पूछा:', 'તમે પૂછ્યું:', 'You asked:', 'ನೀವು ಕೇಳಿದ್ದು:'],
+  helpNoMatch: ['मैं समझ नहीं पाई। नीचे से कोई सवाल चुनिए, या दूसरे शब्दों में पूछिए।', 'હું સમજી શકી નહીં. નીચેથી કોઈ સવાલ પસંદ કરો, અથવા બીજા શબ્દોમાં પૂછો.', 'I did not understand. Pick a question below, or ask in other words.', 'ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಕೆಳಗಿನಿಂದ ಒಂದು ಪ್ರಶ್ನೆ ಆರಿಸಿ, ಅಥವಾ ಬೇರೆ ಮಾತಿನಲ್ಲಿ ಕೇಳಿ.'],
+  helpMicTest: ['माइक की जाँच करें', 'માઇકની તપાસ કરો', 'Test my microphone', 'ಮೈಕ್ ಪರೀಕ್ಷಿಸಿ'],
+  helpAbout: ['निजता और जानकारी', 'ગોપનીયતા અને માહિતી', 'Privacy and about', 'ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿ'],
+  helpTesting: ['जाँच के लिए (डेमो)', 'ચકાસણી માટે (ડેમો)', 'For testing (demo)', 'ಪರೀಕ್ಷೆಗಾಗಿ (ಡೆಮೊ)'],
+  privacyText: ['यह ऐप आपकी आवाज़ की रिकॉर्डिंग, नाम या फ़ोन नंबर नहीं रखता। केस में सिर्फ़ यह रहता है: कितने दिन, उम्र का दायरा, भाषा और कारण। केस इस फ़ोन में तब तक रहता है जब तक आप उसे हटा न दें। ध्यान दें: Chrome आपकी आवाज़ पहचानने के लिए Google की सेवा इस्तेमाल करता है।', 'આ એપ તમારા અવાજનું રેકોર્ડિંગ, નામ કે ફોન નંબર રાખતી નથી. કેસમાં ફક્ત આ રહે છે: કેટલા દિવસ, ઉંમરનો દાયરો, ભાષા અને કારણ. કેસ આ ફોનમાં ત્યાં સુધી રહે છે જ્યાં સુધી તમે તેને ભૂંસી ન નાખો. ધ્યાન રાખો: Chrome તમારો અવાજ ઓળખવા માટે Google ની સેવા વાપરે છે.', 'This app does not keep voice recordings, names or phone numbers. A case holds only: how many days, an age range, the language and the reasons. A case stays on this phone until you delete it. Note: Chrome uses a Google service to recognise your voice.', 'ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಧ್ವನಿಯ ರೆಕಾರ್ಡಿಂಗ್, ಹೆಸರು ಅಥವಾ ಫೋನ್ ನಂಬರ್ ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ. ಕೇಸ್‌ನಲ್ಲಿ ಇಷ್ಟೇ ಇರುತ್ತದೆ: ಎಷ್ಟು ದಿನ, ವಯಸ್ಸಿನ ಗುಂಪು, ಭಾಷೆ ಮತ್ತು ಕಾರಣಗಳು. ನೀವು ಅಳಿಸುವವರೆಗೂ ಕೇಸ್ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ. ಗಮನಿಸಿ: ನಿಮ್ಮ ಧ್ವನಿ ಗುರುತಿಸಲು Chrome, Google ನ ಸೇವೆ ಬಳಸುತ್ತದೆ.'],
+  testingText: ['ये सिर्फ़ जाँच के लिए हैं। असली इस्तेमाल में इनकी ज़रूरत नहीं।', 'આ ફક્ત ચકાસણી માટે છે. અસલી ઉપયોગમાં તેની જરૂર નથી.', 'These are only for testing. You do not need them in real use.', 'ಇವು ಪರೀಕ್ಷೆಗೆ ಮಾತ್ರ. ನಿಜವಾದ ಬಳಕೆಯಲ್ಲಿ ಇವು ಬೇಕಾಗಿಲ್ಲ.'],
+  addSample: ['एक नमूना केस जोड़ें', 'એક નમૂનાનો કેસ ઉમેરો', 'Add a sample case', 'ಒಂದು ಮಾದರಿ ಕೇಸ್ ಸೇರಿಸಿ'],
+  sampleAdded: ['नमूना केस जुड़ गया।', 'નમૂનાનો કેસ ઉમેરાયો.', 'Sample case added.', 'ಮಾದರಿ ಕೇಸ್ ಸೇರಿಸಲಾಯಿತು.'],
+  clearAll: ['सभी केस हटाएँ', 'બધા કેસ કાઢી નાખો', 'Delete all cases', 'ಎಲ್ಲಾ ಕೇಸ್‌ಗಳನ್ನು ಅಳಿಸಿ'],
+  clearSure: ['पक्का? फिर से दबाइए', 'ખાતરી? ફરી દબાવો', 'Sure? Tap again', 'ಖಚಿತವೇ? ಮತ್ತೆ ಒತ್ತಿ'],
+  cleared: ['सभी केस हटा दिए।', 'બધા કેસ કાઢી નાખ્યા.', 'All cases deleted.', 'ಎಲ್ಲಾ ಕೇಸ್‌ಗಳನ್ನು ಅಳಿಸಲಾಯಿತು.'],
 
   // ---------- microphone self-test ----------
-  diagTitle: ['माइक की जाँच', 'માઇકની તપાસ', 'Microphone test'],
-  diagRun: ['जाँच शुरू करें', 'તપાસ શરૂ કરો', 'Start the test'],
-  diagRunning: ['जाँच हो रही है। अनुमति माँगे तो "अनुमति दें" दबाइए, फिर कुछ बोलिए।', 'તપાસ ચાલી રહી છે. પરવાનગી માંગે તો "પરવાનગી આપો" દબાવો, પછી કંઈક બોલો.', 'Testing. If it asks for permission, tap Allow, then say something.'],
-  dgSecure: ['सुरक्षित पेज', 'સુરક્ષિત પેજ', 'Secure page'],
-  dgSR: ['ब्राउज़र आवाज़ सुन सकता है', 'બ્રાઉઝર અવાજ સાંભળી શકે છે', 'Browser can listen'],
-  dgPerm: ['माइक की अनुमति', 'માઇકની પરવાનગી', 'Microphone permission'],
-  dgMic: ['माइक चालू है', 'માઇક ચાલુ છે', 'Microphone works'],
-  dgVoice: ['{lang} बोलने की आवाज़', '{lang} બોલવાનો અવાજ', '{lang} speaking voice'],
-  stOk: ['ठीक है', 'બરાબર છે', 'OK'],
-  stProblem: ['दिक्कत', 'સમસ્યા', 'Problem'],
-  stMaybe: ['पक्का नहीं', 'ખાતરી નથી', 'Not sure'],
-  stBuiltin: ['हमारी अपनी आवाज़', 'અમારો પોતાનો અવાજ', 'Built-in voice'],
-  stNone: ['नहीं है', 'નથી', 'Not available'],
-  permGranted: ['मिली हुई है', 'મળેલી છે', 'Allowed'],
-  permDenied: ['बंद है', 'બંધ છે', 'Blocked'],
-  permAsk: ['अभी पूछी जाएगी', 'હમણાં પૂછાશે', 'Will be asked'],
-  permUnknown: ['पता नहीं', 'ખબર નથી', 'Unknown'],
-  dgSpeakNow: ['अब कुछ बोलिए…', 'હવે કંઈક બોલો…', 'Say something now…'],
-  dgHeard: ['आवाज़ सुनाई दी', 'અવાજ સંભળાયો', 'Sound detected'],
-  dgSilent: ['कोई आवाज़ नहीं सुनाई दी', 'કોઈ અવાજ સંભળાયો નહીં', 'No sound detected'],
-  fixOk: ['सब ठीक है। माइक दबाकर बोलकर देखिए।', 'બધું બરાબર છે. માઇક દબાવીને બોલી જુઓ.', 'Everything looks fine. Tap the mic and speak.'],
-  fixMicSilent: ['माइक चालू है पर आवाज़ बहुत कम आ रही है। फ़ोन मुँह के पास रखिए, या कंप्यूटर की आवाज़ सेटिंग में माइक का वॉल्यूम बढ़ाइए।', 'માઇક ચાલુ છે પણ અવાજ ઘણો ઓછો આવે છે. ફોન મોઢા પાસે રાખો, અથવા કમ્પ્યુટરની સાઉન્ડ સેટિંગમાં માઇકનો વૉલ્યુમ વધારો.', 'The microphone works but the sound is very faint. Hold it closer, or raise the microphone volume in the computer sound settings.'],
-  fixNoVoiceGu: ['इस डिवाइस में गुजराती बोलने की आवाज़ नहीं है, इसलिए हमारी अपनी आवाज़ चलेगी।', 'આ ડિવાઇસમાં ગુજરાતી બોલવાનો અવાજ નથી, તેથી અમારો પોતાનો અવાજ ચાલશે.', 'This device has no Gujarati speaking voice, so the built-in voice will be used.'],
+  diagTitle: ['माइक की जाँच', 'માઇકની તપાસ', 'Microphone test', 'ಮೈಕ್ ಪರೀಕ್ಷೆ'],
+  diagRun: ['जाँच शुरू करें', 'તપાસ શરૂ કરો', 'Start the test', 'ಪರೀಕ್ಷೆ ಶುರು ಮಾಡಿ'],
+  diagRunning: ['जाँच हो रही है। अनुमति माँगे तो "अनुमति दें" दबाइए, फिर कुछ बोलिए।', 'તપાસ ચાલી રહી છે. પરવાનગી માંગે તો "પરવાનગી આપો" દબાવો, પછી કંઈક બોલો.', 'Testing. If it asks for permission, tap Allow, then say something.', 'ಪರೀಕ್ಷೆ ನಡೆಯುತ್ತಿದೆ. ಅನುಮತಿ ಕೇಳಿದರೆ "ಅನುಮತಿಸಿ" ಒತ್ತಿ, ನಂತರ ಏನಾದರೂ ಮಾತಾಡಿ.'],
+  dgSecure: ['सुरक्षित पेज', 'સુરક્ષિત પેજ', 'Secure page', 'ಸುರಕ್ಷಿತ ಪುಟ'],
+  dgSR: ['ब्राउज़र आवाज़ सुन सकता है', 'બ્રાઉઝર અવાજ સાંભળી શકે છે', 'Browser can listen', 'ಬ್ರೌಸರ್ ಧ್ವನಿ ಕೇಳಿಸಿಕೊಳ್ಳಬಲ್ಲದು'],
+  dgPerm: ['माइक की अनुमति', 'માઇકની પરવાનગી', 'Microphone permission', 'ಮೈಕ್ ಅನುಮತಿ'],
+  dgMic: ['माइक चालू है', 'માઇક ચાલુ છે', 'Microphone works', 'ಮೈಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ'],
+  dgVoice: ['{lang} बोलने की आवाज़', '{lang} બોલવાનો અવાજ', '{lang} speaking voice', '{lang} ಮಾತಾಡುವ ಧ್ವನಿ'],
+  stOk: ['ठीक है', 'બરાબર છે', 'OK', 'ಸರಿ ಇದೆ'],
+  stProblem: ['दिक्कत', 'સમસ્યા', 'Problem', 'ತೊಂದರೆ'],
+  stMaybe: ['पक्का नहीं', 'ખાતરી નથી', 'Not sure', 'ಖಚಿತವಿಲ್ಲ'],
+  stBuiltin: ['हमारी अपनी आवाज़', 'અમારો પોતાનો અવાજ', 'Built-in voice', 'ನಮ್ಮದೇ ಧ್ವನಿ'],
+  stNone: ['नहीं है', 'નથી', 'Not available', 'ಇಲ್ಲ'],
+  permGranted: ['मिली हुई है', 'મળેલી છે', 'Allowed', 'ಸಿಕ್ಕಿದೆ'],
+  permDenied: ['बंद है', 'બંધ છે', 'Blocked', 'ಬಂದ್ ಆಗಿದೆ'],
+  permAsk: ['अभी पूछी जाएगी', 'હમણાં પૂછાશે', 'Will be asked', 'ಈಗ ಕೇಳಲಾಗುತ್ತದೆ'],
+  permUnknown: ['पता नहीं', 'ખબર નથી', 'Unknown', 'ಗೊತ್ತಿಲ್ಲ'],
+  dgSpeakNow: ['अब कुछ बोलिए…', 'હવે કંઈક બોલો…', 'Say something now…', 'ಈಗ ಏನಾದರೂ ಮಾತಾಡಿ…'],
+  dgHeard: ['आवाज़ सुनाई दी', 'અવાજ સંભળાયો', 'Sound detected', 'ಧ್ವನಿ ಕೇಳಿಸಿತು'],
+  dgSilent: ['कोई आवाज़ नहीं सुनाई दी', 'કોઈ અવાજ સંભળાયો નહીં', 'No sound detected', 'ಯಾವ ಧ್ವನಿಯೂ ಕೇಳಿಸಲಿಲ್ಲ'],
+  fixOk: ['सब ठीक है। माइक दबाकर बोलकर देखिए।', 'બધું બરાબર છે. માઇક દબાવીને બોલી જુઓ.', 'Everything looks fine. Tap the mic and speak.', 'ಎಲ್ಲಾ ಸರಿ ಇದೆ. ಮೈಕ್ ಒತ್ತಿ ಮಾತಾಡಿ ನೋಡಿ.'],
+  fixMicSilent: ['माइक चालू है पर आवाज़ बहुत कम आ रही है। फ़ोन मुँह के पास रखिए, या कंप्यूटर की आवाज़ सेटिंग में माइक का वॉल्यूम बढ़ाइए।', 'માઇક ચાલુ છે પણ અવાજ ઘણો ઓછો આવે છે. ફોન મોઢા પાસે રાખો, અથવા કમ્પ્યુટરની સાઉન્ડ સેટિંગમાં માઇકનો વૉલ્યુમ વધારો.', 'The microphone works but the sound is very faint. Hold it closer, or raise the microphone volume in the computer sound settings.', 'ಮೈಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ, ಆದರೆ ಧ್ವನಿ ತುಂಬಾ ಕಡಿಮೆ ಬರುತ್ತಿದೆ. ಫೋನ್ ಬಾಯಿ ಹತ್ತಿರ ಹಿಡಿಯಿರಿ, ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನ ಸೌಂಡ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಮೈಕ್ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸಿ.'],
+  fixNoVoiceGu: ['इस डिवाइस में गुजराती बोलने की आवाज़ नहीं है, इसलिए हमारी अपनी आवाज़ चलेगी।', 'આ ડિવાઇસમાં ગુજરાતી બોલવાનો અવાજ નથી, તેથી અમારો પોતાનો અવાજ ચાલશે.', 'This device has no Gujarati speaking voice, so the built-in voice will be used.', 'ಈ ಸಾಧನದಲ್ಲಿ ಗುಜರಾತಿ ಮಾತಾಡುವ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ನಮ್ಮದೇ ಧ್ವನಿ ಬಳಸಲಾಗುತ್ತದೆ.'],
 
   // ---------- voice commands (spoken back) ----------
-  cmdNew: ['ठीक है, नया केस शुरू करते हैं।', 'ઠીક છે, નવો કેસ શરૂ કરીએ.', 'OK, starting a new case.'],
-  cmdCases: ['ये रहे आपके केस।', 'આ રહ્યા તમારા કેસ.', 'Here are your cases.'],
-  cmdUrgent: ['जरूरी केस दिखा रही हूँ।', 'જરૂરી કેસ બતાવું છું.', 'Showing urgent cases.'],
-  cmdAll: ['सभी केस दिखा रही हूँ।', 'બધા કેસ બતાવું છું.', 'Showing all cases.'],
-  cmdHelp: ['मदद खोल रही हूँ।', 'મદદ ખોલું છું.', 'Opening help.'],
-  cmdLang: ['भाषा बदल दी।', 'ભાષા બદલી.', 'Language changed.'],
-  cmdOpen: ['केस खोल रही हूँ।', 'કેસ ખોલું છું.', 'Opening the case.'],
-  cmdNoCase: ['वह केस नहीं मिला।', 'તે કેસ મળ્યો નહીં.', 'I could not find that case.'],
-  cmdDeleteWhich: ['पहले कोई केस खोलिए, फिर "केस हटाइए" बोलिए।', 'પહેલાં કોઈ કેસ ખોલો, પછી "કેસ કાઢી નાખો" બોલો.', 'Open a case first, then say "delete case".'],
-  cmdNotUnderstood: ['समझ नहीं पाई। "नया केस", "मेरे केस" या "मदद" बोलकर देखिए।', 'સમજાયું નહીં. "નવો કેસ", "મારા કેસ" અથવા "મદદ" બોલી જુઓ.', 'I did not understand. Try "new case", "my cases" or "help".'],
-  cmdDial: ['108 लगा रही हूँ। बटन दबाकर फ़ोन कीजिए।', '108 લગાવું છું. બટન દબાવીને ફોન કરો.', 'Opening 108. Tap the button to call.'],
+  cmdNew: ['ठीक है, नया केस शुरू करते हैं।', 'ઠીક છે, નવો કેસ શરૂ કરીએ.', 'OK, starting a new case.', 'ಸರಿ, ಹೊಸ ಕೇಸ್ ಶುರು ಮಾಡೋಣ.'],
+  cmdCases: ['ये रहे आपके केस।', 'આ રહ્યા તમારા કેસ.', 'Here are your cases.', 'ಇಗೋ ನಿಮ್ಮ ಕೇಸ್‌ಗಳು.'],
+  cmdUrgent: ['जरूरी केस दिखा रही हूँ।', 'જરૂરી કેસ બતાવું છું.', 'Showing urgent cases.', 'ತುರ್ತು ಕೇಸ್‌ಗಳನ್ನು ತೋರಿಸುತ್ತಿದ್ದೇನೆ.'],
+  cmdAll: ['सभी केस दिखा रही हूँ।', 'બધા કેસ બતાવું છું.', 'Showing all cases.', 'ಎಲ್ಲಾ ಕೇಸ್‌ಗಳನ್ನು ತೋರಿಸುತ್ತಿದ್ದೇನೆ.'],
+  cmdHelp: ['मदद खोल रही हूँ।', 'મદદ ખોલું છું.', 'Opening help.', 'ಸಹಾಯ ತೆರೆಯುತ್ತಿದ್ದೇನೆ.'],
+  cmdLang: ['भाषा बदल दी।', 'ભાષા બદલી.', 'Language changed.', 'ಭಾಷೆ ಬದಲಾಯಿಸಿದೆ.'],
+  cmdOpen: ['केस खोल रही हूँ।', 'કેસ ખોલું છું.', 'Opening the case.', 'ಕೇಸ್ ತೆರೆಯುತ್ತಿದ್ದೇನೆ.'],
+  cmdNoCase: ['वह केस नहीं मिला।', 'તે કેસ મળ્યો નહીં.', 'I could not find that case.', 'ಆ ಕೇಸ್ ಸಿಗಲಿಲ್ಲ.'],
+  cmdDeleteWhich: ['पहले कोई केस खोलिए, फिर "केस हटाइए" बोलिए।', 'પહેલાં કોઈ કેસ ખોલો, પછી "કેસ કાઢી નાખો" બોલો.', 'Open a case first, then say "delete case".', 'ಮೊದಲು ಒಂದು ಕೇಸ್ ತೆರೆಯಿರಿ, ನಂತರ "ಕೇಸ್ ಅಳಿಸಿ" ಎಂದು ಹೇಳಿ.'],
+  cmdNotUnderstood: ['समझ नहीं पाई। "नया केस", "मेरे केस" या "मदद" बोलकर देखिए।', 'સમજાયું નહીં. "નવો કેસ", "મારા કેસ" અથવા "મદદ" બોલી જુઓ.', 'I did not understand. Try "new case", "my cases" or "help".', 'ಅರ್ಥವಾಗಲಿಲ್ಲ. "ಹೊಸ ಕೇಸ್", "ನನ್ನ ಕೇಸ್‌ಗಳು" ಅಥವಾ "ಸಹಾಯ" ಎಂದು ಹೇಳಿ ನೋಡಿ.'],
+  cmdDial: ['108 लगा रही हूँ। बटन दबाकर फ़ोन कीजिए।', '108 લગાવું છું. બટન દબાવીને ફોન કરો.', 'Opening 108. Tap the button to call.', '108 ಸಂಖ್ಯೆ ತೆರೆಯುತ್ತಿದ್ದೇನೆ. ಫೋನ್ ಮಾಡಲು ಬಟನ್ ಒತ್ತಿ.'],
+
+  // ---------- Phase 1: home, hubs, splash, coming-next pages ----------
+  navHome: ['होम', 'હોમ', 'Home', 'ಮುಖಪುಟ'],
+  navNearby: ['पास में', 'નજીકમાં', 'Nearby', 'ಹತ್ತಿರ'],
+  tagline: ['आपकी सेहत की साथी', 'તમારા આરોગ્યની સાથી', 'Your health companion', 'ನಿಮ್ಮ ಆರೋಗ್ಯದ ಸಂಗಾತಿ'],
+  skipIntro: ['आगे बढ़ें', 'આગળ વધો', 'Skip', 'ಮುಂದೆ ಹೋಗಿ'],
+  homeHello: ['नमस्ते', 'નમસ્તે', 'Namaste', 'ನಮಸ್ಕಾರ'],
+  homeTitle: ['मैं आपकी साथी हूँ। बोलकर बताइए, क्या हुआ है?', 'હું તમારી સાથી છું. બોલીને જણાવો, શું થયું છે?', 'I am your Sathi. Tell me what has happened.', 'ನಾನು ನಿಮ್ಮ ಸಂಗಾತಿ. ಏನಾಯಿತು ಎಂದು ಮಾತಾಡಿ ಹೇಳಿ.'],
+  homeExampleLead: ['जैसे बोलिए:', 'જેમ કે બોલો:', 'For example, say:', 'ಉದಾಹರಣೆಗೆ ಹೀಗೆ ಹೇಳಿ:'],
+  homeExample: ['बच्चे को दो दिन से दस्त हैं', 'બાળકને બે દિવસથી ઝાડા થાય છે', 'My child has had loose motions for two days', 'ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ'],
+  sosText: ['बच्चे या माँ की हालत बहुत खराब है? अभी फ़ोन कीजिए।', 'બાળક કે માની હાલત બહુ ખરાબ છે? હમણાં ફોન કરો.', 'Child or mother very unwell? Call now.', 'ಮಗು ಅಥವಾ ತಾಯಿಯ ಸ್ಥಿತಿ ತುಂಬಾ ಗಂಭೀರವೇ? ಈಗಲೇ ಕರೆ ಮಾಡಿ.'],
+  call108short: ['108 एम्बुलेंस', '108 એમ્બ્યુલન્સ', '108 Ambulance', '108 ಆಂಬುಲೆನ್ಸ್'],
+  call112short: ['112 आपातकाल', '112 કટોકટી', '112 Emergency', '112 ತುರ್ತು'],
+  homeJourneys: ['मैं किसमें मदद करूँ?', 'હું શેમાં મદદ કરું?', 'How can I help?', 'ನಾನು ಯಾವುದರಲ್ಲಿ ಸಹಾಯ ಮಾಡಲಿ?'],
+  jChild: ['मेरे बच्चे की सेहत', 'મારા બાળકનું આરોગ્ય', 'My child\'s health', 'ನನ್ನ ಮಗುವಿನ ಆರೋಗ್ಯ'],
+  jChildSub: ['दस्त की जाँच, ओआरएस और ज़िंक, खतरे के लक्षण', 'ઝાડાની તપાસ, ઓઆરએસ અને ઝિંક, જોખમનાં લક્ષણો', 'Diarrhoea check, ORS and zinc, warning signs', 'ಭೇದಿ ಪರೀಕ್ಷೆ, ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್, ಅಪಾಯದ ಲಕ್ಷಣಗಳು'],
+  jPreg: ['मेरी गर्भावस्था', 'મારી ગર્ભાવસ્થા', 'My pregnancy', 'ನನ್ನ ಗರ್ಭಾವಸ್ಥೆ'],
+  jPregSub: ['हर हफ़्ते साथ: खान-पान, जाँच और डॉक्टर', 'દર અઠવાડિયે સાથ: ખોરાક, તપાસ અને ડૉક્ટર', 'Week by week: food, check-ups and your doctor', 'ಪ್ರತಿ ವಾರ ಜೊತೆ: ಆಹಾರ, ತಪಾಸಣೆ ಮತ್ತು ವೈದ್ಯರು'],
+  jFamily: ['मेरा परिवार', 'મારો પરિવાર', 'My family', 'ನನ್ನ ಕುಟುಂಬ'],
+  jFamilySub: ['परिवार की सेहत का रिकॉर्ड, दवाइयाँ और रिपोर्ट', 'પરિવારના આરોગ્યનો રેકોર્ડ, દવાઓ અને રિપોર્ટ', 'Your family\'s health record, medicines and reports', 'ಕುಟುಂಬದ ಆರೋಗ್ಯ ದಾಖಲೆ, ಔಷಧಿಗಳು ಮತ್ತು ವರದಿಗಳು'],
+  qNearby: ['पास का अस्पताल', 'નજીકનું દવાખાનું', 'Nearby care', 'ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ'],
+  qSchemes: ['सरकारी योजनाएँ', 'સરકારી યોજનાઓ', 'Government schemes', 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು'],
+  soonTag: ['जल्द आ रहा है', 'જલદી આવે છે', 'Coming soon', 'ಶೀಘ್ರದಲ್ಲೇ'],
+  childSub: ['दस्त हो तो क्या करें, और कब तुरंत अस्पताल जाएँ', 'ઝાડા થાય તો શું કરવું, અને ક્યારે તરત દવાખાને જવું', 'What to do for diarrhoea, and when to go to hospital at once', 'ಭೇದಿ ಆದರೆ ಏನು ಮಾಡಬೇಕು, ಮತ್ತು ಯಾವಾಗ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಬೇಕು'],
+  childStart: ['दस्त की जाँच शुरू करें', 'ઝાડાની તપાસ શરૂ કરો', 'Start a diarrhoea check', 'ಭೇದಿ ಪರೀಕ್ಷೆ ಶುರು ಮಾಡಿ'],
+  childStartSub: ['बोलकर या बटन दबाकर, करीब 2 मिनट', 'બોલીને કે બટન દબાવીને, લગભગ 2 મિનિટ', 'By voice or buttons, about 2 minutes', 'ಮಾತಾಡಿ ಅಥವಾ ಬಟನ್ ಒತ್ತಿ, ಸುಮಾರು 2 ನಿಮಿಷ'],
+  tOrs: ['ओआरएस और ज़िंक', 'ઓઆરએસ અને ઝિંક', 'ORS and zinc', 'ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್'],
+  tOrsSub: ['घोल बनाने के 5 आसान कदम', 'દ્રાવણ બનાવવાનાં 5 સરળ પગલાં', '5 easy steps to make the drink', 'ದ್ರಾವಣ ಮಾಡಲು 5 ಸುಲಭ ಹೆಜ್ಜೆಗಳು'],
+  tWarn: ['खतरे के लक्षण', 'જોખમનાં લક્ષણો', 'Warning signs', 'ಅಪಾಯದ ಲಕ್ಷಣಗಳು'],
+  tWarnSub: ['कब तुरंत अस्पताल जाना है', 'ક્યારે તરત દવાખાને જવું', 'When to go to hospital at once', 'ಯಾವಾಗ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಬೇಕು'],
+  tFacilitySub: ['नक्शे पर पास का स्वास्थ्य केंद्र', 'નકશા પર નજીકનું આરોગ્ય કેન્દ્ર', 'Nearest health centre on the map', 'ನಕ್ಷೆಯಲ್ಲಿ ಹತ್ತಿರದ ಆರೋಗ್ಯ ಕೇಂದ್ರ'],
+  zincByAge: ['ज़िंक की खुराक बच्चे की उम्र पर निर्भर है। जाँच शुरू कीजिए, मैं सही खुराक बताऊँगी।', 'ઝિંકની માત્રા બાળકની ઉંમર પર આધાર રાખે છે. તપાસ શરૂ કરો, હું સાચી માત્રા કહીશ.', 'The zinc dose depends on the child\'s age. Start the check and I will tell you the right dose.', 'ಜಿಂಕ್ ಪ್ರಮಾಣ ಮಗುವಿನ ವಯಸ್ಸನ್ನು ಅವಲಂಬಿಸಿದೆ. ಪರೀಕ್ಷೆ ಶುರು ಮಾಡಿ, ಸರಿಯಾದ ಪ್ರಮಾಣ ಹೇಳುತ್ತೇನೆ.'],
+  childSoonNote: ['टीकाकरण और बढ़त का रिकॉर्ड जल्द आएगा।', 'રસીકરણ અને વૃદ્ધિનો રેકોર્ડ જલદી આવશે.', 'Vaccination and growth records are coming next.', 'ಲಸಿಕೆ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ದಾಖಲೆ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.'],
+  nearTitle: ['पास में इलाज', 'નજીકમાં સારવાર', 'Care near you', 'ನಿಮ್ಮ ಹತ್ತಿರ ಚಿಕಿತ್ಸೆ'],
+  nearSub: ['आपातकाल में तुरंत फ़ोन कीजिए। नहीं तो पास का सरकारी स्वास्थ्य केंद्र ढूँढिए।', 'કટોકટીમાં તરત ફોન કરો. નહીં તો નજીકનું સરકારી આરોગ્ય કેન્દ્ર શોધો.', 'In an emergency, call at once. Otherwise, find the nearest government health centre.', 'ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ. ಇಲ್ಲದಿದ್ದರೆ ಹತ್ತಿರದ ಸರ್ಕಾರಿ ಆರೋಗ್ಯ ಕೇಂದ್ರ ಹುಡುಕಿ.'],
+  call108desc: ['एम्बुलेंस', 'એમ્બ્યુલન્સ', 'Ambulance', 'ಆಂಬುಲೆನ್ಸ್'],
+  call112desc: ['आपातकालीन मदद', 'કટોકટીની મદદ', 'Emergency help', 'ತುರ್ತು ಸಹಾಯ'],
+  nearMap: ['पास का स्वास्थ्य केंद्र ढूँढें', 'નજીકનું આરોગ્ય કેન્દ્ર શોધો', 'Find the nearest health centre', 'ಹತ್ತಿರದ ಆರೋಗ್ಯ ಕೇಂದ್ರ ಹುಡುಕಿ'],
+  nearMapSub: ['नक्शा खुलेगा। आपकी जगह सिर्फ़ Google नक्शे को जाती है।', 'નકશો ખૂલશે. તમારું સ્થાન ફક્ત Google નકશાને જાય છે.', 'Opens the map. Your location goes only to Google Maps.', 'ನಕ್ಷೆ ತೆರೆಯುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಥಳ Google ನಕ್ಷೆಗೆ ಮಾತ್ರ ಹೋಗುತ್ತದೆ.'],
+  nearSoonNote: ['पास के अस्पतालों की सूची, फ़ोन नंबर के साथ, जल्द आएगी। हम सिर्फ़ जाँचे हुए अस्पताल दिखाएँगे।', 'નજીકનાં દવાખાનાંની યાદી, ફોન નંબર સાથે, જલદી આવશે. અમે ફક્ત ચકાસેલાં દવાખાનાં જ બતાવીશું.', 'A list of nearby hospitals with phone numbers is coming. We will only show hospitals we have checked.', 'ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳ ಪಟ್ಟಿ, ಫೋನ್ ಸಂಖ್ಯೆಗಳ ಜೊತೆ, ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ. ನಾವು ಪರಿಶೀಲಿಸಿದ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತೇವೆ.'],
+  pregLead: ['गर्भावस्था के हर हफ़्ते आपके साथ। यह हिस्सा अभी बन रहा है।', 'ગર્ભાવસ્થાના દર અઠવાડિયે તમારી સાથે. આ ભાગ હજી બની રહ્યો છે.', 'With you every week of your pregnancy. This part is still being built.', 'ಗರ್ಭಾವಸ್ಥೆಯ ಪ್ರತಿ ವಾರ ನಿಮ್ಮ ಜೊತೆ. ಈ ಭಾಗ ಇನ್ನೂ ತಯಾರಾಗುತ್ತಿದೆ.'],
+  pregI1: ['आपका हफ़्ता, डिलीवरी की तारीख और बाकी दिन', 'તમારું અઠવાડિયું, ડિલિવરીની તારીખ અને બાકી દિવસ', 'Your week, due date and days to go', 'ನಿಮ್ಮ ವಾರ, ಹೆರಿಗೆಯ ದಿನಾಂಕ ಮತ್ತು ಉಳಿದ ದಿನಗಳು'],
+  pregI2: ['बोलकर खाने का हिसाब: दाल, रोटी, हरी सब्ज़ी', 'બોલીને ખોરાકનો હિસાબ: દાળ, રોટલી, લીલાં શાકભાજી', 'Log meals by voice: dal, roti, green vegetables', 'ಮಾತಾಡಿ ಊಟದ ಲೆಕ್ಕ: ಬೇಳೆ, ರೊಟ್ಟಿ, ಹಸಿರು ತರಕಾರಿ'],
+  pregI3: ['बीपी, वज़न और जाँच की रिपोर्ट', 'બીપી, વજન અને તપાસના રિપોર્ટ', 'Blood pressure, weight and test results', 'ರಕ್ತದೊತ್ತಡ, ತೂಕ ಮತ್ತು ಪರೀಕ್ಷೆಯ ವರದಿಗಳು'],
+  pregI4: ['आपकी मर्ज़ी से ही डॉक्टर के साथ जानकारी बाँटें', 'તમારી મરજીથી જ ડૉક્ટર સાથે માહિતી વહેંચો', 'Share with your doctor, only when you choose', 'ನೀವು ಬಯಸಿದಾಗ ಮಾತ್ರ ವೈದ್ಯರ ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ'],
+  pregDanger: ['बहुत ज़्यादा खून आना, पेट में तेज़ दर्द, तेज़ सिरदर्द या धुंधला दिखना, दौरे पड़ना, साँस लेने में दिक्कत, या बच्चे का हिलना कम होना: तुरंत 108 पर फ़ोन कीजिए।', 'બહુ વધારે લોહી પડવું, પેટમાં સખત દુખાવો, સખત માથાનો દુખાવો કે ઝાંખું દેખાવું, આંચકી આવવી, શ્વાસ લેવામાં તકલીફ, કે બાળકનું હલનચલન ઓછું થવું: તરત 108 પર ફોન કરો.', 'Heavy bleeding, severe belly pain, severe headache or blurred vision, fits, trouble breathing, or the baby moving less: call 108 now.', 'ಹೆಚ್ಚು ರಕ್ತಸ್ರಾವ, ಹೊಟ್ಟೆಯಲ್ಲಿ ತೀವ್ರ ನೋವು, ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ಮಸುಕಾದ ದೃಷ್ಟಿ, ಫಿಟ್ಸ್, ಉಸಿರಾಟದ ತೊಂದರೆ, ಅಥವಾ ಮಗುವಿನ ಚಲನೆ ಕಡಿಮೆಯಾದರೆ: ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.'],
+  famLead: ['पूरे परिवार की सेहत की याद, एक जगह। यह हिस्सा अभी बन रहा है।', 'આખા પરિવારના આરોગ્યની યાદ, એક જગ્યાએ. આ ભાગ હજી બની રહ્યો છે.', 'Your whole family\'s health memory, in one place. This part is still being built.', 'ಇಡೀ ಕುಟುಂಬದ ಆರೋಗ್ಯದ ನೆನಪು, ಒಂದೇ ಕಡೆ. ಈ ಭಾಗ ಇನ್ನೂ ತಯಾರಾಗುತ್ತಿದೆ.'],
+  famI1: ['माँ, पिता, बच्चे और बुज़ुर्ग: सबकी अलग जानकारी', 'મા, પિતા, બાળકો અને વડીલો: દરેકની અલગ માહિતી', 'Separate profiles for mother, father, children and elders', 'ತಾಯಿ, ತಂದೆ, ಮಕ್ಕಳು ಮತ್ತು ಹಿರಿಯರು: ಎಲ್ಲರಿಗೂ ಬೇರೆ ಮಾಹಿತಿ'],
+  famI2: ['शुगर, बीपी, एलर्जी जैसी बीमारियों का इतिहास', 'ડાયાબિટીસ, બીપી, એલર્જી જેવી બીમારીઓનો ઇતિહાસ', 'History such as diabetes, blood pressure and allergies', 'ಸಕ್ಕರೆ ಕಾಯಿಲೆ, ರಕ್ತದೊತ್ತಡ, ಅಲರ್ಜಿ ಮುಂತಾದ ಕಾಯಿಲೆಗಳ ಇತಿಹಾಸ'],
+  famI3: ['पर्चे, रिपोर्ट और टीके एक जगह', 'પ્રિસ્ક્રિપ્શન, રિપોર્ટ અને રસીઓ એક જગ્યાએ', 'Prescriptions, reports and vaccinations together', 'ಔಷಧಿ ಚೀಟಿಗಳು, ವರದಿಗಳು ಮತ್ತು ಲಸಿಕೆಗಳು ಒಂದೇ ಕಡೆ'],
+  famI4: ['आपकी अनुमति के बिना कोई नहीं देख सकता', 'તમારી પરવાનગી વિના કોઈ જોઈ શકે નહીં', 'No one sees it without your permission', 'ನಿಮ್ಮ ಅನುಮತಿ ಇಲ್ಲದೆ ಯಾರೂ ನೋಡಲು ಸಾಧ್ಯವಿಲ್ಲ'],
+  schLead: ['आपके राज्य में कौन-सी सरकारी मदद मिल सकती है, आसान भाषा में। यह हिस्सा अभी बन रहा है।', 'તમારા રાજ્યમાં કઈ સરકારી મદદ મળી શકે, સરળ ભાષામાં. આ ભાગ હજી બની રહ્યો છે.', 'Which government help you may get in your state, in simple words. This part is still being built.', 'ನಿಮ್ಮ ರಾಜ್ಯದಲ್ಲಿ ಯಾವ ಸರ್ಕಾರಿ ಸಹಾಯ ಸಿಗಬಹುದು, ಸರಳ ಭಾಷೆಯಲ್ಲಿ. ಈ ಭಾಗ ಇನ್ನೂ ತಯಾರಾಗುತ್ತಿದೆ.'],
+  schI1: ['माँ और बच्चे की योजनाएँ, आपके राज्य के हिसाब से', 'માતા અને બાળકની યોજનાઓ, તમારા રાજ્ય પ્રમાણે', 'Mother and child schemes for your state', 'ನಿಮ್ಮ ರಾಜ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ತಾಯಿ ಮತ್ತು ಮಗುವಿನ ಯೋಜನೆಗಳು'],
+  schI2: ['कौन पात्र है, कौन-से कागज़ चाहिए, कहाँ जाना है', 'કોણ પાત્ર છે, કયા કાગળ જોઈએ, ક્યાં જવું', 'Who is eligible, which papers you need, where to go', 'ಯಾರು ಅರ್ಹರು, ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು, ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು'],
+  schI3: ['हर जानकारी सरकारी स्रोत और तारीख के साथ', 'દરેક માહિતી સરકારી સ્રોત અને તારીખ સાથે', 'Every detail with its official source and date', 'ಪ್ರತಿ ಮಾಹಿತಿ ಸರ್ಕಾರಿ ಮೂಲ ಮತ್ತು ದಿನಾಂಕದ ಜೊತೆ'],
+  soonHonest: ['यह हिस्सा अभी चालू नहीं है। हम इसे सावधानी से बना रहे हैं, ताकि जो दिखे वह सही हो।', 'આ ભાગ હજી ચાલુ નથી. અમે તેને કાળજીથી બનાવી રહ્યા છીએ, જેથી જે દેખાય તે સાચું હોય.', 'This part is not live yet. We are building it carefully, so that what you see is correct.', 'ಈ ಭಾಗ ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ. ನೀವು ನೋಡುವುದು ಸರಿಯಾಗಿರಲಿ ಎಂದು ನಾವು ಇದನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಮಾಡುತ್ತಿದ್ದೇವೆ.'],
+  soonMeanwhile: ['तब तक', 'ત્યાં સુધી', 'Until then', 'ಅಲ್ಲಿಯವರೆಗೆ'],
+  cmdHome: ['होम खोल दिया।', 'હોમ ખોલી દીધું.', 'Here is the home screen.', 'ಮುಖಪುಟ ತೆರೆದಿದ್ದೇನೆ.'],
+  cmdChild: ['बच्चे की सेहत खोल दी।', 'બાળકનું આરોગ્ય ખોલી દીધું.', 'Here is your child\'s health.', 'ಮಗುವಿನ ಆರೋಗ್ಯ ತೆರೆದಿದ್ದೇನೆ.'],
+  cmdNearby: ['पास का इलाज खोल दिया। आपातकाल में 108 पर फ़ोन कीजिए।', 'નજીકની સારવાર ખોલી દીધી. કટોકટીમાં 108 પર ફોન કરો.', 'Here is care near you. In an emergency, call 108.', 'ಹತ್ತಿರದ ಚಿಕಿತ್ಸೆ ತೆರೆದಿದ್ದೇನೆ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ.'],
+  cmdSoon: ['यह हिस्सा अभी बन रहा है।', 'આ ભાગ હજી બની રહ્યો છે.', 'This part is still being built.', 'ಈ ಭಾಗ ಇನ್ನೂ ತಯಾರಾಗುತ್ತಿದೆ.'],
+  ex6: ['कन्नड़ उदाहरण', 'કન્નડ ઉદાહરણ', 'Kannada example', 'ಕನ್ನಡ ಉದಾಹರಣೆ'],
 };
 
 // ---------- help questions and answers (spoken as well as shown) ----------
-// steps: [hindi[], gujarati[], english[]]. action: a button shown under the answer.
+// steps: [hindi[], gujarati[], english[], kannada[]]. action: a button shown under the answer.
 const FAQ = {
   mic_not_working: {
-    q: ['मेरा माइक काम क्यों नहीं कर रहा?', 'મારું માઇક કેમ કામ નથી કરતું?', 'Why is my microphone not working?'],
+    q: ['मेरा माइक काम क्यों नहीं कर रहा?', 'મારું માઇક કેમ કામ નથી કરતું?', 'Why is my microphone not working?', 'ನನ್ನ ಮೈಕ್ ಯಾಕೆ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ?'],
     steps: [
       ['Chrome ब्राउज़र में ऐप खोलिए। Safari या दूसरे ब्राउज़र में आवाज़ अक्सर नहीं चलती।', 'एड्रेस बार में माइक या ताले का निशान दबाइए और "अनुमति दें" चुनिए।', 'Mac या कंप्यूटर में: सेटिंग्स, फिर प्राइवेसी, फिर माइक्रोफ़ोन में जाकर Chrome चालू कीजिए।', '"माइक की जाँच करें" दबाइए। हम बताएँगे कि दिक्कत क्या है।', 'तुरंत जवाब देना हो तो बड़े हाँ और नहीं बटन दबाइए, या लिखकर बताइए।'],
       ['Chrome બ્રાઉઝરમાં એપ ખોલો. Safari કે બીજા બ્રાઉઝરમાં અવાજ ઘણીવાર ચાલતો નથી.', 'એડ્રેસ બારમાં માઇક અથવા તાળાનું નિશાન દબાવો અને "પરવાનગી આપો" પસંદ કરો.', 'Mac કે કમ્પ્યુટરમાં: સેટિંગ્સ, પછી પ્રાઇવસી, પછી માઇક્રોફોનમાં જઈને Chrome ચાલુ કરો.', '"માઇકની તપાસ કરો" દબાવો. અમે જણાવીશું કે સમસ્યા શું છે.', 'તરત જવાબ આપવો હોય તો મોટા હા અને ના બટન દબાવો, અથવા લખીને જણાવો.'],
       ['Open the app in Chrome. Voice often does not work in Safari or other browsers.', 'Click the microphone or lock icon in the address bar and choose Allow.', 'On a Mac or computer: Settings, then Privacy, then Microphone, and turn on Chrome.', 'Tap "Test my microphone". It will tell you what is wrong.', 'To answer right now, use the big Yes and No buttons, or type.'],
+      ['Chrome ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಆ್ಯಪ್ ತೆರೆಯಿರಿ. Safari ಅಥವಾ ಬೇರೆ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಹೆಚ್ಚಾಗಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.', 'ಅಡ್ರೆಸ್ ಬಾರ್‌ನಲ್ಲಿ ಮೈಕ್ ಅಥವಾ ಬೀಗದ ಗುರುತು ಒತ್ತಿ, "ಅನುಮತಿಸಿ" ಆರಿಸಿ.', 'Mac ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ: ಸೆಟ್ಟಿಂಗ್ಸ್, ನಂತರ ಪ್ರೈವಸಿ, ನಂತರ ಮೈಕ್ರೋಫೋನ್‌ಗೆ ಹೋಗಿ Chrome ಆನ್ ಮಾಡಿ.', '"ಮೈಕ್ ಪರೀಕ್ಷಿಸಿ" ಒತ್ತಿ. ತೊಂದರೆ ಏನು ಎಂದು ನಾವು ಹೇಳುತ್ತೇವೆ.', 'ತಕ್ಷಣ ಉತ್ತರಿಸಬೇಕಿದ್ದರೆ ದೊಡ್ಡ ಹೌದು ಮತ್ತು ಇಲ್ಲ ಬಟನ್ ಒತ್ತಿ, ಅಥವಾ ಬರೆದು ಹೇಳಿ.'],
     ],
     action: 'mic_test',
   },
   mic_permission_why: {
-    q: ['माइक की अनुमति क्यों माँगी जा रही है?', 'માઇકની પરવાનગી કેમ માંગવામાં આવે છે?', 'Why does it ask for microphone permission?'],
+    q: ['माइक की अनुमति क्यों माँगी जा रही है?', 'માઇકની પરવાનગી કેમ માંગવામાં આવે છે?', 'Why does it ask for microphone permission?', 'ಮೈಕ್ ಅನುಮತಿ ಯಾಕೆ ಕೇಳುತ್ತಿದೆ?'],
     steps: [
       ['माइक की अनुमति इसलिए चाहिए कि आप बोलकर बता सकें।', 'आपकी आवाज़ की रिकॉर्डिंग हम अपने पास नहीं रखते।', 'अनुमति न देना चाहें तो बटन दबाकर या लिखकर भी सब कर सकती हैं।'],
       ['માઇકની પરવાનગી એટલા માટે જોઈએ કે તમે બોલીને જણાવી શકો.', 'તમારા અવાજનું રેકોર્ડિંગ અમે અમારી પાસે રાખતા નથી.', 'પરવાનગી ન આપવી હોય તો બટન દબાવીને કે લખીને પણ બધું કરી શકાય છે.'],
       ['It needs the microphone so you can speak to it.', 'We do not keep recordings of your voice.', 'If you prefer not to allow it, you can do everything with buttons or typing.'],
+      ['ನೀವು ಮಾತಾಡಿ ಹೇಳಲು ಆಗಲಿ ಎಂದು ಮೈಕ್ ಅನುಮತಿ ಬೇಕು.', 'ನಿಮ್ಮ ಧ್ವನಿಯ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ನಾವು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.', 'ಅನುಮತಿ ಕೊಡಲು ಇಷ್ಟವಿಲ್ಲದಿದ್ದರೆ, ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಬರೆದು ಎಲ್ಲವನ್ನೂ ಮಾಡಬಹುದು.'],
     ],
   },
   new_case: {
-    q: ['नया केस कैसे बनाऊँ?', 'નવો કેસ કેવી રીતે બનાવું?', 'How do I create a new case?'],
+    q: ['नया केस कैसे बनाऊँ?', 'નવો કેસ કેવી રીતે બનાવું?', 'How do I create a new case?', 'ಹೊಸ ಕೇಸ್ ಹೇಗೆ ಮಾಡುವುದು?'],
     steps: [
       ['नीचे "बात करें" दबाइए।', 'बड़ा माइक दबाइए और बताइए कि बच्चे को क्या हुआ है।', 'कुछ सवाल पूछे जाएँगे। हाँ या नहीं बोलिए, या बड़े बटन दबाइए।', 'आख़िर में साफ़ बताया जाएगा कि क्या करना है। केस अपने आप सेव हो जाता है।'],
       ['નીચે "વાત કરો" દબાવો.', 'મોટું માઇક દબાવો અને જણાવો કે બાળકને શું થયું છે.', 'થોડા સવાલ પુછાશે. હા કે ના બોલો, અથવા મોટા બટન દબાવો.', 'છેલ્લે સ્પષ્ટ જણાવાશે કે શું કરવું. કેસ આપોઆપ સેવ થઈ જાય છે.'],
       ['Tap "Talk" at the bottom.', 'Tap the big microphone and say what has happened to the child.', 'You will be asked a few questions. Say yes or no, or tap the big buttons.', 'At the end you are told clearly what to do. The case is saved by itself.'],
+      ['ಕೆಳಗೆ "ಮಾತಾಡಿ" ಒತ್ತಿ.', 'ದೊಡ್ಡ ಮೈಕ್ ಒತ್ತಿ, ಮಗುವಿಗೆ ಏನಾಗಿದೆ ಎಂದು ಹೇಳಿ.', 'ಕೆಲವು ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಲಾಗುತ್ತದೆ. ಹೌದು ಅಥವಾ ಇಲ್ಲ ಎಂದು ಹೇಳಿ, ಅಥವಾ ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ.', 'ಕೊನೆಯಲ್ಲಿ ಏನು ಮಾಡಬೇಕು ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಲಾಗುತ್ತದೆ. ಕೇಸ್ ತಾನಾಗಿಯೇ ಸೇವ್ ಆಗುತ್ತದೆ.'],
     ],
     action: 'new_case',
   },
   find_case: {
-    q: ['पुराना केस कहाँ मिलेगा?', 'જૂનો કેસ ક્યાં મળશે?', 'Where do I find an old case?'],
+    q: ['पुराना केस कहाँ मिलेगा?', 'જૂનો કેસ ક્યાં મળશે?', 'Where do I find an old case?', 'ಹಳೆಯ ಕೇಸ್ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?'],
     steps: [
       ['नीचे "मेरे केस" दबाइए।', 'सबसे जरूरी केस ऊपर दिखते हैं।', 'किसी केस को दबाने पर उसकी पूरी जानकारी खुलती है।'],
       ['નીચે "મારા કેસ" દબાવો.', 'સૌથી જરૂરી કેસ ઉપર દેખાય છે.', 'કોઈ કેસ દબાવવાથી તેની આખી માહિતી ખુલે છે.'],
       ['Tap "My cases" at the bottom.', 'The most urgent cases are at the top.', 'Tap a case to see all its details.'],
+      ['ಕೆಳಗೆ "ನನ್ನ ಕೇಸ್‌ಗಳು" ಒತ್ತಿ.', 'ತುಂಬಾ ತುರ್ತು ಕೇಸ್‌ಗಳು ಮೇಲೆ ಕಾಣುತ್ತವೆ.', 'ಯಾವುದಾದರೂ ಕೇಸ್ ಒತ್ತಿದರೆ ಅದರ ಪೂರ್ತಿ ವಿವರ ತೆರೆಯುತ್ತದೆ.'],
     ],
     action: 'cases',
   },
   delete_case: {
-    q: ['केस कैसे हटाऊँ?', 'કેસ કેવી રીતે કાઢી નાખું?', 'How do I delete a case?'],
+    q: ['केस कैसे हटाऊँ?', 'કેસ કેવી રીતે કાઢી નાખું?', 'How do I delete a case?', 'ಕೇಸ್ ಹೇಗೆ ಅಳಿಸುವುದು?'],
     steps: [
       ['नीचे "मेरे केस" दबाइए।', 'जो केस हटाना है उसे दबाइए।', '"केस हटाइए" दबाइए।', 'पूछा जाएगा "यह केस हटाएँ?" "हाँ, हटाइए" दबाइए। सिर्फ़ वही केस हटेगा।'],
       ['નીચે "મારા કેસ" દબાવો.', 'જે કેસ કાઢવો છે તે દબાવો.', '"કેસ કાઢી નાખો" દબાવો.', 'પુછાશે "આ કેસ કાઢી નાખીએ?" "હા, કાઢી નાખો" દબાવો. ફક્ત તે જ કેસ નીકળશે.'],
       ['Tap "My cases" at the bottom.', 'Tap the case you want to delete.', 'Tap "Delete case".', 'You will be asked "Delete this case?" Tap "Yes, delete it". Only that case is deleted.'],
+      ['ಕೆಳಗೆ "ನನ್ನ ಕೇಸ್‌ಗಳು" ಒತ್ತಿ.', 'ಅಳಿಸಬೇಕಾದ ಕೇಸ್ ಒತ್ತಿ.', '"ಕೇಸ್ ಅಳಿಸಿ" ಒತ್ತಿ.', '"ಈ ಕೇಸ್ ಅಳಿಸಬೇಕೇ?" ಎಂದು ಕೇಳಲಾಗುತ್ತದೆ. "ಹೌದು, ಅಳಿಸಿ" ಒತ್ತಿ. ಆ ಕೇಸ್ ಮಾತ್ರ ಅಳಿಸಲಾಗುತ್ತದೆ.'],
     ],
     action: 'cases',
   },
   voice_fails: {
-    q: ['मेरी बात समझ में नहीं आ रही, क्या करूँ?', 'મારી વાત સમજાતી નથી, શું કરું?', 'It does not understand me, what do I do?'],
+    q: ['मेरी बात समझ में नहीं आ रही, क्या करूँ?', 'મારી વાત સમજાતી નથી, શું કરું?', 'It does not understand me, what do I do?', 'ನನ್ನ ಮಾತು ಅರ್ಥವಾಗುತ್ತಿಲ್ಲ, ಏನು ಮಾಡಲಿ?'],
     steps: [
       ['शांत जगह जाइए और फ़ोन मुँह के पास रखिए।', 'धीरे और साफ़ बोलिए। छोटे वाक्य बोलिए।', 'मैं जो सुनती हूँ वह स्क्रीन पर लिखा दिखता है। ग़लत हो तो "नहीं" बोलिए।', 'फिर भी न हो तो बड़े बटन दबाइए या लिखकर बताइए।'],
       ['શાંત જગ્યાએ જાઓ અને ફોન મોઢા પાસે રાખો.', 'ધીમેથી અને સ્પષ્ટ બોલો. નાના વાક્યો બોલો.', 'હું જે સાંભળું છું તે સ્ક્રીન પર લખેલું દેખાય છે. ખોટું હોય તો "ના" બોલો.', 'છતાં ન થાય તો મોટા બટન દબાવો અથવા લખીને જણાવો.'],
       ['Go somewhere quiet and hold the phone close to your mouth.', 'Speak slowly and clearly, in short sentences.', 'What I hear is shown on the screen. If it is wrong, say "no".', 'If it still does not work, use the big buttons or type.'],
+      ['ಶಾಂತವಾದ ಜಾಗಕ್ಕೆ ಹೋಗಿ, ಫೋನ್ ಬಾಯಿ ಹತ್ತಿರ ಹಿಡಿಯಿರಿ.', 'ನಿಧಾನವಾಗಿ, ಸ್ಪಷ್ಟವಾಗಿ ಮಾತಾಡಿ. ಚಿಕ್ಕ ವಾಕ್ಯಗಳಲ್ಲಿ ಹೇಳಿ.', 'ನಾನು ಕೇಳಿದ್ದು ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಬರೆದು ಕಾಣುತ್ತದೆ. ತಪ್ಪಾಗಿದ್ದರೆ "ಇಲ್ಲ" ಎಂದು ಹೇಳಿ.', 'ಆದರೂ ಆಗದಿದ್ದರೆ ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಬರೆದು ಹೇಳಿ.'],
     ],
   },
   change_language: {
-    q: ['भाषा कैसे बदलूँ?', 'ભાષા કેવી રીતે બદલું?', 'How do I change the language?'],
+    q: ['भाषा कैसे बदलूँ?', 'ભાષા કેવી રીતે બદલું?', 'How do I change the language?', 'ಭಾಷೆ ಹೇಗೆ ಬದಲಾಯಿಸುವುದು?'],
     steps: [
-      ['ऊपर हिन्दी, ગુજરાતી या English में से अपनी भाषा दबाइए।', 'पूरा ऐप उसी भाषा में हो जाएगा और याद रहेगा।', 'आप बोलकर भी कह सकती हैं: "गुजराती"।'],
-      ['ઉપર હિન્દી, ગુજરાતી કે English માંથી તમારી ભાષા દબાવો.', 'આખી એપ એ જ ભાષામાં થઈ જશે અને યાદ રહેશે.', 'તમે બોલીને પણ કહી શકો: "ગુજરાતી".'],
-      ['Tap your language at the top: Hindi, Gujarati or English.', 'The whole app switches to it and remembers it.', 'You can also say it, for example "Gujarati".'],
+      ['ऊपर भाषा वाला बटन दबाइए और अपनी भाषा चुनिए: हिन्दी, ગુજરાતી, ಕನ್ನಡ या English।', 'पूरा ऐप उसी भाषा में हो जाएगा और याद रहेगा।', 'आप बोलकर भी कह सकती हैं: "गुजराती"।'],
+      ['ઉપર ભાષાનું બટન દબાવો અને તમારી ભાષા પસંદ કરો: હિન્દી, ગુજરાતી, ಕನ್ನಡ કે English.', 'આખી એપ એ જ ભાષામાં થઈ જશે અને યાદ રહેશે.', 'તમે બોલીને પણ કહી શકો: "ગુજરાતી".'],
+      ['Tap the language button at the top and choose: Hindi, Gujarati, Kannada or English.', 'The whole app switches to it and remembers it.', 'You can also say it, for example "Gujarati".'],
+      ['ಮೇಲೆ ನಿಮ್ಮ ಭಾಷೆ ಒತ್ತಿ: ಕನ್ನಡ, ಹಿಂದಿ, ಗುಜರಾತಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್.', 'ಇಡೀ ಆ್ಯಪ್ ಅದೇ ಭಾಷೆಗೆ ಬದಲಾಗುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ನೆನಪಿಡುತ್ತದೆ.', 'ನೀವು ಮಾತಾಡಿಯೂ ಹೇಳಬಹುದು: "ಕನ್ನಡ".'],
     ],
   },
   what_is_this: {
-    q: ['यह ऐप क्या करता है?', 'આ એપ શું કરે છે?', 'What does this app do?'],
+    q: ['यह ऐप क्या करता है?', 'આ એપ શું કરે છે?', 'What does this app do?', 'ಈ ಆ್ಯಪ್ ಏನು ಮಾಡುತ್ತದೆ?'],
     steps: [
       ['जब बच्चे को दस्त हों, यह बताता है कि घर पर क्या करना है और अस्पताल कब जाना है।', 'आप बोलकर बताइए, मैं कुछ सवाल पूछती हूँ।', 'मैं डॉक्टर नहीं हूँ। खतरा लगे तो 108 पर फ़ोन कीजिए।'],
       ['જ્યારે બાળકને ઝાડા થાય, આ જણાવે છે કે ઘરે શું કરવું અને હોસ્પિટલ ક્યારે જવું.', 'તમે બોલીને જણાવો, હું થોડા સવાલ પૂછું છું.', 'હું ડૉક્ટર નથી. જોખમ લાગે તો 108 પર ફોન કરો.'],
       ['When a child has loose motions, it tells you what to do at home and when to go to a health centre.', 'You tell me by speaking and I ask a few questions.', 'I am not a doctor. If you see danger, call 108.'],
+      ['ಮಗುವಿಗೆ ಭೇದಿ ಆದಾಗ, ಮನೆಯಲ್ಲಿ ಏನು ಮಾಡಬೇಕು, ಆಸ್ಪತ್ರೆಗೆ ಯಾವಾಗ ಹೋಗಬೇಕು ಎಂದು ಇದು ಹೇಳುತ್ತದೆ.', 'ನೀವು ಮಾತಾಡಿ ಹೇಳಿ, ನಾನು ಕೆಲವು ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ.', 'ನಾನು ಡಾಕ್ಟರ್ ಅಲ್ಲ. ಅಪಾಯ ಅನ್ನಿಸಿದರೆ 108ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.'],
     ],
   },
   privacy: {
-    q: ['मेरी जानकारी सुरक्षित है?', 'મારી માહિતી સુરક્ષિત છે?', 'Is my information safe?'],
+    q: ['मेरी जानकारी सुरक्षित है?', 'મારી માહિતી સુરક્ષિત છે?', 'Is my information safe?', 'ನನ್ನ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವೇ?'],
     steps: [
-      ['हम आपकी आवाज़ की रिकॉर्डिंग, नाम या फ़ोन नंबर नहीं रखते।', 'केस में सिर्फ़ उम्र का दायरा, कितने दिन, भाषा और कारण रहते हैं।', 'Chrome आवाज़ पहचानने के लिए Google की सेवा इस्तेमाल करता है।'],
-      ['અમે તમારા અવાજનું રેકોર્ડિંગ, નામ કે ફોન નંબર રાખતા નથી.', 'કેસમાં ફક્ત ઉંમરનો દાયરો, કેટલા દિવસ, ભાષા અને કારણ રહે છે.', 'Chrome અવાજ ઓળખવા માટે Google ની સેવા વાપરે છે.'],
-      ['We do not keep recordings of your voice, names or phone numbers.', 'A case holds only an age range, how many days, the language and the reasons.', 'Chrome uses a Google service to recognise your voice.'],
+      ['हम आपकी आवाज़ की रिकॉर्डिंग, नाम या फ़ोन नंबर नहीं रखते।', 'केस में सिर्फ़ उम्र का दायरा, कितने दिन, भाषा और कारण रहते हैं।', 'केस इस फ़ोन में तब तक रहता है जब तक आप उसे हटा न दें।', 'Chrome आवाज़ पहचानने के लिए Google की सेवा इस्तेमाल करता है।'],
+      ['અમે તમારા અવાજનું રેકોર્ડિંગ, નામ કે ફોન નંબર રાખતા નથી.', 'કેસમાં ફક્ત ઉંમરનો દાયરો, કેટલા દિવસ, ભાષા અને કારણ રહે છે.', 'કેસ આ ફોનમાં ત્યાં સુધી રહે છે જ્યાં સુધી તમે તેને ભૂંસી ન નાખો.', 'Chrome અવાજ ઓળખવા માટે Google ની સેવા વાપરે છે.'],
+      ['We do not keep recordings of your voice, names or phone numbers.', 'A case holds only an age range, how many days, the language and the reasons.', 'A case stays on this phone until you delete it.', 'Chrome uses a Google service to recognise your voice.'],
+      ['ನಿಮ್ಮ ಧ್ವನಿಯ ರೆಕಾರ್ಡಿಂಗ್, ಹೆಸರು ಅಥವಾ ಫೋನ್ ನಂಬರ್ ಅನ್ನು ನಾವು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.', 'ಕೇಸ್‌ನಲ್ಲಿ ವಯಸ್ಸಿನ ಗುಂಪು, ಎಷ್ಟು ದಿನ, ಭಾಷೆ ಮತ್ತು ಕಾರಣಗಳು ಮಾತ್ರ ಇರುತ್ತವೆ.', 'ನೀವು ಅಳಿಸುವವರೆಗೂ ಕೇಸ್ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.', 'ಧ್ವನಿ ಗುರುತಿಸಲು Chrome, Google ನ ಸೇವೆ ಬಳಸುತ್ತದೆ.'],
     ],
   },
   emergency: {
-    q: ['बच्चे की हालत बहुत खराब है, क्या करूँ?', 'બાળકની હાલત ખૂબ ખરાબ છે, શું કરું?', 'The child is very unwell, what do I do?'],
+    q: ['बच्चे की हालत बहुत खराब है, क्या करूँ?', 'બાળકની હાલત ખૂબ ખરાબ છે, શું કરું?', 'The child is very unwell, what do I do?', 'ಮಗುವಿನ ಸ್ಥಿತಿ ತುಂಬಾ ಕೆಟ್ಟಿದೆ, ಏನು ಮಾಡಲಿ?'],
     steps: [
       ['अभी 108 पर फ़ोन कीजिए।', 'बच्चा पी न पा रहा हो, बहुत सुस्त हो या पॉटी में खून हो तो तुरंत स्वास्थ्य केंद्र जाइए।', 'जाते समय बच्चा पी सके तो ओआरएस के छोटे घूँट पिलाइए।'],
       ['હમણાં 108 પર ફોન કરો.', 'બાળક પી ન શકતું હોય, ખૂબ સુસ્ત હોય કે ઝાડામાં લોહી હોય તો તરત આરોગ્ય કેન્દ્રે જાઓ.', 'જતી વખતે બાળક પી શકે તો ઓઆરએસના નાના ઘૂંટડા પાવો.'],
       ['Call 108 now.', 'If the child cannot drink, is very sleepy, or has blood in the stool, go to the health centre at once.', 'On the way, if the child can drink, give small sips of ORS.'],
+      ['ಈಗಲೇ 108ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.', 'ಮಗು ಕುಡಿಯಲು ಆಗದಿದ್ದರೆ, ತುಂಬಾ ಸುಸ್ತಾಗಿದ್ದರೆ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ ಇದ್ದರೆ ತಕ್ಷಣ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ.', 'ಹೋಗುವಾಗ ಮಗು ಕುಡಿಯಬಲ್ಲದಾದರೆ ಒಆರ್‌ಎಸ್ ಅನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಗುಟುಕು ಕುಡಿಸಿ.'],
     ],
     action: 'call108',
   },
   sound_not_working: {
-    q: ['आवाज़ क्यों नहीं सुनाई दे रही?', 'અવાજ કેમ સંભળાતો નથી?', 'Why can I not hear the voice?'],
+    q: ['आवाज़ क्यों नहीं सुनाई दे रही?', 'અવાજ કેમ સંભળાતો નથી?', 'Why can I not hear the voice?', 'ಧ್ವನಿ ಯಾಕೆ ಕೇಳಿಸುತ್ತಿಲ್ಲ?'],
     steps: [
       ['फ़ोन की आवाज़ बढ़ाइए और साइलेंट बंद कीजिए।', 'ऊपर स्पीकर का निशान देखिए। अगर कटा हुआ है तो दबाकर आवाज़ चालू कीजिए।', '"सुनिए" बटन दबाकर देखिए।', 'अगर आपकी भाषा की आवाज़ फ़ोन में नहीं है, तो हमारी अपनी आवाज़ चलती है।'],
       ['ફોનનો અવાજ વધારો અને સાઇલેન્ટ બંધ કરો.', 'ઉપર સ્પીકરનું નિશાન જુઓ. કપાયેલું હોય તો દબાવીને અવાજ ચાલુ કરો.', '"સાંભળો" બટન દબાવી જુઓ.', 'તમારી ભાષાનો અવાજ ફોનમાં ન હોય તો અમારો પોતાનો અવાજ ચાલે છે.'],
       ['Turn up the phone volume and switch off silent mode.', 'Look at the speaker icon at the top. If it is crossed out, tap it to turn sound on.', 'Try the "Read aloud" button.', 'If your language voice is not on the phone, our built-in voice is used.'],
+      ['ಫೋನ್ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸಿ, ಸೈಲೆಂಟ್ ಆಫ್ ಮಾಡಿ.', 'ಮೇಲಿರುವ ಸ್ಪೀಕರ್ ಗುರುತು ನೋಡಿ. ಅದರ ಮೇಲೆ ಅಡ್ಡಗೆರೆ ಇದ್ದರೆ, ಅದನ್ನು ಒತ್ತಿ ಧ್ವನಿ ಆನ್ ಮಾಡಿ.', '"ಕೇಳಿ" ಬಟನ್ ಒತ್ತಿ ನೋಡಿ.', 'ನಿಮ್ಮ ಭಾಷೆಯ ಧ್ವನಿ ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ, ಎಲ್ಲವನ್ನೂ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ಓದಬಹುದು.'],
     ],
   },
   keypad: {
-    q: ['बटन वाले फ़ोन पर कैसे चलाऊँ?', 'બટનવાળા ફોન પર કેવી રીતે ચલાવું?', 'How do I use this on a keypad phone?'],
+    q: ['बटन वाले फ़ोन पर कैसे चलाऊँ?', 'બટનવાળા ફોન પર કેવી રીતે ચલાવું?', 'How do I use this on a keypad phone?', 'ಬಟನ್ ಫೋನ್‌ನಲ್ಲಿ ಹೇಗೆ ಬಳಸುವುದು?'],
     steps: [
-      ['अगर फ़ोन में इंटरनेट ब्राउज़र है तो ऐप खोलिए। ऊपर-नीचे वाले बटन से आगे बढ़िए और बीच वाला बटन दबाइए।', 'हाँ के लिए 1 और नहीं के लिए 2 दबाइए। भाषा के लिए 1, 2, 3 दबाइए। माइक के लिए 0।', 'मदद के लिए तारा (*) दबाइए।', 'अगर ऐप नहीं खुलता, तो खतरे में सीधे 108 पर फ़ोन कीजिए।'],
-      ['ફોનમાં ઇન્ટરનેટ બ્રાઉઝર હોય તો એપ ખોલો. ઉપર-નીચેના બટનથી આગળ વધો અને વચ્ચેનું બટન દબાવો.', 'હા માટે 1 અને ના માટે 2 દબાવો. ભાષા માટે 1, 2, 3 દબાવો. માઇક માટે 0.', 'મદદ માટે તારો (*) દબાવો.', 'એપ ન ખુલે તો જોખમમાં સીધો 108 પર ફોન કરો.'],
-      ['If the phone has an internet browser, open the app. Move with the up and down keys and press the middle key.', 'Press 1 for Yes and 2 for No. Press 1, 2, 3 to pick a language. Press 0 for the microphone.', 'Press the star key (*) for help.', 'If the app does not open, call 108 directly in an emergency.'],
+      ['अगर फ़ोन में इंटरनेट ब्राउज़र है तो ऐप खोलिए। ऊपर-नीचे वाले बटन से आगे बढ़िए और बीच वाला बटन दबाइए।', 'हाँ के लिए 1 और नहीं के लिए 2 दबाइए। भाषा चुनते समय 1 = अपने आप, 2 से 5 = भाषा। माइक के लिए 0।', 'मदद के लिए तारा (*) दबाइए।', 'अगर ऐप नहीं खुलता, तो खतरे में सीधे 108 पर फ़ोन कीजिए।'],
+      ['ફોનમાં ઇન્ટરનેટ બ્રાઉઝર હોય તો એપ ખોલો. ઉપર-નીચેના બટનથી આગળ વધો અને વચ્ચેનું બટન દબાવો.', 'હા માટે 1 અને ના માટે 2 દબાવો. ભાષા પસંદ કરતી વખતે 1 = આપોઆપ, 2 થી 5 = ભાષા. માઇક માટે 0.', 'મદદ માટે તારો (*) દબાવો.', 'એપ ન ખુલે તો જોખમમાં સીધો 108 પર ફોન કરો.'],
+      ['If the phone has an internet browser, open the app. Move with the up and down keys and press the middle key.', 'Press 1 for Yes and 2 for No. When choosing a language, 1 = automatic and 2 to 5 = a language. Press 0 for the microphone.', 'Press the star key (*) for help.', 'If the app does not open, call 108 directly in an emergency.'],
+      ['ಫೋನ್‌ನಲ್ಲಿ ಇಂಟರ್ನೆಟ್ ಬ್ರೌಸರ್ ಇದ್ದರೆ ಆ್ಯಪ್ ತೆರೆಯಿರಿ. ಮೇಲೆ-ಕೆಳಗೆ ಬಟನ್‌ನಿಂದ ಮುಂದೆ ಹೋಗಿ, ನಡುವಿನ ಬಟನ್ ಒತ್ತಿ.', 'ಹೌದು ಎನ್ನಲು 1, ಇಲ್ಲ ಎನ್ನಲು 2 ಒತ್ತಿ. ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡುವಾಗ 1 = ತಾನಾಗಿಯೇ, 2 ರಿಂದ 5 = ಭಾಷೆ. ಮೈಕ್‌ಗೆ 0.', 'ಸಹಾಯಕ್ಕೆ ನಕ್ಷತ್ರ (*) ಒತ್ತಿ.', 'ಆ್ಯಪ್ ತೆರೆಯದಿದ್ದರೆ, ಅಪಾಯದಲ್ಲಿ ನೇರವಾಗಿ 108ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.'],
     ],
     action: 'call108',
   },
@@ -1617,53 +1771,74 @@ module.exports = { hashText, splitForPack, spokenText, langLabel, LANG_LABELS, L
  *   route("મારા જૂના કેસ બતાવો.")                      -> { type:'cmd', cmd:'cases' }
  *   route("मेरा केस कैसे डिलीट करूं?")                  -> { type:'faq', id:'delete_case' }
  *   route("इस केस को डिलीट करो")                        -> { type:'cmd', cmd:'delete' }       (the app then ASKS first)
+ *   route("ನನ್ನ ಹೊಸ ಕೇಸ್ ಮಾಡಿ")                          -> { type:'cmd', cmd:'new_case' }
+ *   route("ಕೇಸ್ ಹೇಗೆ ಅಳಿಸುವುದು?")                        -> { type:'faq', id:'delete_case' }
  *
  * Rule of thumb: an imperative ("create", "show", "delete") does it; a "how/why" question explains it.
  * Anything destructive is never executed here: the app always asks for a yes first.
  */
 
-const { normalise, tokenise, parseYesNo } = require('./extract');
+const { normalise, tokenise, parseYesNo, knNegSuffix } = require('./extract');
 
 // All word lists are in normalised form (see extract.normalise): no nukta, anusvara instead of chandrabindu.
 const W = {
-  mic: ['mic', 'mike', 'microphone', 'mik', 'माइक', 'माईक', 'मायक', 'मिक', 'માઇક', 'માઈક', 'માયક'],
-  broken: ['काम', 'चल', 'चलता', 'चलती', 'नहीं', 'नही', 'बंद', 'खराब', 'दिक्कत', 'समस्या', 'problem', 'issue', 'working', 'broken', 'not', 'nahi', 'nahin', 'nathi', 'kaam', 'band', 'નથી', 'ખરાબ', 'બંધ', 'કામ', 'સમસ્યા', 'ચાલતું', 'ચાલતો', 'ચાલે'],
-  perm: ['permission', 'अनुमति', 'इजाज़त', 'इजाजत', 'परमिशन', 'anumati', 'ijazat', 'allow', 'પરવાનગી', 'પરમિશન'],
-  newer: ['नया', 'नयी', 'नई', 'नए', 'new', 'naya', 'nayi', 'nai', 'નવો', 'નવી', 'નવું', 'નવા', 'navo', 'navi'],
-  kase: ['केस', 'केसेस', 'केसों', 'case', 'cases', 'kes', 'मामला', 'मामले', 'કેસ', 'કેસો', 'કેસને', 'કેસની', 'કેસમાં', 'કેસનો', 'મામલો'],
-  create: ['बनाओ', 'बनाना', 'बनाऊ', 'बनाऊं', 'बनाएं', 'बनाइए', 'बनानी', 'banao', 'banana', 'create', 'make', 'start', 'शुरू', 'शुरु', 'चालू', 'chalu', 'shuru', 'બનાવ', 'શરૂ', 'શરુ', 'કરો', 'કરવો', 'કરું'],
-  old: ['पुराने', 'पुराना', 'पुरानी', 'purane', 'purana', 'old', 'existing', 'पिछले', 'જૂના', 'જૂનો', 'જૂની', 'પાછલા', 'junaa'],
-  show: ['दिखाओ', 'दिखाना', 'दिखा', 'दिखाइए', 'बताओ', 'देखना', 'देखो', 'देखूं', 'show', 'see', 'view', 'list', 'open', 'खोलो', 'खोलना', 'dikhao', 'batao', 'dekhna', 'dekho', 'બતાવો', 'બતાવ', 'જુઓ', 'જોવા', 'ખોલો', 'batavo'],
-  dash: ['डैशबोर्ड', 'dashboard', 'dashbord', 'ડેશબોર્ડ', 'ડૅશબોર્ડ'],
-  del: ['डिलीट', 'delete', 'हटाओ', 'हटाना', 'हटाऊं', 'हटाइए', 'हटाएं', 'मिटाओ', 'मिटाना', 'मिटाऊं', 'remove', 'erase', 'hatao', 'mitao', 'ડિલીટ', 'કાઢી', 'કાઢો', 'કાઢવો', 'હટાવો', 'ભૂંસ', 'ભૂસ', 'ભુસી'],
-  how: ['कैसे', 'कैसा', 'तरीका', 'तरह', 'kaise', 'tarika', 'how', 'કેવી', 'કેવું', 'કેવો', 'રીતે', 'rite', 'keevi'],
-  why: ['क्यों', 'क्यूं', 'kyun', 'kyon', 'why', 'કેમ', 'શા', 'શાથી'],
-  help: ['मदद', 'सहायता', 'help', 'madad', 'sahayata', 'મદદ', 'સહાય'],
-  langw: ['भाषा', 'language', 'bhasha', 'bhasa', 'ભાષા'],
-  sound: ['आवाज', 'awaaz', 'awaz', 'sound', 'volume', 'वॉल्यूम', 'स्पीकर', 'speaker', 'सुनाई', 'સ્પીકર', 'અવાજ', 'સંભળાય', 'સંભળાતો', 'સંભળાતું'],
-  priv: ['सुरक्षित', 'privacy', 'प्राइवेसी', 'निजता', 'डेटा', 'data', 'safe', 'સુરક્ષિત', 'ગોપનીયતા', 'ડેટા'],
-  emerg: ['108', 'emergency', 'इमरजेंसी', 'एम्बुलेंस', 'ambulance', 'हालत', 'haalat', 'खतरा', 'खतरे', 'khatra', 'बीमार', 'bimar', 'unwell', 'serious', 'हालत', 'ગંભીર', 'બીમાર', 'જોખમ', 'ખતરો', 'હાલત', 'एमरजेंसी', 'ઇમરજન્સી'],
-  urgent: ['जरूरी', 'जरुरी', 'urgent', 'important', 'तुरंत', 'તાત્કાલિક', 'જરૂરી', 'अर्जेंट'],
-  what: ['क्या', 'kya', 'what', 'શું', 'करता', 'karta', 'કરે'],
-  app: ['ऐप', 'एप', 'app', 'એપ', 'application'],
-  keypad: ['keypad', 'कीपैड', 'बटनवाले', 'बटन', 'साधारण', 'બટનવાળા', 'કીપેડ', 'કીપૅડ', 'basic'],
-  under: ['समझ', 'samajh', 'understand', 'સમજ', 'पहचान', 'pehchan', 'recognise', 'recognize', 'ओળખ', 'ઓળખ', 'सुन', 'sun', 'સાંભળ'],
-  seen: ['देख', 'seen', 'visited', 'જોઈ', 'જોયું', 'dekh'],
-  me: ['मेरा', 'मेरी', 'मैं', 'mera', 'meri', 'મારો', 'મારી', 'મારું', 'મારા', 'main'],
+  mic: ['mic', 'mike', 'microphone', 'mik', 'माइक', 'माईक', 'मायक', 'मिक', 'માઇક', 'માઈક', 'માયક', 'ಮೈಕ್', 'ಮೈಕು', 'ಮೈಕ', 'ಮೈಕ್ರೋಫೋನ್', 'ಮೈಕ್ರೊಫೋನ್'],
+  broken: ['काम', 'चल', 'चलता', 'चलती', 'नहीं', 'नही', 'बंद', 'खराब', 'दिक्कत', 'समस्या', 'problem', 'issue', 'working', 'broken', 'not', 'nahi', 'nahin', 'nathi', 'kaam', 'band', 'નથી', 'ખરાબ', 'બંધ', 'કામ', 'સમસ્યા', 'ચાલતું', 'ચાલતો', 'ચાલે', 'ಕೆಲಸ', 'ಇಲ್ಲ', 'ಸಮಸ್ಯೆ', 'ತೊಂದರೆ', 'ಕೆಟ್ಟ', 'ಹಾಳಾಗ', 'ಬಂದ್', 'kelasa', 'illa'],
+  perm: ['permission', 'अनुमति', 'इजाज़त', 'इजाजत', 'परमिशन', 'anumati', 'ijazat', 'allow', 'પરવાનગી', 'પરમિશન', 'ಅನುಮತಿ', 'ಪರ್ಮಿಷನ್', 'anumati', 'anumathi'],
+  newer: ['नया', 'नयी', 'नई', 'नए', 'new', 'naya', 'nayi', 'nai', 'નવો', 'નવી', 'નવું', 'નવા', 'navo', 'navi', 'ಹೊಸ', 'ಹೊಸದು', 'ಹೊಸದಾಗಿ', 'ಹೊಸದೊಂದು', 'hosa'],
+  kase: ['केस', 'केसेस', 'केसों', 'case', 'cases', 'kes', 'मामला', 'मामले', 'કેસ', 'કેસો', 'કેસને', 'કેસની', 'કેસમાં', 'કેસનો', 'મામલો', 'ಕೇಸ್', 'ಕೇಸು', 'ಕೇಸನ', 'ಕೇಸಿ', 'ಕೇಸ', 'ಕೇಸ್ಗಳು', 'ಪ್ರಕರಣ'],
+  create: ['बनाओ', 'बनाना', 'बनाऊ', 'बनाऊं', 'बनाएं', 'बनाइए', 'बनानी', 'banao', 'banana', 'create', 'make', 'start', 'शुरू', 'शुरु', 'चालू', 'chalu', 'shuru', 'બનાવ', 'શરૂ', 'શરુ', 'કરો', 'કરવો', 'કરું', 'ಮಾಡಿ', 'ಮಾಡು', 'ಮಾಡೋಣ', 'ಮಾಡುವುದ', 'ಮಾಡೋದು', 'ಮಾಡಲಿ', 'ಮಾಡಬೇಕು', 'ಮಾಡಲು', 'ಶುರು', 'ಆರಂಭ', 'ಪ್ರಾರಂಭ', 'madi', 'shuru'],
+  old: ['पुराने', 'पुराना', 'पुरानी', 'purane', 'purana', 'old', 'existing', 'पिछले', 'જૂના', 'જૂનો', 'જૂની', 'પાછલા', 'junaa', 'ಹಳೆಯ', 'ಹಳೇ', 'ಹಳೆ', 'ಹಿಂದಿನ', 'haleya', 'hale', 'hindina'],
+  show: ['दिखाओ', 'दिखाना', 'दिखा', 'दिखाइए', 'बताओ', 'देखना', 'देखो', 'देखूं', 'show', 'see', 'view', 'list', 'open', 'खोलो', 'खोलना', 'dikhao', 'batao', 'dekhna', 'dekho', 'બતાવો', 'બતાવ', 'જુઓ', 'જોવા', 'ખોલો', 'batavo', 'ತೋರಿಸ', 'ನೋಡಿ', 'ನೋಡು', 'ನೋಡಲು', 'ನೋಡಬೇಕು', 'ತೆರೆ', 'torisi', 'thorisi', 'nodi'],
+  dash: ['डैशबोर्ड', 'dashboard', 'dashbord', 'ડેશબોર્ડ', 'ડૅશબોર્ડ', 'ಡ್ಯಾಶ್', 'ಡ್ಯಾಶ್ಬೋರ್ಡ್', 'ಡ್ಯಾಷ್ಬೋರ್ಡ್', 'ಡ್ಯಾಷ್'],
+  del: ['डिलीट', 'delete', 'हटाओ', 'हटाना', 'हटाऊं', 'हटाइए', 'हटाएं', 'मिटाओ', 'मिटाना', 'मिटाऊं', 'remove', 'erase', 'hatao', 'mitao', 'ડિલીટ', 'કાઢી', 'કાઢો', 'કાઢવો', 'હટાવો', 'ભૂંસ', 'ભૂસ', 'ભુસી', 'ಅಳಿಸ', 'ಡಿಲೀಟ್', 'ತೆಗೆದುಹಾಕ', 'ತೆಗೆದು', 'alisi', 'alisu'],
+  how: ['कैसे', 'कैसा', 'तरीका', 'तरह', 'kaise', 'tarika', 'how', 'કેવી', 'કેવું', 'કેવો', 'રીતે', 'rite', 'keevi', 'ಹೇಗೆ', 'ಹ್ಯಾಗೆ', 'ಹೆಂಗೆ', 'ರೀತಿ', 'hege', 'hyage', 'henge'],
+  why: ['क्यों', 'क्यूं', 'kyun', 'kyon', 'why', 'કેમ', 'શા', 'શાથી', 'ಯಾಕೆ', 'ಏಕೆ', 'ಯಾಕ್', 'yaake', 'yake'],
+  help: ['मदद', 'सहायता', 'help', 'madad', 'sahayata', 'મદદ', 'સહાય', 'ಸಹಾಯ', 'ನೆರವು', 'sahaya'],
+  langw: ['भाषा', 'language', 'bhasha', 'bhasa', 'ભાષા', 'ಭಾಷೆ', 'bhashe'],
+  sound: ['आवाज', 'awaaz', 'awaz', 'sound', 'volume', 'वॉल्यूम', 'स्पीकर', 'speaker', 'सुनाई', 'સ્પીકર', 'અવાજ', 'સંભળાય', 'સંભળાતો', 'સંભળાતું', 'ಧ್ವನಿ', 'ದನಿ', 'ಶಬ್ದ', 'ಸದ್ದು', 'ಸೌಂಡ್', 'ವಾಲ್ಯೂಮ್', 'ಸ್ಪೀಕರ್', 'ಕೇಳಿಸ'],
+  priv: ['सुरक्षित', 'privacy', 'प्राइवेसी', 'निजता', 'डेटा', 'data', 'safe', 'સુરક્ષિત', 'ગોપનીયતા', 'ડેટા', 'ಸುರಕ್ಷಿತ', 'ಗೌಪ್ಯತೆ', 'ಖಾಸಗಿ', 'ಡೇಟಾ'],
+  emerg: ['108', 'emergency', 'इमरजेंसी', 'एम्बुलेंस', 'ambulance', 'हालत', 'haalat', 'खतरा', 'खतरे', 'khatra', 'बीमार', 'bimar', 'unwell', 'serious', 'हालत', 'ગંભીર', 'બીમાર', 'જોખમ', 'ખતરો', 'હાલત', 'एमरजेंसी', 'ઇમરજન્સી', 'ತುರ್ತು', 'ಆಂಬುಲೆನ್ಸ್', 'ಅಂಬುಲೆನ್ಸ್', 'ಗಂಭೀರ', 'ಅಪಾಯ', 'ಸ್ಥಿತಿ', 'ಹುಷಾರಿಲ್ಲ', 'ಕಾಯಿಲೆ'],
+  urgent: ['जरूरी', 'जरुरी', 'urgent', 'important', 'तुरंत', 'તાત્કાલિક', 'જરૂરી', 'अर्जेंट', 'ತುರ್ತು', 'ಮುಖ್ಯ', 'ಅರ್ಜೆಂಟ್', 'ಜರೂರ'],
+  what: ['क्या', 'kya', 'what', 'શું', 'करता', 'karta', 'કરે', 'ಏನು', 'ಏನ್', 'ಮಾಡುತ್ತದೆ', 'ಮಾಡುತ್ತೆ'],
+  app: ['ऐप', 'एप', 'app', 'એપ', 'application', 'ಆ್ಯಪ', 'ಆಪ್', 'ಆ್ಯಪ್', 'ಅಪ್ಲಿಕೇಶನ್'],
+  keypad: ['keypad', 'कीपैड', 'बटनवाले', 'बटन', 'साधारण', 'બટનવાળા', 'કીપેડ', 'કીપૅડ', 'basic', 'ಕೀಪ್ಯಾಡ್', 'ಬಟನ್'],
+  under: ['समझ', 'samajh', 'understand', 'સમજ', 'पहचान', 'pehchan', 'recognise', 'recognize', 'ओળખ', 'ઓળખ', 'सुन', 'sun', 'સાંભળ', 'ಅರ್ಥ', 'ತಿಳಿಯ', 'ಗುರುತಿಸ', 'ಕೇಳಿಸಿಕೊಳ್ಳ'],
+  seen: ['देख', 'seen', 'visited', 'જોઈ', 'જોયું', 'dekh', 'ನೋಡಿದೆ', 'ನೋಡಿದ್ದೇನೆ', 'ನೋಡಿದ್ದೀನಿ', 'ನೋಡಿಯಾಯಿತು', 'ನೋಡಿದ್ದಾಯಿತು'],
+  me: ['मेरा', 'मेरी', 'मैं', 'mera', 'meri', 'મારો', 'મારી', 'મારું', 'મારા', 'main', 'ನನ್ನ', 'ನಾನು', 'ನನಗೆ', 'ನಂಗೆ'],
 };
 
+// Opening the life areas of the app (Phase 1 navigation). Only words that name the area, so a description of
+// the child ("बच्चे को दस्त है") never lands here; the app also checks the extractor before treating speech as a command.
+const NAV = {
+  pregnancy: ['गर्भ', 'गर्भवती', 'गर्भावस्था', 'प्रेगनेंसी', 'pregnancy', 'pregnant', 'garbh', 'garbhavati', 'ગર્ભ', 'ગર્ભવતી', 'ગર્ભાવસ્થા', 'ಗರ್ಭ', 'ಗರ್ಭಿಣಿ', 'ಗರ್ಭಾವಸ್ಥೆ', 'ಬಸುರಿ'],
+  family: ['परिवार', 'family', 'parivar', 'પરિવાર', 'ಕುಟುಂಬ'],
+  nearby: ['अस्पताल', 'हॉस्पिटल', 'hospital', 'aspatal', 'clinic', 'दवाखाना', 'दवाखाने', 'દવાખાનું', 'દવાખાને', 'દવાખાના', 'હોસ્પિટલ', 'ಆಸ್ಪತ್ರೆ', 'ದವಾಖಾನೆ'],
+  schemes: ['योजना', 'योजनाएं', 'scheme', 'schemes', 'yojana', 'યોજના', 'યોજનાઓ', 'ಯೋಜನೆ', 'ಯೋಜನೆಗಳು'],
+  home: ['होम', 'home', 'હોમ', 'ಮುಖಪುಟ'],
+};
+Object.keys(NAV).forEach((k) => { NAV[k] = NAV[k].map((w) => normalise(w)); });
+
 const ORDINALS = [
-  { n: 1, w: ['पहला', 'पहले', 'पहली', 'pehla', 'pehle', 'first', 'પહેલો', 'પહેલા', 'પહેલી', 'ऊपर', 'ઉપર', 'top'] },
-  { n: 2, w: ['दूसरा', 'दूसरे', 'दूसरी', 'doosra', 'dusra', 'second', 'બીજો', 'બીજા', 'બીજી'] },
-  { n: 3, w: ['तीसरा', 'तीसरे', 'तीसरी', 'teesra', 'third', 'ત્રીજો', 'ત્રીજા', 'ત્રીજી'] },
-  { n: 4, w: ['चौथा', 'चौथे', 'chautha', 'fourth', 'ચોથો', 'ચોથા'] },
-  { n: 5, w: ['पांचवां', 'पाँचवां', 'paanchva', 'fifth', 'પાંચમો', 'પાંચમા'] },
+  { n: 1, w: ['पहला', 'पहले', 'पहली', 'pehla', 'pehle', 'first', 'પહેલો', 'પહેલા', 'પહેલી', 'ऊपर', 'ઉપર', 'top', 'ಮೊದಲ', 'ಒಂದನೇ', 'ಮೇಲಿನ'] },
+  { n: 2, w: ['दूसरा', 'दूसरे', 'दूसरी', 'doosra', 'dusra', 'second', 'બીજો', 'બીજા', 'બીજી', 'ಎರಡನೇ', 'ಎರಡನೆ'] },
+  { n: 3, w: ['तीसरा', 'तीसरे', 'तीसरी', 'teesra', 'third', 'ત્રીજો', 'ત્રીજા', 'ત્રીજી', 'ಮೂರನೇ', 'ಮೂರನೆ'] },
+  { n: 4, w: ['चौथा', 'चौथे', 'chautha', 'fourth', 'ચોથો', 'ચોથા', 'ನಾಲ್ಕನೇ', 'ನಾಲ್ಕನೆ'] },
+  { n: 5, w: ['पांचवां', 'पाँचवां', 'paanchva', 'fifth', 'પાંચમો', 'પાંચમા', 'ಐದನೇ', 'ಐದನೆ'] },
 ];
 
 const LANG_WORDS = {
   hi: ['hindi', 'हिंदी', 'हिन्दी', 'હિન્દી', 'હિંદી'],
   gu: ['gujarati', 'gujrati', 'गुजराती', 'ગુજરાતી'],
   en: ['english', 'angrezi', 'अंग्रेजी', 'अंग्रेज़ी', 'इंग्लिश', 'અંગ્રેજી', 'ઇંગ્લિશ'],
+  kn: ['kannada', 'kannad', 'ಕನ್ನಡ', 'कन्नड', 'કન્નડ'],
+};
+// Language names in Kannada script, matched as WHOLE words only: "ಹಿಂದಿನ" (previous) must not mean Hindi.
+const LANG_WORDS_EXACT = {
+  hi: ['ಹಿಂದಿ', 'ಹಿಂದಿಯಲ್ಲಿ', 'ಹಿಂದಿಗೆ'],
+  gu: ['ಗುಜರಾತಿ', 'ಗುಜರಾತಿಯಲ್ಲಿ', 'ಗುಜರಾತಿಗೆ'],
+  en: ['ಇಂಗ್ಲಿಷ್', 'ಇಂಗ್ಲೀಷ್', 'ಇಂಗ್ಲಿಷಿನಲ್ಲಿ'],
+  kn: [],
 };
 
 // Words that show someone is talking about a child and diarrhoea (any of our languages). Used to tell
@@ -1673,6 +1848,8 @@ const CHILD_TALK = [
   'બાળક', 'બાળકને', 'દીકરો', 'દીકરી', 'ઝાડા', 'તાવ', 'ઊલટી', 'ઉલટી', 'લોહી', 'સુસ્ત', 'બીમાર', 'દિવસ', 'મહિના', 'મહિનો', 'પાણી', 'દૂધ',
   'baby', 'child', 'kid', 'loose', 'motion', 'motions', 'diarrhoea', 'diarrhea', 'fever', 'vomit', 'vomiting', 'blood', 'sick', 'days', 'day', 'months', 'month', 'water', 'milk',
   'bachcha', 'bacha', 'baccha', 'bachchi', 'dast', 'potty', 'patle', 'bukhar', 'ulti', 'khoon', 'sust', 'bimar', 'din', 'mahine', 'paani', 'pani', 'doodh', 'dudh', 'balak', 'dikro', 'dikri', 'zada', 'jhada',
+  'ಮಗು', 'ಮಗುವ', 'ಮಗ', 'ಮಗಳು', 'ಕೂಸು', 'ಭೇದಿ', 'ಬೇಧಿ', 'ಬೇದಿ', 'ಭೇಧಿ', 'ಅತಿಸಾರ', 'ಕಕ್ಕ', 'ಮಲ', 'ಜ್ವರ', 'ವಾಂತಿ', 'ರಕ್ತ', 'ಸುಸ್ತ', 'ಹುಷಾರಿಲ್ಲ', 'ದಿನ', 'ದಿನದ', 'ದಿನಗಳ', 'ತಿಂಗಳ', 'ನೀರು', 'ಹಾಲು', 'ಎದೆಹಾಲ',
+  'magu', 'maguvige', 'bhedi', 'bedhi', 'jvara', 'jwara', 'vanti', 'vaanti', 'rakta', 'dina', 'neeru', 'haalu',
 ];
 /** true if the text mentions a child, diarrhoea or the usual symptoms. */
 function looksLikeChildTalk(text) {
@@ -1714,11 +1891,14 @@ function route(text, ctx) {
 
   // switching language: "gujarati", "ગુજરાતી", "भाषा गुजराती"
   for (const [lang, words] of Object.entries(LANG_WORDS)) {
-    if (has(tokens, words) && (tokens.length <= 4 || has(tokens, W.langw))) return { type: 'lang', lang };
+    const named = has(tokens, words) || tokens.some((t) => LANG_WORDS_EXACT[lang].includes(t));
+    if (named && (tokens.length <= 4 || has(tokens, W.langw))) return { type: 'lang', lang };
   }
 
   const how = has(tokens, W.how) || has(tokens, W.why);
   const isCase = has(tokens, W.kase);
+  // "not working / not coming": Kannada negates with a suffix (ಮಾಡುತ್ತಿಲ್ಲ, ಕೇಳಿಸುತ್ತಿಲ್ಲ), so count those too
+  const broken = has(tokens, W.broken) || tokens.some(knNegSuffix);
 
   if (has(tokens, W.del)) return how ? faq('delete_case') : cmd('delete');
 
@@ -1740,20 +1920,21 @@ function route(text, ctx) {
   // problems and questions about the device
   if (has(tokens, W.perm)) return faq('mic_permission_why');
   if (has(tokens, W.mic)) return faq('mic_not_working');
-  if (has(tokens, W.sound) && (has(tokens, W.broken) || how)) return faq('sound_not_working');
+  if (has(tokens, W.sound) && (broken || how)) return faq('sound_not_working');
   if (has(tokens, W.langw)) return faq('change_language');
-  if (has(tokens, W.under) && has(tokens, W.broken)) return faq('voice_fails');
+  if (has(tokens, W.under) && broken) return faq('voice_fails');
   if (has(tokens, W.keypad)) return faq('keypad');
   if (has(tokens, W.priv)) return faq('privacy');
   if (has(tokens, W.emerg)) return faq('emergency');
   if (has(tokens, W.what) && has(tokens, W.app)) return faq('what_is_this');
+  for (const to of ['pregnancy', 'family', 'schemes', 'nearby', 'home']) if (has(tokens, NAV[to])) return cmd('go', { to });
   if (has(tokens, W.help)) return cmd('help');
   if (isCase) return how ? faq('find_case') : cmd('cases');
 
   return { type: 'unknown' };
 }
 
-module.exports = { route, looksLikeChildTalk, ORDINALS, W };
+module.exports = { route, looksLikeChildTalk, ORDINALS, W, NAV };
 
 }
 };

@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var E = window.MeraEngine, V = window.MeraVoice;
+  var E = window.MeraEngine, V = window.MeraVoice, ART = window.MeraArt || null;
   if (!E || !V) { var f = document.getElementById('fatal'); if (f) f.hidden = false; var m = document.querySelector('main'); if (m) m.hidden = true; return; }
   var ST = E.strings, ASSIST = E.assistant, EX = E.extract;
 
@@ -31,7 +31,9 @@
     return el;
   }
 
-  var LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a0aa"/><stop offset="1" stop-color="#075a62"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mg)"/><path fill="#fff" d="M32 50C14 38 9 28 9 22c0-6.5 5-10.5 11-10.5 5 0 9.5 2.5 12 7 2.5-4.5 7-7 12-7 6 0 11 4 11 10.5 0 6-5 16-23 28.5z"/><path fill="#fff" d="M17.5 41 11 54l16-7.5z"/><g fill="#0a6a72"><rect x="23.5" y="23" width="4.4" height="11" rx="2.2"/><rect x="29.8" y="18.5" width="4.4" height="20" rx="2.2"/><rect x="36.1" y="22" width="4.4" height="13" rx="2.2"/></g><circle cx="51.5" cy="12.5" r="5.2" fill="#f5b301"/></svg>';
+  // the two-hearts mark (public/art.js); the old teal mark is the fallback if art.js did not load
+  var LOGO = ART ? ART.mark({ id: 'h' }) : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#2F2C7A"/></svg>';
+  var APP_ICON = ART ? ART.appIcon() : LOGO;
 
   var ICONS = {
     mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
@@ -57,8 +59,11 @@
     pill: '<path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>',
     chevron: '<polyline points="6 9 12 15 18 9"/>',
     chevronR: '<polyline points="9 18 15 12 9 6"/>',
-    list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'
+    list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+    chevronL: '<polyline points="15 18 9 12 15 6"/>',
+    sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>'
   };
+  if (ART) Object.keys(ART.icons).forEach(function (k) { if (!ICONS[k]) ICONS[k] = ART.icons[k]; });
   function icon(name, size) {
     var s = document.createElement('span');
     s.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';
@@ -81,7 +86,7 @@
 
   function guessLang() {
     var n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'hi').toLowerCase();
-    return n.indexOf('gu') === 0 ? 'gu' : 'hi';   // Hindi is the most likely first guess; she is never asked to choose
+    return n.indexOf('gu') === 0 ? 'gu' : n.indexOf('kn') === 0 ? 'kn' : 'hi';   // Hindi is the most likely first guess; she is never asked to choose
   }
   var savedLang = pref.get('lang'), savedMode = pref.get('langMode');
   var hasLang = ST.LANG_LIST.indexOf(savedLang) >= 0;
@@ -90,7 +95,7 @@
     // 'auto' (default): the app finds her language from what she says. 'manual': she chose one; nothing overrides it.
     langMode: savedMode === 'auto' ? 'auto' : savedMode === 'manual' ? 'manual' : (hasLang ? 'manual' : 'auto'),
     autoDone: false, autoToken: 0,
-    view: 'talk', stage: 'welcome', mic: 'idle', session: null, last: null, result: null,
+    view: 'home', stage: 'welcome', mic: 'idle', session: null, last: null, result: null,
     autoListen: true, muted: pref.get('muted') === '1', consentHeard: false, speakId: 0,
     voiceMode: {}, warned: {}, qTotal: null, filter: 'all', openCaseId: null, serverOnline: false,
     clearArmed: false, helpAnswerId: null, keyMode: false, pendingYesNo: null, lastDiag: null
@@ -153,7 +158,7 @@
     document.title = T('brand') + ' · Mera Sathi';
     updateSoundBtn();
     setMic(app.mic);
-    buildSamples(); renderCases(); renderHelp(); updateBadge();
+    buildSamples(); renderCases(); renderHelp(); updateBadge(); renderCurrentPage();
     if (!$('#langGate').hidden) buildLangGate();
   }
 
@@ -225,26 +230,39 @@
   }
 
   // ================================================================ routing
-  var ROUTES = { talk: '#/', cases: '#/cases', help: '#/help' };
+  // route -> hash, and route -> the <section> that shows it. Pregnancy, family and schemes share one honest
+  // "coming next" view until those modules are built (Phases 2-4); nothing there pretends to work.
+  var ROUTES = { home: '#/', talk: '#/talk', child: '#/child', pregnancy: '#/pregnancy', family: '#/family', nearby: '#/nearby', schemes: '#/schemes', cases: '#/cases', help: '#/help' };
+  var VIEW_OF = { home: 'viewHome', talk: 'viewTalk', child: 'viewChild', pregnancy: 'viewSoon', family: 'viewSoon', schemes: 'viewSoon', nearby: 'viewNearby', cases: 'viewCases', help: 'viewHelp' };
+  var NAV_OF = { home: 'navHome', child: 'navHome', pregnancy: 'navHome', family: 'navHome', schemes: 'navHome', talk: 'navTalk', cases: 'navCases', nearby: 'navNearby', help: 'navHelp' };
+  var ALL_VIEWS = ['viewHome', 'viewTalk', 'viewChild', 'viewSoon', 'viewNearby', 'viewCases', 'viewHelp'];
+  var ALL_NAV = ['navHome', 'navCases', 'navTalk', 'navNearby', 'navHelp'];
   function setView(name, opts) {
     opts = opts || {};
-    if (!ROUTES[name]) name = 'talk';
+    if (!ROUTES[name]) name = 'home';
     var prev = app.view; app.view = name;
-    ['talk', 'cases', 'help'].forEach(function (v) {
-      $('#view' + v.charAt(0).toUpperCase() + v.slice(1)).hidden = v !== name;
-      var n = $('#nav' + v.charAt(0).toUpperCase() + v.slice(1)); n.setAttribute('aria-current', v === name ? 'page' : 'false');
-    });
+    ALL_VIEWS.forEach(function (id) { $('#' + id).hidden = id !== VIEW_OF[name]; });
+    ALL_NAV.forEach(function (id) { $('#' + id).setAttribute('aria-current', id === NAV_OF[name] ? 'page' : 'false'); });
     if (prev !== name) { stopSpeech(); stopListen(); if (app.mic === 'listening' || app.mic === 'speaking' || app.mic === 'starting') setMic('idle'); }
     if (name === 'cases') { syncInit(); renderCases(); }
     if (name === 'help') renderHelp();
+    if (name === 'home') renderHome();
+    if (name === 'child') renderChild();
+    if (name === 'nearby') renderNearby();
+    if (VIEW_OF[name] === 'viewSoon') renderSoon(name);
     if (!opts.noScroll) { try { window.scrollTo(0, 0); } catch (e) { /* not available */ } }
     if (!opts.noFocus) { try { $('#main').focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
   }
   function go(name) {
     setView(name);
-    try { var t = ROUTES[name]; if (location.hash !== t && !(name === 'talk' && (location.hash === '' || location.hash === '#'))) location.hash = t; } catch (e) { /* sandboxed: the view already switched */ }
+    try { var t = ROUTES[name]; if (location.hash !== t && !(name === 'home' && (location.hash === '' || location.hash === '#'))) location.hash = t; } catch (e) { /* sandboxed: the view already switched */ }
   }
-  function viewFromHash() { return /^#\/cases/.test(location.hash) ? 'cases' : /^#\/help/.test(location.hash) ? 'help' : 'talk'; }
+  function viewFromHash() {
+    var m = /^#\/([a-z]+)/.exec(location.hash || '');
+    if (!m) return 'home';
+    if (m[1] === 'asha') return 'cases';          // the ASHA link (asha.html) opens the case list
+    return ROUTES[m[1]] ? m[1] : 'home';
+  }
   window.addEventListener('hashchange', function () { var w = viewFromHash(); if (w !== app.view) setView(w); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-route]');
@@ -581,6 +599,7 @@
   function pick(r, prefix) { return r.say.filter(function (s) { return s.key.indexOf(prefix) === 0; }); }
   function renderResult(r) {
     var betterNote = r.say.some(function (s) { return s.key === 'followup_better'; });
+    if (!r.say.length && app.result && app.result !== r) return;   // a finished case answered again: keep the result on screen
     if (!betterNote) app.result = r;
     var base = app.result || r, ui = base.ui, level = ui.level;
     var root = $('#result'); root.innerHTML = '';
@@ -666,7 +685,8 @@
     { key: 'ex2', text: 'બાળકને ત્રણ દિવસથી ઝાડા થાય છે', stt: 0.3 },
     { key: 'ex3', text: 'mera bachcha 8 mahine ka hai, kal se dast ho rahe hain, khoon nahi hai', stt: 0.9 },
     { key: 'ex4', text: 'बच्चा पानी नहीं पी रहा', stt: 0.9 },
-    { key: 'ex5', text: 'madad karo', stt: 0.9 }
+    { key: 'ex5', text: 'madad karo', stt: 0.9 },
+    { key: 'ex6', text: 'ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ, ಸ್ವಲ್ಪ ಜ್ವರ ಇದೆ', stt: 0.9 }
   ];
   function buildSamples() {
     var box = $('#samples'); box.innerHTML = '';
@@ -693,6 +713,133 @@
         else if (app.stage === 'converse') { app.autoListen = V.canListen; startListening(); }
     }
   });
+
+  // ================================================================ HOME, MY CHILD, NEARBY, COMING NEXT
+  /** Start talking from anywhere (home microphone, the Speak button in the bottom bar, keypad 0). */
+  function speakNow() {
+    closeAllSheets();
+    if (app.view !== 'talk') go('talk');
+    if (!app.session) return startFromMic();
+    if (app.stage === 'converse' && ['listening', 'starting', 'processing'].indexOf(app.mic) < 0) { stopSpeech(); app.autoListen = V.canListen; startListening(); }
+    return undefined;
+  }
+  function artInto(el, html) { if (el && !el.firstChild && html) el.innerHTML = html; }
+
+  var JOURNEYS = [
+    { id: 'child', icon: 'child', title: 'jChild', sub: 'jChildSub' },
+    { id: 'pregnancy', icon: 'pregnancy', title: 'jPreg', sub: 'jPregSub', soon: true },
+    { id: 'family', icon: 'family', title: 'jFamily', sub: 'jFamilySub', soon: true }
+  ];
+  function updateHomeOrb() {
+    var hint = '';
+    if (app.langMode === 'auto' && !app.autoDone) hint = ST.LANG_LIST.filter(function (l) { return l !== app.lang; }).map(function (l) { return ST.t('sIdle', l); }).join(' · ');
+    $('#homeOrbLabel').textContent = T('sIdle');
+    $('#homeOrbHint').textContent = hint;
+    $('#homeOrb').setAttribute('aria-label', T('sIdle') + (hint ? '. ' + hint : ''));
+    var eg = $('#homeExample'); eg.innerHTML = '';
+    eg.append(document.createTextNode(T('homeExampleLead') + ' '), h('q', { text: T('homeExample') }));
+  }
+  function renderHome() {
+    if (ART) artInto($('#homeArt'), ART.puppet({ pose: 'wave' }));
+    updateHomeOrb();
+    var ul = $('#journeys'); ul.innerHTML = '';
+    JOURNEYS.forEach(function (j) {
+      ul.append(h('li', {}, h('a', { class: 'journey ' + j.id, href: ROUTES[j.id], 'data-route': j.id, 'data-journey': j.id },
+        h('span', { class: 'j-ico' }, icon(j.icon, 32)),
+        h('span', { class: 'j-text' }, h('b', {}, T(j.title), j.soon ? ' ' : null, j.soon ? h('span', { class: 'tag', text: T('soonTag') }) : null), h('span', { text: T(j.sub) })),
+        icon('chevronR', 24))));
+    });
+    var q = $('#quickLinks'); q.innerHTML = '';
+    q.append(
+      h('a', { class: 'qtile', href: ROUTES.nearby, 'data-route': 'nearby' }, icon('hospital', 28), h('b', { text: T('qNearby') })),
+      h('a', { class: 'qtile', href: ROUTES.schemes, 'data-route': 'schemes' }, icon('scheme', 28), h('b', { text: T('qSchemes') }), h('span', { class: 'tag', text: T('soonTag') })));
+  }
+  $('#homeOrb').addEventListener('click', function () { speakNow(); });
+  $('#homeType').addEventListener('click', function () { go('talk'); openType(true); });
+  $('#navTalk').addEventListener('click', function (e) { e.preventDefault(); speakNow(); });
+
+  /** Clinical text comes from scripts.json through the engine; nothing medical is written here. */
+  function scriptLines(key) {
+    if (E.scriptLines) return E.scriptLines(key, app.lang);
+    return [E.render(key, app.lang)];
+  }
+  function renderChild() {
+    var n = E.store.listCases().length;
+    var t = $('#childTiles'); t.innerHTML = '';
+    t.append(
+      h('button', { type: 'button', class: 'tile ors', 'data-action': 'ors-guide', onclick: openOrsGuide }, h('span', { class: 't-ico' }, icon('droplet', 24)), h('b', { text: T('tOrs') }), h('small', { text: T('tOrsSub') })),
+      h('button', { type: 'button', class: 'tile warn', 'data-action': 'warn-guide', onclick: openWarnGuide }, h('span', { class: 't-ico' }, icon('alert', 24)), h('b', { text: T('tWarn') }), h('small', { text: T('tWarnSub') })),
+      h('a', { class: 'tile', href: ROUTES.cases, 'data-route': 'cases' }, h('span', { class: 't-ico' }, icon('list', 24)), h('b', { text: T('navCases') }), h('small', { text: n === 0 ? T('spCases0') : T('spCasesN', { n: n }) })),
+      h('button', { type: 'button', class: 'tile', 'data-action': 'facility', onclick: openFacility }, h('span', { class: 't-ico' }, icon('pin', 24)), h('b', { text: T('facility') }), h('small', { text: T('tFacilitySub') })));
+    $('#childSoon').textContent = T('childSoonNote');
+  }
+  $('#childStart').addEventListener('click', function () { speakNow(); });
+
+  function listenBtn(lines) {
+    return h('button', { type: 'button', class: 'btn', 'data-action': 'guide-listen', onclick: function () { if (!canSpeakExplain()) return; stopSpeech(); speakAll(lines); } }, icon('volume', 24), T('listen'));
+  }
+  function openOrsGuide() {
+    var steps = scriptLines('ors_steps');
+    openSheet({ title: T('tOrs'), icon: 'droplet', tone: 'plain',
+      body: [h('ol', { class: 'guide-list' }, steps.map(function (st, i) { return h('li', {}, h('span', { class: 'n', text: String(i + 1) }), h('span', { text: st })); })),
+        h('p', { class: 'sheet-note', text: T('zincByAge') })],
+      actions: [listenBtn(steps),
+        h('button', { type: 'button', class: 'btn primary', onclick: function () { closeAllSheets(); speakNow(); } }, icon('mic', 24), T('childStart')),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { closeTopSheet(); } }, T('close'))] });
+  }
+  function openWarnGuide() {
+    var lines = scriptLines('danger_watch');
+    openSheet({ title: T('tWarn'), icon: 'alert', tone: 'red',
+      body: lines.map(function (l) { return h('p', { class: 'warn-text', text: l, style: 'font-size:19px;margin:0 0 10px' }); }),
+      actions: [h('a', { class: 'btn danger', href: 'tel:108', 'data-action': 'call108' }, icon('phone', 24), T('call108')),
+        h('button', { type: 'button', class: 'btn', 'data-action': 'facility', onclick: openFacility }, icon('pin', 24), T('facility')),
+        listenBtn(lines),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { closeTopSheet(); } }, T('close'))] });
+  }
+
+  function renderNearby() { $('#nearSoon').textContent = T('nearSoonNote'); }
+  $('#nearMap').addEventListener('click', function () { openFacility(); });
+
+  var SOON = {
+    pregnancy: { icon: 'pregnancy', title: 'jPreg', lead: 'pregLead', items: ['pregI1', 'pregI2', 'pregI3', 'pregI4'], danger: 'pregDanger' },
+    family: { icon: 'family', title: 'jFamily', lead: 'famLead', items: ['famI1', 'famI2', 'famI3', 'famI4'] },
+    schemes: { icon: 'scheme', title: 'qSchemes', lead: 'schLead', items: ['schI1', 'schI2', 'schI3'] }
+  };
+  function renderSoon(route) {
+    var c = SOON[route]; if (!c) return;
+    var body = $('#soonBody'); body.innerHTML = '';
+    var art = h('div', { class: 'soon-art', 'aria-hidden': 'true' }); if (ART) art.innerHTML = ART.puppet();
+    body.append(h('div', { class: 'soon-hero', 'data-soon': route }, art, h('span', { class: 'tag', text: T('soonTag') }), h('h1', { text: T(c.title) }), h('p', { text: T(c.lead) })));
+    if (c.danger) body.append(h('div', { class: 'sos', style: 'margin-top:20px' }, h('div', { class: 'sos-text' }, icon('alert', 26), h('span', { text: T(c.danger) })),
+      h('div', { class: 'sos-actions' }, h('a', { class: 'btn danger', href: 'tel:108', 'data-action': 'call108' }, icon('phone', 22), T('call108short')))));
+    body.append(h('ul', { class: 'soon-list' }, c.items.map(function (k) { return h('li', {}, icon('sparkle', 22), h('span', { text: T(k) })); })));
+    body.append(h('p', { class: 'note-soon', text: T('soonHonest') }));
+    body.append(h('div', { class: 'soon-meanwhile' }, h('h2', { text: T('soonMeanwhile') }), h('div', { class: 'row' },
+      h('a', { class: 'btn', href: ROUTES.nearby, 'data-route': 'nearby' }, icon('hospital', 22), T('qNearby')),
+      h('a', { class: 'btn', href: ROUTES.help, 'data-route': 'help' }, icon('help', 22), T('navHelp')))));
+  }
+  function renderCurrentPage() {
+    if (app.view === 'home') renderHome();
+    else if (app.view === 'child') renderChild();
+    else if (app.view === 'nearby') renderNearby();
+    else if (VIEW_OF[app.view] === 'viewSoon') renderSoon(app.view);
+  }
+
+  // ---------- splash: once per visit, skippable, never in automated browsers
+  function initSplash() {
+    var sp = $('#splash'); if (!sp) return;
+    var seen = !!navigator.webdriver;
+    try { seen = seen || window.sessionStorage.getItem('mera.splash') === '1'; window.sessionStorage.setItem('mera.splash', '1'); } catch (e) { /* storage blocked: show it */ }
+    if (seen) { sp.remove(); return; }
+    $('#splashName').textContent = T('brand'); $('#splashTag').textContent = T('tagline'); $('#splashSkip').textContent = T('skipIntro');
+    var done = function () { document.removeEventListener('keydown', onKey, true); if (sp.parentNode) sp.remove(); };
+    var skip = function () { sp.classList.add('skip'); setTimeout(done, 220); };
+    var onKey = function (e) { e.preventDefault(); e.stopPropagation(); skip(); };
+    sp.addEventListener('click', skip);
+    document.addEventListener('keydown', onKey, true);
+    sp.addEventListener('animationend', function (e) { if (e.target === sp) done(); });
+    setTimeout(done, 3600);
+  }
 
   // ================================================================ voice commands (everywhere)
   /** Central place that acts on what she said or typed, on any screen. */
@@ -728,6 +875,9 @@
         if (app.openCaseId) return markSeen(app.openCaseId);
         return respond('cmdNoCase');
       case 'help': closeAllSheets(); go('help'); return respond('cmdHelp');
+      case 'go':   // open a life area of the app; areas still being built say so
+        closeAllSheets(); go(r.to);
+        return respond(r.to === 'home' ? 'cmdHome' : r.to === 'nearby' ? 'cmdNearby' : 'cmdSoon');
       default: return respond('cmdNotUnderstood');
     }
   }
@@ -778,7 +928,8 @@
     var empty = $('#casesEmpty');
     if (!all.length) {
       empty.hidden = false; empty.innerHTML = '';
-      empty.append(icon('list', 64), h('h2', { text: T('emptyTitle') }), h('p', { text: T('emptyText') }),
+      var emptyArt = h('div', { class: 'empty-art', 'aria-hidden': 'true' }); if (ART) emptyArt.innerHTML = ART.puppet(); else emptyArt.append(icon('list', 64));
+      empty.append(emptyArt, h('h2', { text: T('emptyTitle') }), h('p', { text: T('emptyText') }),
         h('a', { class: 'btn primary', href: '#/', 'data-route': 'talk' }, icon('mic', 24), T('startConv')));
     } else if (!shown.length) {
       empty.hidden = false; empty.innerHTML = '';
@@ -1002,7 +1153,7 @@
       row(T('dgSR'), r.sr ? pill('ok', T('stOk')) : pill('bad', T('stProblem'))),
       row(T('dgPerm'), pill(r.perm === 'granted' ? 'ok' : r.perm === 'denied' ? 'bad' : 'info', permText)),
       row(T('dgMic'), pill(micKind, micText)),
-      voiceRow('hi'), voiceRow('gu'), voiceRow('en'),
+      ST.LANG_LIST.map(voiceRow),
       h('div', { class: 'verdict ' + (res.status === 'ok' ? 'ok' : res.status === 'maybe' ? 'maybe' : 'bad'), role: 'status', 'data-key': res.key }, T(res.key)),
       h('div', { class: 'row', style: 'margin-top:12px' },
         h('button', { type: 'button', class: 'btn small', onclick: function () { if (canSpeakExplain()) { stopSpeech(); speakAll([T(res.key)]); } } }, icon('volume', 22), T('listen')),
@@ -1091,7 +1242,7 @@
     if (k === '0') {
       e.preventDefault();
       if (!$('#langGate').hidden || sheets.length) return;
-      (app.view === 'talk' ? orb : app.view === 'cases' ? casesAsk : helpMic).click();
+      if (app.view === 'talk') orb.click(); else if (app.view === 'cases') casesAsk.click(); else if (app.view === 'help') helpMic.click(); else speakNow();
       return;
     }
     if (/^[1-9]$/.test(k)) {
@@ -1103,15 +1254,16 @@
 
   // ================================================================ boot
   function boot() {
-    var logo = h('span'); logo.innerHTML = LOGO; $('#logoSlot').innerHTML = LOGO;
-    try { $('#favicon').setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(LOGO)); } catch (e) { /* keep the file icon */ }
+    $('#logoSlot').innerHTML = LOGO;
+    try { $('#favicon').setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(APP_ICON)); } catch (e) { /* keep the file icon */ }
+    initSplash();
     hydrateIcons();
     applyI18n();
     renderStage();
     setView(viewFromHash(), { noScroll: true, noFocus: true });
     syncInit();
     checkVoice(app.lang);   // no language picker on first visit: she just presses the mic and talks
-    window.__mera = { app: app, go: go, T: T, openCase: openCase, setLang: setLang, setAuto: setAuto, runDiag: runDiag, commandText: commandText, confirmDelete: confirmDelete };
+    window.__mera = { app: app, go: go, T: T, speakNow: speakNow, openCase: openCase, setLang: setLang, setAuto: setAuto, runDiag: runDiag, commandText: commandText, confirmDelete: confirmDelete };
   }
   boot();
 })();

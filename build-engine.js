@@ -73,6 +73,8 @@ function buildStandalone(engineSource) {
   html = html.replace(/<link rel="(manifest|apple-touch-icon|alternate icon)"[^>]*>\n?/g, '');
   const audioFile = path.join(root, 'public', 'audio-gu.js');
   const audio = fs.existsSync(audioFile) ? fs.readFileSync(audioFile, 'utf8') : '';
+  need('<script src="art.js"></script>');
+  html = html.replace('<script src="art.js"></script>', () => inlineScript(fs.readFileSync(path.join(root, 'public', 'art.js'), 'utf8')));
   need('<script src="engine.js"></script>');
   html = html.replace('<script src="engine.js"></script>', () => inlineScript(engineSource) + (audio ? '\n' + inlineScript(audio) : ''));
   need('<script src="voice.js"></script>');

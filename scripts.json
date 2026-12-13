@@ -1,11 +1,13 @@
 {
   "version": "0.1.0",
   "review_status": "NEEDS_NATIVE_SPEAKER_AND_CLINICIAN_REVIEW",
+  "review_status_kn": "AI_DRAFT_UNREVIEWED: needs native Kannada speaker and clinician review",
   "notes": [
     "Every sentence the app speaks comes from this file. The language model never writes medical wording.",
     "Scripts are in native script so Indic text-to-speech reads them correctly.",
     "Short sentences on purpose: one idea each, easy to follow when a child is crying.",
-    "Hindi and Gujarati were drafted by an AI. A native speaker must review tone and everyday wording; a clinician must approve the medical lines."
+    "Hindi and Gujarati were drafted by an AI. A native speaker must review tone and everyday wording; a clinician must approve the medical lines.",
+    "Kannada (kn) was drafted by an AI and has NOT been reviewed. A native Kannada speaker must review tone and everyday wording, and a clinician must approve every Kannada medical line (ORS, zinc dose, danger signs) before use."
   ],
   "languages": {
     "hi": {
@@ -19,108 +21,132 @@
     "en": {
       "name": "English",
       "bcp47": "en-IN"
+    },
+    "kn": {
+      "name": "ಕನ್ನಡ",
+      "bcp47": "kn-IN"
     }
   },
   "scripts": {
     "greeting": {
       "hi": "नमस्ते, मैं आपकी साथी हूँ। बच्चे को क्या हुआ है? बोलकर बताइए।",
       "gu": "નમસ્તે, હું તમારી સાથી છું. બાળકને શું થયું છે? બોલીને જણાવો.",
-      "en": "Namaste, I am your Sathi. What has happened to your child? Please tell me by speaking."
+      "en": "Namaste, I am your Sathi. What has happened to your child? Please tell me by speaking.",
+      "kn": "ನಮಸ್ಕಾರ, ನಾನು ನಿಮ್ಮ ಜೊತೆಗಾತಿ. ಮಗುವಿಗೆ ಏನಾಗಿದೆ? ಮಾತಾಡಿ ಹೇಳಿ."
     },
     "consent": {
-      "hi": "आप जो बताएँगी, वह सिर्फ़ बच्चे की मदद के लिए रखा जाएगा और चौबीस घंटे में मिटा दिया जाएगा।",
-      "gu": "તમે જે કહેશો તે ફક્ત બાળકની મદદ માટે રખાશે અને ચોવીસ કલાકમાં ભૂંસી દેવાશે.",
-      "en": "What you tell me is kept only to help your child, and is deleted within twenty-four hours."
+      "hi": "आप जो बताएँगी, वह सिर्फ़ बच्चे की मदद के लिए इस्तेमाल होगा। मैं आपकी आवाज़, नाम या फ़ोन नंबर नहीं रखती, और आप कोई भी केस कभी भी हटा सकती हैं।",
+      "gu": "તમે જે કહેશો તે ફક્ત બાળકની મદદ માટે વપરાશે. હું તમારો અવાજ, નામ કે ફોન નંબર રાખતી નથી, અને તમે કોઈ પણ કેસ ગમે ત્યારે ભૂંસી શકો છો.",
+      "en": "What you tell me is only used to help your child. I do not keep your voice, name or phone number, and you can delete a case any time.",
+      "kn": "ನೀವು ಹೇಳುವುದನ್ನು ಮಗುವಿನ ಸಹಾಯಕ್ಕೆ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ನಾನು ನಿಮ್ಮ ಧ್ವನಿ, ಹೆಸರು ಅಥವಾ ಫೋನ್ ನಂಬರ್ ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ, ಮತ್ತು ನೀವು ಯಾವ ಕೇಸ್ ಅನ್ನು ಬೇಕಾದರೂ ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು."
     },
     "disclaimer": {
       "hi": "मैं डॉक्टर नहीं हूँ। मैं सिर्फ़ सही कदम बताती हूँ।",
       "gu": "હું ડૉક્ટર નથી. હું ફક્ત સાચાં પગલાં જણાવું છું.",
-      "en": "I am not a doctor. I only tell you the right next steps."
+      "en": "I am not a doctor. I only tell you the right next steps.",
+      "kn": "ನಾನು ಡಾಕ್ಟರ್ ಅಲ್ಲ. ನಾನು ಸರಿಯಾದ ಮುಂದಿನ ಹೆಜ್ಜೆಗಳನ್ನು ಮಾತ್ರ ಹೇಳುತ್ತೇನೆ."
     },
     "confirm_language": {
       "hi": "आप {lang_name} में बात कर रही हैं, ठीक है?",
       "gu": "તમે {lang_name}માં વાત કરી રહ્યાં છો, બરાબર?",
-      "en": "You are speaking {lang_name}, is that right?"
+      "en": "You are speaking {lang_name}, is that right?",
+      "kn": "ನೀವು {lang_name} ಭಾಷೆಯಲ್ಲಿ ಮಾತಾಡುತ್ತಿದ್ದೀರಿ, ಸರಿ ತಾನೇ?"
     },
     "q_danger_sign": {
       "hi": "क्या बच्चा पानी या दूध पी नहीं पा रहा, या बहुत सुस्त है, ढीला पड़ गया है?",
       "gu": "શું બાળક પાણી કે દૂધ પી શકતું નથી, અથવા ખૂબ સુસ્ત છે, ઢીલું પડી ગયું છે?",
-      "en": "Is the child unable to drink water or milk, or very sleepy and limp?"
+      "en": "Is the child unable to drink water or milk, or very sleepy and limp?",
+      "kn": "ಮಗುವಿಗೆ ನೀರು ಅಥವಾ ಹಾಲು ಕುಡಿಯಲು ಆಗುತ್ತಿಲ್ಲವೇ, ಅಥವಾ ಮಗು ತುಂಬಾ ಸುಸ್ತಾಗಿ, ಮೈ ಸಡಿಲವಾಗಿ ಬಿದ್ದುಕೊಂಡಿದೆಯೇ?"
     },
     "q_blood": {
       "hi": "क्या पॉटी में खून आ रहा है?",
       "gu": "શું ઝાડામાં લોહી આવે છે?",
-      "en": "Is there blood in the stool?"
+      "en": "Is there blood in the stool?",
+      "kn": "ಮಲದಲ್ಲಿ ರಕ್ತ ಬರುತ್ತಿದೆಯೇ?"
     },
     "q_vomiting_everything": {
       "hi": "क्या बच्चा जो भी पीता या खाता है, सब उल्टी कर देता है?",
       "gu": "શું બાળક જે પણ પીએ કે ખાય તે બધું ઊલટી કરી દે છે?",
-      "en": "Does the child vomit everything it drinks or eats?"
+      "en": "Does the child vomit everything it drinks or eats?",
+      "kn": "ಮಗು ಏನು ಕುಡಿದರೂ, ಏನು ತಿಂದರೂ, ಎಲ್ಲವನ್ನೂ ವಾಂತಿ ಮಾಡುತ್ತಿದೆಯೇ?"
     },
     "q_age_months": {
       "hi": "बच्चा कितने महीने का है?",
       "gu": "બાળક કેટલા મહિનાનું છે?",
-      "en": "How many months old is the child?"
+      "en": "How many months old is the child?",
+      "kn": "ಮಗುವಿಗೆ ಎಷ್ಟು ತಿಂಗಳು?"
     },
     "q_days": {
       "hi": "कितने दिन से दस्त हो रहे हैं?",
       "gu": "કેટલા દિવસથી ઝાડા થાય છે?",
-      "en": "For how many days has the child had diarrhoea?"
+      "en": "For how many days has the child had diarrhoea?",
+      "kn": "ಎಷ್ಟು ದಿನದಿಂದ ಭೇದಿ ಆಗುತ್ತಿದೆ?"
     },
     "ask_age_vague": {
       "hi": "लगभग कितने महीने का? अंदाज़े से बताइए। साल में बताएँगी तो भी चलेगा।",
       "gu": "લગભગ કેટલા મહિનાનું? અંદાજે કહો. વર્ષમાં કહેશો તો પણ ચાલશે.",
-      "en": "About how many months old? A guess is fine. You can say years too."
+      "en": "About how many months old? A guess is fine. You can say years too.",
+      "kn": "ಸುಮಾರು ಎಷ್ಟು ತಿಂಗಳು? ಅಂದಾಜಾಗಿ ಹೇಳಿ. ವರ್ಷದಲ್ಲಿ ಹೇಳಿದರೂ ಪರವಾಗಿಲ್ಲ."
     },
     "readback": {
       "hi": "मैंने सुना: {value}। सही है?",
       "gu": "મેં સાંભળ્યું: {value}. બરાબર છે?",
-      "en": "I heard: {value}. Is that right?"
+      "en": "I heard: {value}. Is that right?",
+      "kn": "ನಾನು ಕೇಳಿದ್ದು: {value}. ಸರಿಯೇ?"
     },
     "noise": {
       "hi": "थोड़ी शांत जगह आइए और फ़ोन पास रखिए।",
       "gu": "થોડી શાંત જગ્યાએ આવો અને ફોન નજીક રાખો.",
-      "en": "Please move somewhere quieter and hold the phone close."
+      "en": "Please move somewhere quieter and hold the phone close.",
+      "kn": "ಸ್ವಲ್ಪ ಶಾಂತವಾದ ಜಾಗಕ್ಕೆ ಬನ್ನಿ, ಫೋನ್ ಹತ್ತಿರ ಹಿಡಿಯಿರಿ."
     },
     "silence": {
       "hi": "मैं सुन रही हूँ। बोलिए।",
       "gu": "હું સાંભળી રહી છું. બોલો.",
-      "en": "I am listening. Please speak."
+      "en": "I am listening. Please speak.",
+      "kn": "ನಾನು ಕೇಳುತ್ತಿದ್ದೇನೆ. ಮಾತಾಡಿ."
     },
     "use_buttons": {
       "hi": "बटन दबाकर बताइए।",
       "gu": "બટન દબાવીને જણાવો.",
-      "en": "Please press a button to answer."
+      "en": "Please press a button to answer.",
+      "kn": "ಬಟನ್ ಒತ್ತಿ ಉತ್ತರಿಸಿ."
     },
     "call_asha_offer": {
       "hi": "क्या मैं आशा दीदी को बुला दूँ?",
       "gu": "શું હું આશા દીદીને બોલાવું?",
-      "en": "Shall I call your ASHA didi?"
+      "en": "Shall I call your ASHA didi?",
+      "kn": "ನಾನು ಆಶಾ ಅಕ್ಕನನ್ನು ಕರೆಯಲೇ?"
     },
     "handoff_human": {
       "hi": "मुझे पक्का नहीं पता। कृपया किसी स्वास्थ्य कर्मचारी से बात कीजिए।",
       "gu": "મને ખાતરી નથી. કૃપા કરીને કોઈ આરોગ્ય કાર્યકર સાથે વાત કરો.",
-      "en": "I am not sure. Please speak to a health worker."
+      "en": "I am not sure. Please speak to a health worker.",
+      "kn": "ನನಗೆ ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಯಾರಾದರೂ ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತರ ಜೊತೆ ಮಾತಾಡಿ."
     },
     "emergency_ack": {
       "hi": "ठीक है, मैं अभी मदद का रास्ता बताती हूँ।",
       "gu": "ઠીક છે, હું હમણાં જ મદદનો રસ્તો જણાવું છું.",
-      "en": "Okay, I will tell you how to get help right now."
+      "en": "Okay, I will tell you how to get help right now.",
+      "kn": "ಸರಿ, ಈಗಲೇ ಸಹಾಯ ಪಡೆಯುವ ದಾರಿ ಹೇಳುತ್ತೇನೆ."
     },
     "result_red": {
       "hi": "बच्चे को अभी स्वास्थ्य केंद्र ले जाइए। अगर बच्चा पी पा रहा हो, तो रास्ते में ओआरएस के छोटे-छोटे घूँट पिलाते रहिए। आशा दीदी को भी बताइए। आप एक सौ आठ पर भी फ़ोन कर सकती हैं।",
       "gu": "બાળકને હમણાં જ આરોગ્ય કેન્દ્રે લઈ જાઓ. જો બાળક પી શકતું હોય તો રસ્તામાં ઓઆરએસના નાના નાના ઘૂંટડા પાવતા રહો. આશા દીદીને પણ જણાવો. તમે એકસો આઠ પર પણ ફોન કરી શકો છો.",
-      "en": "Please take your child to the health centre right now. If the child can drink, keep giving small sips of ORS on the way. Tell your ASHA didi too. You can also call one-zero-eight."
+      "en": "Please take your child to the health centre right now. If the child can drink, keep giving small sips of ORS on the way. Tell your ASHA didi too. You can also call one-zero-eight.",
+      "kn": "ಮಗುವನ್ನು ಈಗಲೇ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಕರೆದುಕೊಂಡು ಹೋಗಿ. ಮಗು ಕುಡಿಯಬಲ್ಲದಾದರೆ, ದಾರಿಯಲ್ಲಿ ಒಆರ್‌ಎಸ್ ಅನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಗುಟುಕು ಕುಡಿಸುತ್ತಾ ಇರಿ. ಆಶಾ ಅಕ್ಕನಿಗೂ ತಿಳಿಸಿ. ನೀವು ನೂರ ಎಂಟಕ್ಕೂ ಫೋನ್ ಮಾಡಬಹುದು."
     },
     "result_yellow": {
       "hi": "ध्यान रखना ज़रूरी है। ओआरएस और ज़िंक दीजिए। चार घंटे बाद इस ऐप में बताइए कि बच्चा कैसा है। अगर बच्चा ज़्यादा बीमार लगे, तो तुरंत स्वास्थ्य केंद्र जाइए।",
       "gu": "ધ્યાન રાખવાની જરૂર છે. ઓઆરએસ અને ઝિંક આપો. ચાર કલાક પછી આ એપમાં જણાવો કે બાળક કેવું છે. બાળક વધુ બીમાર લાગે તો તરત આરોગ્ય કેન્દ્રે જાઓ.",
-      "en": "This needs close watching. Give ORS and zinc. In four hours, open this app and tell me how the child is. If the child looks sicker, go to the health centre at once."
+      "en": "This needs close watching. Give ORS and zinc. In four hours, open this app and tell me how the child is. If the child looks sicker, go to the health centre at once.",
+      "kn": "ಗಮನವಿಡುವುದು ಮುಖ್ಯ. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡಿ. ನಾಲ್ಕು ಗಂಟೆ ನಂತರ ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಗು ಹೇಗಿದೆ ಎಂದು ಹೇಳಿ. ಮಗುವಿನ ಹುಷಾರು ಇನ್ನೂ ಕೆಟ್ಟಂತೆ ಕಂಡರೆ, ತಕ್ಷಣ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ."
     },
     "result_green": {
       "hi": "घर पर देखभाल काफ़ी है। ओआरएस और ज़िंक दीजिए, और खाना व माँ का दूध जारी रखिए।",
       "gu": "ઘરે સંભાળ પૂરતી છે. ઓઆરએસ અને ઝિંક આપો, અને ખોરાક તથા માતાનું દૂધ ચાલુ રાખો.",
-      "en": "Care at home is enough. Give ORS and zinc, and keep feeding and breastfeeding."
+      "en": "Care at home is enough. Give ORS and zinc, and keep feeding and breastfeeding.",
+      "kn": "ಮನೆಯಲ್ಲೇ ಆರೈಕೆ ಸಾಕು. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡಿ, ಮತ್ತು ಊಟ ಹಾಗೂ ಎದೆಹಾಲು ಕೊಡುತ್ತಲೇ ಇರಿ."
     },
     "ors_steps": {
       "hi": [
@@ -143,57 +169,74 @@
         "Put the whole ORS packet into the water.",
         "Stir it well with a spoon.",
         "Give the child small sips, again and again. If the child vomits, wait ten minutes and then start again slowly."
+      ],
+      "kn": [
+        "ಸೋಪಿನಿಂದ ಕೈ ತೊಳೆಯಿರಿ.",
+        "ಒಂದು ಲೀಟರ್ ಸ್ವಚ್ಛವಾದ ಕುಡಿಯುವ ನೀರು ತೆಗೆದುಕೊಳ್ಳಿ. ಆಗುವುದಾದರೆ ಕುದಿಸಿ ಆರಿಸಿದ ನೀರು.",
+        "ಇಡೀ ಒಆರ್‌ಎಸ್ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ನೀರಿಗೆ ಹಾಕಿ.",
+        "ಚಮಚದಿಂದ ಚೆನ್ನಾಗಿ ಕಲಕಿ.",
+        "ಮಗುವಿಗೆ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಗುಟುಕು, ಮತ್ತೆ ಮತ್ತೆ ಕುಡಿಸಿ. ವಾಂತಿ ಆದರೆ ಹತ್ತು ನಿಮಿಷ ಕಾದು, ಮತ್ತೆ ನಿಧಾನವಾಗಿ ಶುರು ಮಾಡಿ."
       ]
     },
     "zinc_intro": {
       "hi": "ज़िंक की गोली रोज़ एक बार दीजिए, पूरे चौदह दिन, दस्त रुक जाएँ तब भी।",
       "gu": "ઝિંકની ગોળી રોજ એક વાર આપો, પૂરા ચૌદ દિવસ, ઝાડા બંધ થઈ જાય તો પણ.",
-      "en": "Give one zinc tablet once a day, for the full fourteen days, even after the diarrhoea stops."
+      "en": "Give one zinc tablet once a day, for the full fourteen days, even after the diarrhoea stops.",
+      "kn": "ಜಿಂಕ್ ಮಾತ್ರೆಯನ್ನು ದಿನಕ್ಕೆ ಒಂದು ಸಲ ಕೊಡಿ, ಪೂರ್ತಿ ಹದಿನಾಲ್ಕು ದಿನ, ಭೇದಿ ನಿಂತರೂ ಸಹ."
     },
     "zinc_dose_half": {
       "hi": "आपके बच्चे के लिए आधी गोली, यानी दस मिलीग्राम। उसे माँ के दूध या चम्मच में घोलकर दीजिए।",
       "gu": "તમારા બાળક માટે અડધી ગોળી, એટલે દસ મિલિગ્રામ. તેને માતાના દૂધ કે ચમચીમાં ઓગાળીને આપો.",
-      "en": "For your child, half a tablet, which is ten milligrams. Dissolve it in breast milk or on a spoon."
+      "en": "For your child, half a tablet, which is ten milligrams. Dissolve it in breast milk or on a spoon.",
+      "kn": "ನಿಮ್ಮ ಮಗುವಿಗೆ ಅರ್ಧ ಮಾತ್ರೆ, ಅಂದರೆ ಹತ್ತು ಮಿಲಿಗ್ರಾಂ. ಅದನ್ನು ಎದೆಹಾಲಿನಲ್ಲಿ ಅಥವಾ ಚಮಚದಲ್ಲಿ ಕರಗಿಸಿ ಕೊಡಿ."
     },
     "zinc_dose_full": {
       "hi": "आपके बच्चे के लिए एक पूरी गोली, यानी बीस मिलीग्राम। उसे साफ़ पानी में घोलकर दीजिए।",
       "gu": "તમારા બાળક માટે એક આખી ગોળી, એટલે વીસ મિલિગ્રામ. તેને સ્વચ્છ પાણીમાં ઓગાળીને આપો.",
-      "en": "For your child, one whole tablet, which is twenty milligrams. Dissolve it in clean water."
+      "en": "For your child, one whole tablet, which is twenty milligrams. Dissolve it in clean water.",
+      "kn": "ನಿಮ್ಮ ಮಗುವಿಗೆ ಒಂದು ಪೂರ್ತಿ ಮಾತ್ರೆ, ಅಂದರೆ ಇಪ್ಪತ್ತು ಮಿಲಿಗ್ರಾಂ. ಅದನ್ನು ಸ್ವಚ್ಛವಾದ ನೀರಿನಲ್ಲಿ ಕರಗಿಸಿ ಕೊಡಿ."
     },
     "feeding": {
       "hi": "बच्चे को खाना और माँ का दूध देते रहिए।",
       "gu": "બાળકને ખોરાક અને માતાનું દૂધ આપતાં રહો.",
-      "en": "Keep feeding your child, and keep breastfeeding."
+      "en": "Keep feeding your child, and keep breastfeeding.",
+      "kn": "ಮಗುವಿಗೆ ಊಟ ಮತ್ತು ಎದೆಹಾಲು ಕೊಡುತ್ತಲೇ ಇರಿ."
     },
     "danger_watch": {
       "hi": "इनमें से कुछ भी दिखे तो तुरंत स्वास्थ्य केंद्र जाइए: बच्चा पी न पाए, बहुत सुस्त हो जाए, पॉटी में खून आए, बार-बार उल्टी हो, या पेशाब न हो।",
       "gu": "આમાંથી કંઈ દેખાય તો તરત આરોગ્ય કેન્દ્રે જાઓ: બાળક પી ન શકે, ખૂબ સુસ્ત થઈ જાય, ઝાડામાં લોહી આવે, વારંવાર ઊલટી થાય, અથવા પેશાબ ન થાય.",
-      "en": "If you see any of these, go to the health centre at once: the child cannot drink, becomes very sleepy, has blood in the stool, keeps vomiting, or passes no urine."
+      "en": "If you see any of these, go to the health centre at once: the child cannot drink, becomes very sleepy, has blood in the stool, keeps vomiting, or passes no urine.",
+      "kn": "ಇವುಗಳಲ್ಲಿ ಯಾವುದೇ ಕಂಡರೂ ತಕ್ಷಣ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ: ಮಗು ಕುಡಿಯಲು ಆಗದಿದ್ದರೆ, ತುಂಬಾ ಸುಸ್ತಾದರೆ, ಮಲದಲ್ಲಿ ರಕ್ತ ಬಂದರೆ, ಮತ್ತೆ ಮತ್ತೆ ವಾಂತಿ ಆದರೆ, ಅಥವಾ ಮೂತ್ರ ಆಗದಿದ್ದರೆ."
     },
     "followup_4h": {
       "hi": "चार घंटे हो गए। क्या बच्चा पी रहा है और ठीक लग रहा है?",
       "gu": "ચાર કલાક થઈ ગયા. શું બાળક પી રહ્યું છે અને સારું લાગે છે?",
-      "en": "Four hours have passed. Is the child drinking and looking better?"
+      "en": "Four hours have passed. Is the child drinking and looking better?",
+      "kn": "ನಾಲ್ಕು ಗಂಟೆ ಆಯಿತು. ಮಗು ಕುಡಿಯುತ್ತಿದೆಯೇ, ಹುಷಾರಾಗಿ ಕಾಣುತ್ತಿದೆಯೇ?"
     },
     "followup_better": {
       "hi": "अच्छी बात है। ओआरएस और ज़िंक देते रहिए। कल इस ऐप में फिर बताइए।",
       "gu": "સારી વાત છે. ઓઆરએસ અને ઝિંક આપતાં રહો. કાલે આ એપમાં ફરી જણાવજો.",
-      "en": "That is good. Keep giving ORS and zinc. Tell me again tomorrow in this app."
+      "en": "That is good. Keep giving ORS and zinc. Tell me again tomorrow in this app.",
+      "kn": "ಒಳ್ಳೆಯದು. ಒಆರ್‌ಎಸ್ ಮತ್ತು ಜಿಂಕ್ ಕೊಡುತ್ತಲೇ ಇರಿ. ನಾಳೆ ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮತ್ತೆ ಹೇಳಿ."
     },
     "ask_village": {
       "hi": "आपके गाँव का नाम क्या है?",
       "gu": "તમારા ગામનું નામ શું છે?",
-      "en": "What is the name of your village?"
+      "en": "What is the name of your village?",
+      "kn": "ನಿಮ್ಮ ಊರಿನ ಹೆಸರೇನು?"
     },
     "village_unknown": {
       "hi": "गाँव नहीं मिला। कृपया एक सौ आठ पर फ़ोन कीजिए।",
       "gu": "ગામ મળ્યું નહીં. કૃપા કરીને એકસો આઠ પર ફોન કરો.",
-      "en": "I could not find your village. Please call one-zero-eight."
+      "en": "I could not find your village. Please call one-zero-eight.",
+      "kn": "ಊರು ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನೂರ ಎಂಟಕ್ಕೆ ಫೋನ್ ಮಾಡಿ."
     },
     "asha_alert_sent": {
       "hi": "यह केस आशा दीदी के लिए दर्ज हो गया है।",
       "gu": "આ કેસ આશા દીદી માટે નોંધાઈ ગયો છે.",
-      "en": "This case has been recorded for your ASHA didi."
+      "en": "This case has been recorded for your ASHA didi.",
+      "kn": "ಈ ಕೇಸ್ ಆಶಾ ಅಕ್ಕನಿಗಾಗಿ ದಾಖಲಾಗಿದೆ."
     }
   }
 }

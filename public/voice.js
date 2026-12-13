@@ -7,6 +7,7 @@
  *                              1. a voice the device already has (best quality; used whenever one exists)
  *                              2. the built-in Gujarati voice pack (public/audio-gu.js): robotic but clear, offline
  *                              3. nothing: the caller shows the text (it is always on screen)
+ *                            Kannada (kn-IN) has no pack: device voice if one exists, otherwise tier 3.
  *   Voice.diagnose()         a real test of the microphone, permission and voices, with a plain-language verdict.
  *
  * Nothing here needs a key or a server. Requires window.MeraEngine (for the shared hash helpers).
@@ -14,7 +15,8 @@
 (function (global) {
   'use strict';
   var E = global.MeraEngine;
-  var BCP = { hi: 'hi-IN', gu: 'gu-IN', en: 'en-IN' };
+  // Kannada has no built-in voice pack: it speaks through a device voice if there is one, else the text stays on screen.
+  var BCP = { hi: 'hi-IN', gu: 'gu-IN', en: 'en-IN', kn: 'kn-IN' };
   var synth = global.speechSynthesis || null;
   var SR = global.SpeechRecognition || global.webkitSpeechRecognition || null;
 
@@ -278,7 +280,7 @@
 
     steps = steps.then(function () { return whenVoices(); }).then(function () {
       if (opts.onphase) opts.onphase('voices');
-      return Promise.all(['hi', 'gu', 'en'].map(function (l) {
+      return Promise.all(Object.keys(BCP).map(function (l) {
         return prepare(l).then(function (mode) { r.voices[l] = mode; });
       }));
     });

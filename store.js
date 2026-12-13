@@ -12,6 +12,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const FILE = path.join(DATA_DIR, 'cases.json');
 const DEL_FILE = path.join(DATA_DIR, 'deleted.json');
 const MAX_CASES = 500;
+const LANGS = Object.keys(require('./scripts.json').languages); // hi, gu, en, kn: one list, owned by scripts.json
 
 let cases = [];
 try {
@@ -90,7 +91,7 @@ function upsertCase(input) {
     id: input.id,
     createdAt: typeof input.createdAt === 'string' ? input.createdAt.slice(0, 40) : new Date().toISOString(),
     updatedAt: typeof input.updatedAt === 'string' ? input.updatedAt.slice(0, 40) : new Date().toISOString(),
-    lang: ['hi', 'gu', 'en'].includes(input.lang) ? input.lang : 'hi',
+    lang: LANGS.includes(input.lang) ? input.lang : 'hi',
     level: ['red', 'yellow', 'green', 'unclear'].includes(input.level) ? input.level : 'unclear',
     reasons: Array.isArray(input.reasons) ? input.reasons.filter((r) => typeof r === 'string').slice(0, 8).map((r) => r.slice(0, 60)) : [],
     ageBand: typeof input.ageBand === 'string' ? input.ageBand.slice(0, 30) : 'unknown',

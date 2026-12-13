@@ -32,6 +32,33 @@ test('romanised Hindi and Gujarati (how people actually type and speak into a ph
   eq('case kaise delete karu', { type: 'faq', id: 'delete_case' });
   eq('madad chahiye', { type: 'cmd', cmd: 'help' });
 });
+test('Kannada: the same commands and questions route like their Hindi/Gujarati equivalents', () => {
+  eq('ನನ್ನ ಹೊಸ ಕೇಸ್ ಮಾಡಿ', { type: 'cmd', cmd: 'new_case' });
+  eq('ಹೊಸ ಕೇಸ್ ಹೇಗೆ ಮಾಡುವುದು?', { type: 'faq', id: 'new_case' });
+  eq('ನನ್ನ ಹಳೆಯ ಕೇಸ್ ತೋರಿಸಿ', { type: 'cmd', cmd: 'cases' });
+  eq('ನನ್ನ ಕೇಸ್‌ಗಳನ್ನು ತೋರಿಸಿ', { type: 'cmd', cmd: 'cases' });
+  eq('ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೋರಿಸಿ', { type: 'cmd', cmd: 'cases' });
+  eq('ನನ್ನ ಮೈಕ್ ಯಾಕೆ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ?', { type: 'faq', id: 'mic_not_working' });
+  eq('ಕೇಸ್ ಹೇಗೆ ಅಳಿಸುವುದು?', { type: 'faq', id: 'delete_case' });
+  eq('ಈ ಕೇಸ್ ಅಳಿಸಿ', { type: 'cmd', cmd: 'delete' });
+  eq('ನನಗೆ ಸಹಾಯ ಬೇಕು', { type: 'cmd', cmd: 'help' });
+  eq('ತುರ್ತು ಕೇಸ್ ತೋರಿಸಿ', { type: 'cmd', cmd: 'urgent' });
+  eq('ಎರಡನೇ ಕೇಸ್ ತೆರೆಯಿರಿ', { type: 'cmd', cmd: 'open', n: 2 });
+  eq('ಮೈಕ್ ಅನುಮತಿ ಯಾಕೆ ಕೇಳುತ್ತಿದೆ?', { type: 'faq', id: 'mic_permission_why' });
+  eq('ಧ್ವನಿ ಕೇಳಿಸುತ್ತಿಲ್ಲ', { type: 'faq', id: 'sound_not_working' });
+  eq('ಭಾಷೆ ಹೇಗೆ ಬದಲಾಯಿಸುವುದು?', { type: 'faq', id: 'change_language' });
+  eq('ನನ್ನ ಮಾತು ಅರ್ಥವಾಗುತ್ತಿಲ್ಲ', { type: 'faq', id: 'voice_fails' });
+  eq('ಮಗುವಿನ ಸ್ಥಿತಿ ತುಂಬಾ ಕೆಟ್ಟಿದೆ', { type: 'faq', id: 'emergency' });
+  eq('ಈ ಆ್ಯಪ್ ಏನು ಮಾಡುತ್ತದೆ?', { type: 'faq', id: 'what_is_this' });
+  eq('ಕೇಸ್ ನೋಡಿದೆ', { type: 'cmd', cmd: 'seen' }, { caseOpen: true });
+  eq('ಹೌದು', { type: 'yesno', value: true }, { expectYesNo: true });
+  eq('ಇಲ್ಲ', { type: 'yesno', value: false }, { expectYesNo: true });
+  eq('ಮಗುವಿಗೆ ಎರಡು ದಿನದಿಂದ ಭೇದಿ', { type: 'unknown' });
+});
+test('every Kannada help question routes to its own answer, exactly as the Hindi one does', () => {
+  const { FAQ, FAQ_ORDER } = require('./strings');
+  for (const id of FAQ_ORDER) assert.deepEqual(route(FAQ[id].q[3]), route(FAQ[id].q[0]), id);
+});
 test('device problems map to the right answer', () => {
   eq('माइक की अनुमति क्यों माँग रहा है', { type: 'faq', id: 'mic_permission_why' });
   eq('आवाज़ सुनाई नहीं दे रही', { type: 'faq', id: 'sound_not_working' });
@@ -47,6 +74,14 @@ test('language switching by voice', () => {
   eq('हिंदी', { type: 'lang', lang: 'hi' });
   eq('english please', { type: 'lang', lang: 'en' });
   eq('भाषा बदलकर गुजराती करो', { type: 'lang', lang: 'gu' });
+  eq('ಕನ್ನಡ', { type: 'lang', lang: 'kn' });
+  eq('kannada', { type: 'lang', lang: 'kn' });
+  eq('कन्नड़', { type: 'lang', lang: 'kn' });
+  eq('કન્નડ', { type: 'lang', lang: 'kn' });
+  eq('ಹಿಂದಿ', { type: 'lang', lang: 'hi' });
+  eq('ಭಾಷೆ ಗುಜರಾತಿಗೆ ಬದಲಾಯಿಸಿ', { type: 'lang', lang: 'gu' });
+  // "ಹಿಂದಿನ" means "previous", not Hindi
+  eq('ಹಿಂದಿನ ಕೇಸ್ ತೋರಿಸಿ', { type: 'cmd', cmd: 'cases' });
 });
 test('urgent filter and opening the n-th case', () => {
   eq('जरूरी केस दिखाओ', { type: 'cmd', cmd: 'urgent' });
@@ -73,7 +108,13 @@ test('nonsense and empty input are unknown, not a wrong guess', () => {
   eq('बच्चा दो दिन से दस्त', { type: 'unknown' });
 });
 test('looksLikeChildTalk: real descriptions pass, wrong-language nonsense does not', () => {
-  for (const ok of ['बच्चे को दस्त हो रहे हैं', 'બાળકને ઝાડા થાય છે', 'my baby has loose motions', 'bachcha paani nahi pi raha', 'दो दिन से पतले पॉटी']) assert.equal(looksLikeChildTalk(ok), true, ok);
-  for (const bad of ['टायर पंखा सीढ़ी', 'કંઈક ખબર નથી', 'hmm what', '']) assert.equal(looksLikeChildTalk(bad), false, bad);
+  for (const ok of ['बच्चे को दस्त हो रहे हैं', 'બાળકને ઝાડા થાય છે', 'my baby has loose motions', 'bachcha paani nahi pi raha', 'दो दिन से पतले पॉटी', 'ಮಗುವಿಗೆ ಭೇದಿ ಆಗುತ್ತಿದೆ', 'ಎರಡು ದಿನದಿಂದ ಜ್ವರ', 'magu ge bhedi']) assert.equal(looksLikeChildTalk(ok), true, ok);
+  for (const bad of ['टायर पंखा सीढ़ी', 'કંઈક ખબર નથી', 'hmm what', '', 'ನನಗೆ ಗೊತ್ತಿಲ್ಲ']) assert.equal(looksLikeChildTalk(bad), false, bad);
+});
+test('life areas open by voice in all four languages, child talk never does', () => {
+  for (const [text, to] of [['गर्भावस्था खोलो', 'pregnancy'], ['ગર્ભાવસ્થા', 'pregnancy'], ['ಗರ್ಭಿಣಿ ಆರೈಕೆ', 'pregnancy'], ['my pregnancy', 'pregnancy'],
+    ['परिवार', 'family'], ['ಕುಟುಂಬ', 'family'], ['पास का अस्पताल दिखाओ', 'nearby'], ['ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ', 'nearby'], ['નજીકનું દવાખાનું', 'nearby'],
+    ['सरकारी योजना', 'schemes'], ['ಯೋಜನೆಗಳು', 'schemes'], ['home', 'home'], ['ಮುಖಪುಟ', 'home']]) eq(text, { type: 'cmd', cmd: 'go', to });
+  for (const child of ['बच्चे को दस्त है', 'ಮಗುವಿಗೆ ಭೇದಿ ಆಗುತ್ತಿದೆ', 'baby has loose motions']) assert.notEqual(route(child).cmd, 'go', child);
 });
 console.log('\nAll ' + passed + ' assistant tests passed.');
